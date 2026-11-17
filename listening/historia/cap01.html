@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My First Month in London · Mi primer mes en Londres · The Arrival</title>
+<style>
+ :root{--bg:#f6f7f9;--panel:#fff;--texto:#1c2833;--suave:#5D6D7E;--borde:#e2e6ea;
+       --marca:#1A5276;--resalte:#fff3cd;
+       --azul:#1A5276;--verde:#1E8449;--naranja:#D35400;--morado:#6C3483;
+       --celeste:#2E86C1;--dorado:#B7950B;}
+ @media (prefers-color-scheme:dark){
+  :root{--bg:#14181d;--panel:#1c2229;--texto:#e8ecef;--suave:#9aa7b4;--borde:#2b333c;
+        --marca:#5dade2;--resalte:#3d3a1f;
+        --azul:#5dade2;--verde:#52be80;--naranja:#e59866;--morado:#bb8fce;
+        --celeste:#5dade2;--dorado:#d4ac0d;}}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--texto);
+      font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55}
+ header{position:sticky;top:0;z-index:20;background:var(--panel);
+        border-bottom:1px solid var(--borde);padding:.7rem 1rem;
+        box-shadow:0 1px 8px rgba(0,0,0,.06)}
+ .fila{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;
+       max-width:820px;margin:0 auto}
+ h1{font-size:1rem;margin:0;color:var(--marca);white-space:nowrap}
+ h1 small{color:var(--suave);font-weight:400}
+ button{border:1px solid var(--borde);background:var(--bg);color:var(--texto);
+        border-radius:8px;padding:.4rem .7rem;cursor:pointer;font:inherit;font-size:.85rem}
+ button:hover{border-color:var(--marca);color:var(--marca)}
+ button.on{background:var(--marca);color:#fff;border-color:var(--marca)}
+ #barra{flex:1 1 8rem;height:6px;background:var(--borde);border-radius:3px;
+        cursor:pointer;min-width:6rem;position:relative}
+ #progreso{height:100%;width:0;background:var(--marca);border-radius:3px}
+ #reloj{font-size:.8rem;color:var(--suave);font-variant-numeric:tabular-nums}
+ main{max-width:820px;margin:0 auto;padding:1rem}
+ .ficha{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:1rem;margin-bottom:1.2rem}
+ .ficha h2{margin:.2rem 0 .4rem;font-size:1.3rem;color:var(--marca)}
+ #practicar a{display:block;text-decoration:none;background:var(--panel);
+   border:1px solid var(--borde);border-left:4px solid var(--verde);border-radius:12px;
+   padding:.9rem 1.1rem;margin:1.4rem 0 .4rem;color:var(--texto)}
+ #practicar a:hover{border-color:var(--verde)}
+ #practicar b{color:var(--verde);display:block;font-size:1.05rem}
+ #practicar small{color:var(--suave)}
+ .ficha p{margin:.3rem 0;color:var(--suave);font-size:.9rem}
+ .seg{display:flex;gap:.7rem;padding:.55rem .7rem;border-radius:8px;cursor:pointer}
+ .seg:hover{background:rgba(127,127,127,.08)}
+ .seg.activo{background:var(--resalte)}
+ .quien{flex:0 0 5.5rem;font-size:.72rem;text-transform:uppercase;
+        letter-spacing:.03em;padding-top:.35rem;color:var(--suave)}
+ .cuerpo{flex:1;min-width:0}
+ .zh{font-size:1.25rem}
+ .py{font-size:.85rem;color:var(--naranja)}
+ .es{font-size:.88rem;color:var(--suave);font-style:italic}
+ .extra{font-size:.78rem;margin-top:.15rem}
+ .nuevo{color:var(--verde)}
+ .doc{color:var(--morado)}
+ body.sin-py .py{display:none}
+ body.sin-es .es{display:none}
+ body.sin-extra .extra{display:none}
+ body.sin-tablas #tablas{display:none}
+ /* ---------- chuletas ---------- */
+ #tablas{margin-bottom:1.2rem}
+ .tabla{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:.8rem 1rem;margin-bottom:.8rem;overflow-x:auto}
+ .tabla h3{margin:0 0 .5rem;font-size:1rem;color:var(--marca)}
+ .tabla table{border-collapse:collapse;width:100%;font-size:.9rem}
+ .tabla th,.tabla td{text-align:left;padding:.35rem .6rem;border-bottom:1px solid var(--borde);
+        vertical-align:top}
+ .tabla th{color:var(--suave);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+ .tabla td:first-child{font-weight:600;white-space:nowrap}
+ .tabla tr:last-child td{border-bottom:none}
+ .tabla .nota{color:var(--suave);font-size:.82rem;margin:.5rem 0 0;font-style:italic}
+ footer{color:var(--suave);font-size:.8rem;text-align:center;padding:2rem 1rem}
+ kbd{background:var(--panel);border:1px solid var(--borde);border-radius:4px;padding:0 .3rem}
+</style>
+</head>
+<body>
+<header>
+ <div class="fila">
+  <h1>My First Month in London · Mi primer mes en Londres <small>· cap. 1</small></h1>
+  <button id="play">▶ Escuchar</button>
+  <div id="barra"><div id="progreso"></div></div>
+  <span id="reloj">0:00</span>
+  <button id="btn-py">Romanización</button>
+  <button id="btn-es">Español</button>
+  <button id="btn-extra">Notas</button>
+  <button id="btn-tablas">📋 Tablas</button>
+  <button id="btn-vel" title="Velocidad: 1× · 1,25× · 1,5× · 2× · 0,8×">1×</button>
+ </div>
+</header>
+<main>
+ <div class="ficha">
+  <h2>The Arrival · La llegada</h2>
+  <p>nivel A2-B1 · 65 frases · 4:14</p>
+  <p>Las mismas escenas del capítulo chino, esta vez en Londres: aeropuerto, taxi, hotel y primera cena. Joseph es el mismo peruano y le pasa lo mismo, así que puedes comparar los dos idiomas frase por frase.</p>
+  <p style="color:var(--morado)">Morado = frase que ya viene en tu documento de vocabulario ·
+     <span style="color:var(--verde)">verde = palabra nueva</span></p>
+ </div>
+ <div id="tablas"></div>
+ <div id="texto"></div>
+ <div id="practicar"></div>
+ <footer>
+  Clic en cualquier frase para oírla suelta · <kbd>espacio</kbd> reproduce o pausa · <kbd>←</kbd> <kbd>→</kbd> saltan 5 s · el botón de velocidad rota 1×, 1,25×, 1,5×, 2×, 0,8×<br>
+  VASTORIA — voces de Microsoft (edge-tts): en-GB-Libby, en-GB-Ryan, en-GB-Sonia, en-GB-Thomas, en-IE-Connor, en-US-Guy
+ </footer>
+</main>
+<script>
+const D = {"segmentos": [{"voz": "narrador", "texto": "Chapter one. The Arrival.", "es": "Capítulo uno. La llegada.", "archivo": "001.mp3"}, {"voz": "narrador", "texto": "Joseph is from Peru.", "es": "Joseph es de Perú.", "archivo": "002.mp3"}, {"voz": "narrador", "texto": "He is twenty-eight years old and he is a software developer.", "es": "Tiene veintiocho años y es desarrollador de software.", "doc": "I'm a software developer", "archivo": "003.mp3"}, {"voz": "narrador", "texto": "Today is his first time in England.", "es": "Hoy es su primera vez en Inglaterra.", "doc": "It's my first time", "archivo": "004.mp3"}, {"voz": "narrador", "texto": "His flight was delayed three hours.", "es": "Su vuelo se retrasó tres horas.", "doc": "My flight has been delayed", "archivo": "005.mp3"}, {"voz": "narrador", "texto": "It is ten o'clock at night.", "es": "Son las diez de la noche.", "archivo": "006.mp3"}, {"voz": "narrador", "texto": "Joseph is tired, and he is hungry too.", "es": "Joseph está cansado, y también tiene hambre.", "archivo": "007.mp3"}, {"voz": "narrador", "texto": "He can't find his suitcase.", "es": "No encuentra su maleta.", "nuevo": "suitcase — maleta", "archivo": "008.mp3"}, {"voz": "narrador", "texto": "He asks a member of staff.", "es": "Le pregunta a una empleada.", "nuevo": "staff — personal, empleados", "archivo": "009.mp3"}, {"voz": "joseph", "texto": "Excuse me, where's the baggage claim?", "es": "Disculpe, ¿dónde está la recogida de equipaje?", "doc": "Where's the baggage claim?", "archivo": "010.mp3"}, {"voz": "empleado", "texto": "Over there, love. Exit number two.", "es": "Por allí, cariño. Salida número dos.", "nuevo": "love — apelativo cariñoso muy británico con desconocidos", "archivo": "011.mp3"}, {"voz": "joseph", "texto": "Thank you!", "es": "¡Gracias!", "archivo": "012.mp3"}, {"voz": "empleado", "texto": "No worries.", "es": "De nada.", "doc": "No worries", "archivo": "013.mp3"}, {"voz": "narrador", "texto": "Ten minutes later, he finds his suitcase.", "es": "Diez minutos después encuentra su maleta.", "archivo": "014.mp3"}, {"voz": "narrador", "texto": "Outside, it is raining.", "es": "Fuera está lloviendo.", "archivo": "015.mp3"}, {"voz": "narrador", "texto": "He takes a taxi.", "es": "Coge un taxi.", "archivo": "016.mp3"}, {"voz": "taxista", "texto": "Evening. Where to, mate?", "es": "Buenas noches. ¿Adónde, colega?", "nuevo": "mate — colega, tío (informal británico)", "archivo": "017.mp3"}, {"voz": "narrador", "texto": "Joseph doesn't understand.", "es": "Joseph no entiende.", "archivo": "018.mp3"}, {"voz": "joseph", "texto": "Sorry, I didn't catch that. Could you say it again, please?", "es": "Perdón, no lo capté. ¿Puede repetirlo, por favor?", "doc": "Sorry, I didn't catch that · Could you say that again, please?", "archivo": "019.mp3"}, {"voz": "taxista", "texto": "Where — are — you — going?", "es": "¿Adónde... va... usted?", "archivo": "020.mp3"}, {"voz": "joseph", "texto": "Oh, I see! To this address, please.", "es": "¡Ah, ya entiendo! A esta dirección, por favor.", "doc": "I see", "archivo": "021.mp3"}, {"voz": "narrador", "texto": "He shows the driver the address on his phone.", "es": "Le enseña al conductor la dirección en el móvil.", "archivo": "022.mp3"}, {"voz": "taxista", "texto": "No problem. Hop in.", "es": "Sin problema. Suba.", "doc": "No problem", "archivo": "023.mp3"}, {"voz": "narrador", "texto": "In the car, the driver asks him a question.", "es": "En el coche, el conductor le hace una pregunta.", "archivo": "024.mp3"}, {"voz": "taxista", "texto": "So, where are you from?", "es": "Y bien, ¿de dónde es usted?", "doc": "Where are you from?", "archivo": "025.mp3"}, {"voz": "joseph", "texto": "I'm from Peru. From Lima.", "es": "Soy de Perú. De Lima.", "doc": "I'm from...", "archivo": "026.mp3"}, {"voz": "taxista", "texto": "Peru! That's a long way. Your English is very good.", "es": "¡Perú! Eso está lejísimos. Su inglés es muy bueno.", "archivo": "027.mp3"}, {"voz": "joseph", "texto": "Thanks, but I'm still learning.", "es": "Gracias, pero todavía estoy aprendiendo.", "doc": "Sorry, I'm still learning English", "archivo": "028.mp3"}, {"voz": "narrador", "texto": "Half an hour later, the taxi arrives at the hotel.", "es": "Media hora después, el taxi llega al hotel.", "archivo": "029.mp3"}, {"voz": "taxista", "texto": "Here we are. That'll be thirty-five pounds.", "es": "Ya estamos. Son treinta y cinco libras.", "nuevo": "That'll be… — «son…» (precio, muy usado al cobrar)", "archivo": "030.mp3"}, {"voz": "joseph", "texto": "Can I pay by card?", "es": "¿Puedo pagar con tarjeta?", "doc": "Can I pay by card?", "archivo": "031.mp3"}, {"voz": "taxista", "texto": "Of course. Tap here.", "es": "Por supuesto. Acerque aquí.", "nuevo": "tap — pagar acercando la tarjeta", "archivo": "032.mp3"}, {"voz": "joseph", "texto": "Thanks a lot. Keep the change.", "es": "Muchas gracias. Quédese con el cambio.", "doc": "Keep the change", "archivo": "033.mp3"}, {"voz": "taxista", "texto": "Cheers, mate. Have a good one!", "es": "Gracias, colega. ¡Que vaya bien!", "doc": "Have a good one!", "archivo": "034.mp3"}, {"voz": "narrador", "texto": "The receptionist is very friendly.", "es": "La recepcionista es muy amable.", "archivo": "035.mp3"}, {"voz": "recepcion", "texto": "Good evening. How can I help?", "es": "Buenas noches. ¿En qué puedo ayudarle?", "archivo": "036.mp3"}, {"voz": "joseph", "texto": "Good evening. I have a reservation under Yauri.", "es": "Buenas noches. Tengo una reserva a nombre de Yauri.", "doc": "Do you have a reservation?", "archivo": "037.mp3"}, {"voz": "recepcion", "texto": "Could I see your passport, please?", "es": "¿Me permite su pasaporte, por favor?", "doc": "Could I see your passport?", "archivo": "038.mp3"}, {"voz": "narrador", "texto": "Joseph gives her his passport.", "es": "Joseph le da el pasaporte.", "archivo": "039.mp3"}, {"voz": "recepcion", "texto": "Lovely. You're in room three-o-four, on the third floor.", "es": "Estupendo. Está en la habitación 304, en la tercera planta.", "nuevo": "lovely — «estupendo»: en Reino Unido significa «perfecto, ya está»", "archivo": "040.mp3"}, {"voz": "joseph", "texto": "Is breakfast included?", "es": "¿Está incluido el desayuno?", "doc": "Is breakfast included?", "archivo": "041.mp3"}, {"voz": "recepcion", "texto": "It is, from seven to ten.", "es": "Sí, de siete a diez.", "archivo": "042.mp3"}, {"voz": "joseph", "texto": "Great. One more thing — is there a restaurant nearby? I'm starving.", "es": "Genial. Una cosa más: ¿hay algún restaurante cerca? Estoy muerto de hambre.", "nuevo": "I'm starving — estoy muerto de hambre", "archivo": "043.mp3"}, {"voz": "recepcion", "texto": "There is. Turn left outside, it's a five-minute walk.", "es": "Sí que hay. Gire a la izquierda al salir, está a cinco minutos andando.", "doc": "Turn left · It's about a ten-minute walk", "archivo": "044.mp3"}, {"voz": "joseph", "texto": "Thank you so much.", "es": "Muchísimas gracias.", "archivo": "045.mp3"}, {"voz": "narrador", "texto": "Joseph leaves his suitcase in the room and goes out.", "es": "Joseph deja la maleta en la habitación y sale.", "archivo": "046.mp3"}, {"voz": "narrador", "texto": "The restaurant is small, but it's full of people.", "es": "El restaurante es pequeño, pero está lleno de gente.", "archivo": "047.mp3"}, {"voz": "camarero", "texto": "Just one? Right this way.", "es": "¿Solo uno? Por aquí.", "doc": "Right this way", "archivo": "048.mp3"}, {"voz": "joseph", "texto": "Thanks. What do you recommend?", "es": "Gracias. ¿Qué me recomienda?", "doc": "What do you recommend?", "archivo": "049.mp3"}, {"voz": "camarero", "texto": "The fish and chips are very good tonight.", "es": "El pescado con patatas está muy bueno esta noche.", "archivo": "050.mp3"}, {"voz": "joseph", "texto": "I'll have that, then. And some still water, please.", "es": "Entonces tomaré eso. Y agua sin gas, por favor.", "doc": "I'll have that · some still water, please", "archivo": "051.mp3"}, {"voz": "camarero", "texto": "Anything else?", "es": "¿Algo más?", "doc": "Anything else?", "archivo": "052.mp3"}, {"voz": "joseph", "texto": "No, that's all, thanks. Oh — I'm allergic to nuts.", "es": "No, eso es todo, gracias. Ah, soy alérgico a los frutos secos.", "doc": "That's all, thanks · I'm allergic to nuts", "archivo": "053.mp3"}, {"voz": "camarero", "texto": "No nuts in this one. I'll let the kitchen know.", "es": "Este no lleva. Aviso en cocina.", "archivo": "054.mp3"}, {"voz": "narrador", "texto": "Ten minutes later, the food arrives.", "es": "Diez minutos después llega la comida.", "archivo": "055.mp3"}, {"voz": "narrador", "texto": "It is delicious.", "es": "Está delicioso.", "doc": "It was delicious", "archivo": "056.mp3"}, {"voz": "narrador", "texto": "Joseph thinks: this is my first meal in England.", "es": "Joseph piensa: esta es mi primera comida en Inglaterra.", "archivo": "057.mp3"}, {"voz": "joseph", "texto": "Excuse me, could we get the bill, please?", "es": "Disculpe, ¿nos trae la cuenta, por favor?", "doc": "Could we get the check, please?", "archivo": "058.mp3"}, {"voz": "camarero", "texto": "Right away. That's eighteen pounds fifty.", "es": "Enseguida. Son dieciocho libras con cincuenta.", "archivo": "059.mp3"}, {"voz": "narrador", "texto": "In England they say «bill»; in the United States, «check».", "es": "En Inglaterra dicen «bill»; en Estados Unidos, «check».", "nuevo": "bill (UK) = check (US) — la cuenta", "archivo": "060.mp3"}, {"voz": "narrador", "texto": "On the way back to the hotel, the rain stops.", "es": "De camino al hotel, la lluvia para.", "archivo": "061.mp3"}, {"voz": "narrador", "texto": "London at night is louder than he expected.", "es": "Londres de noche es más ruidoso de lo que esperaba.", "archivo": "062.mp3"}, {"voz": "narrador", "texto": "Joseph is a bit nervous, but he is happy.", "es": "Joseph está algo nervioso, pero está contento.", "doc": "a bit nervous", "archivo": "063.mp3"}, {"voz": "narrador", "texto": "Tomorrow is his first day at work.", "es": "Mañana es su primer día de trabajo.", "archivo": "064.mp3"}, {"voz": "narrador", "texto": "He says to himself: you can do this.", "es": "Se dice a sí mismo: tú puedes con esto.", "archivo": "065.mp3"}], "voces": {"narrador": {"nombre": "Narrador", "edge": "en-GB-RyanNeural", "color": "azul"}, "joseph": {"nombre": "Joseph", "edge": "en-US-GuyNeural", "color": "verde"}, "empleado": {"nombre": "Airport staff", "edge": "en-GB-SoniaNeural", "color": "morado"}, "taxista": {"nombre": "Cab driver", "edge": "en-GB-ThomasNeural", "color": "naranja"}, "recepcion": {"nombre": "Receptionist", "edge": "en-GB-LibbyNeural", "color": "celeste"}, "camarero": {"nombre": "Waiter", "edge": "en-IE-ConnorNeural", "color": "dorado"}}, "tiempos": [{"inicio": 0.0, "fin": 3.48}, {"inicio": 3.984, "fin": 6.384}, {"inicio": 6.888, "fin": 10.848}, {"inicio": 11.352, "fin": 14.424}, {"inicio": 14.928, "fin": 17.856}, {"inicio": 18.36, "fin": 20.784}, {"inicio": 21.288, "fin": 24.888}, {"inicio": 25.392, "fin": 28.104}, {"inicio": 28.608, "fin": 31.176}, {"inicio": 31.68, "fin": 34.8}, {"inicio": 35.304, "fin": 38.736}, {"inicio": 39.24, "fin": 41.016}, {"inicio": 41.52, "fin": 43.296}, {"inicio": 43.8, "fin": 47.4}, {"inicio": 47.904, "fin": 50.688}, {"inicio": 51.192, "fin": 53.328}, {"inicio": 53.832, "fin": 57.144}, {"inicio": 57.648, "fin": 60.192}, {"inicio": 60.696, "fin": 65.928}, {"inicio": 66.432, "fin": 69.288}, {"inicio": 69.792, "fin": 74.424}, {"inicio": 74.928, "fin": 78.168}, {"inicio": 78.672, "fin": 81.792}, {"inicio": 82.296, "fin": 85.824}, {"inicio": 86.328, "fin": 88.752}, {"inicio": 89.256, "fin": 93.0}, {"inicio": 93.504, "fin": 99.168}, {"inicio": 99.672, "fin": 102.36}, {"inicio": 102.864, "fin": 106.848}, {"inicio": 107.352, "fin": 111.504}, {"inicio": 112.008, "fin": 114.192}, {"inicio": 114.696, "fin": 117.792}, {"inicio": 118.296, "fin": 121.992}, {"inicio": 122.496, "fin": 126.192}, {"inicio": 126.696, "fin": 129.528}, {"inicio": 130.032, "fin": 133.752}, {"inicio": 134.256, "fin": 138.72}, {"inicio": 139.224, "fin": 142.2}, {"inicio": 142.704, "fin": 145.608}, {"inicio": 146.112, "fin": 151.416}, {"inicio": 151.92, "fin": 154.248}, {"inicio": 154.752, "fin": 157.608}, {"inicio": 158.112, "fin": 164.664}, {"inicio": 165.168, "fin": 170.496}, {"inicio": 171.0, "fin": 173.16}, {"inicio": 173.664, "fin": 177.408}, {"inicio": 177.912, "fin": 181.368}, {"inicio": 181.872, "fin": 185.28}, {"inicio": 185.784, "fin": 189.432}, {"inicio": 189.936, "fin": 192.84}, {"inicio": 193.344, "fin": 198.312}, {"inicio": 198.816, "fin": 200.592}, {"inicio": 201.096, "fin": 206.4}, {"inicio": 206.904, "fin": 211.176}, {"inicio": 211.68, "fin": 214.824}, {"inicio": 215.328, "fin": 217.296}, {"inicio": 217.8, "fin": 221.592}, {"inicio": 222.096, "fin": 225.48}, {"inicio": 225.984, "fin": 230.208}, {"inicio": 230.712, "fin": 235.008}, {"inicio": 235.512, "fin": 239.136}, {"inicio": 239.64, "fin": 242.808}, {"inicio": 243.312, "fin": 246.744}, {"inicio": 247.248, "fin": 250.272}, {"inicio": 250.776, "fin": 254.016}], "tablas": [], "temas": []};
+const audio = new Audio("cap01.mp3");
+const cont = document.getElementById("texto");
+let indice = -1, sueltoActual = null;
+
+D.segmentos.forEach((s, i) => {
+  const d = document.createElement("div");
+  d.className = "seg"; d.dataset.i = i;
+  const q = document.createElement("div");
+  q.className = "quien";
+  q.textContent = D.voces[s.voz] ? D.voces[s.voz].nombre : s.voz;
+  q.style.color = "var(--" + (D.voces[s.voz] ? D.voces[s.voz].color : "suave") + ")";
+  const c = document.createElement("div"); c.className = "cuerpo";
+  const zh = document.createElement("div"); zh.className = "zh"; zh.textContent = s.texto;
+  c.append(zh);
+  if (s.py) { const py = document.createElement("div"); py.className = "py"; py.textContent = s.py; c.append(py); }
+  const es = document.createElement("div"); es.className = "es"; es.textContent = s.es;
+  c.append(es);
+  if (s.nuevo) { const e = document.createElement("div"); e.className = "extra nuevo"; e.textContent = "◆ " + s.nuevo; c.append(e); }
+  if (s.doc)   { const e = document.createElement("div"); e.className = "extra doc";   e.textContent = "▪ en tu documento: " + s.doc; c.append(e); }
+  d.append(q, c);
+  d.onclick = () => reproducirSuelto(i);
+  cont.append(d);
+});
+
+function fmt(t){ t=Math.max(0,t|0); return (t/60|0)+":"+String(t%60).padStart(2,"0"); }
+
+function marcar(i){
+  if (i === indice) return;
+  document.querySelectorAll(".seg.activo").forEach(n=>n.classList.remove("activo"));
+  indice = i;
+  const n = cont.children[i];
+  if (n){ n.classList.add("activo");
+    const r = n.getBoundingClientRect();
+    if (r.top < 90 || r.bottom > innerHeight-40) n.scrollIntoView({block:"center",behavior:"smooth"});
+  }
+}
+
+audio.addEventListener("timeupdate", () => {
+  const t = audio.currentTime;
+  document.getElementById("progreso").style.width = (100*t/(audio.duration||1))+"%";
+  document.getElementById("reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  const i = D.tiempos.findIndex(s => t >= s.inicio && t < s.fin);
+  if (i >= 0) marcar(i);
+});
+audio.addEventListener("ended", () => { play.textContent = "▶ Escuchar"; });
+
+const play = document.getElementById("play");
+play.onclick = () => {
+  if (audio.paused){ audio.play(); play.textContent = "⏸ Pausa"; }
+  else { audio.pause(); play.textContent = "▶ Escuchar"; }
+};
+document.getElementById("barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+
+function reproducirSuelto(i){
+  audio.pause(); play.textContent = "▶ Escuchar";
+  if (sueltoActual) sueltoActual.pause();
+  sueltoActual = new Audio("audio/" + D.segmentos[i].archivo);
+  sueltoActual.playbackRate = audio.playbackRate;
+  sueltoActual.play().catch(()=>{});
+  marcar(i);
+}
+
+function alterna(id, clase){
+  const b = document.getElementById(id);
+  b.classList.add("on");
+  b.onclick = () => { document.body.classList.toggle(clase); b.classList.toggle("on"); };
+}
+if (D.segmentos.some(s => s.py)) alterna("btn-py","sin-py");
+else document.getElementById("btn-py").style.display = "none";
+alterna("btn-es","sin-es"); alterna("btn-extra","sin-extra");
+
+/* chuletas: tablas del guion, encima de la transcripción */
+const tablas = D.tablas || [];
+if (tablas.length) {
+  const zona = document.getElementById("tablas");
+  tablas.forEach(t => {
+    const caja = document.createElement("div"); caja.className = "tabla";
+    const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+    const tb = document.createElement("table");
+    if (t.cabecera && t.cabecera.length) {
+      const tr = document.createElement("tr");
+      t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+      tb.append(tr);
+    }
+    (t.filas || []).forEach(f => {
+      const tr = document.createElement("tr");
+      f.forEach(c => { const td = document.createElement("td"); td.textContent = c; tr.append(td); });
+      tb.append(tr);
+    });
+    caja.append(tb);
+    if (t.nota) { const n = document.createElement("p"); n.className = "nota"; n.textContent = t.nota; caja.append(n); }
+    zona.append(caja);
+  });
+  alterna("btn-tablas","sin-tablas");
+} else document.getElementById("btn-tablas").style.display = "none";
+
+/* cierra el círculo: del episodio a las preguntas de sus propios temas */
+if (D.temas && D.temas.length){
+  const a = document.createElement("a");
+  a.href = "../../../examen/bachillerato.html?temas=" + D.temas.join(",");
+  const b = document.createElement("b"); b.textContent = "📝 Practicar este episodio";
+  const s2 = document.createElement("small");
+  s2.textContent = "Las preguntas de los " + D.temas.length + " temas que acabas de oír, con corrección al instante.";
+  a.append(b, s2);
+  document.getElementById("practicar").append(a);
+}
+
+/* velocidad: rota 1 → 1,25 → 1,5 → 2 → 0,8; se recuerda entre episodios */
+const VELOCIDADES = [1, 1.25, 1.5, 2, 0.8];
+const btnVel = document.getElementById("btn-vel");
+function ponerVelocidad(v){
+  audio.playbackRate = v;
+  if (sueltoActual) sueltoActual.playbackRate = v;
+  btnVel.textContent = String(v).replace(".", ",") + "×";
+  btnVel.classList.toggle("on", v !== 1);
+  try{ localStorage.setItem("vastoria_velocidad", String(v)); }catch(e){}
+}
+btnVel.onclick = () => {
+  const i = VELOCIDADES.indexOf(audio.playbackRate);
+  ponerVelocidad(VELOCIDADES[(i + 1) % VELOCIDADES.length]);
+};
+try{
+  const guardada = parseFloat(localStorage.getItem("vastoria_velocidad"));
+  if (VELOCIDADES.includes(guardada)) ponerVelocidad(guardada);
+}catch(e){}
+
+addEventListener("keydown", e => {
+  if (e.code === "Space"){ e.preventDefault(); play.click(); }
+  if (e.key === "ArrowRight") audio.currentTime += 5;
+  if (e.key === "ArrowLeft")  audio.currentTime -= 5;
+});
+</script>
+</body>
+</html>

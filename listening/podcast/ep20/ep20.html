@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English for the Exam · Inglés para el examen · Functions II: conversation — opinions, disagreeing politely, complaints, apologies, thanks, interrupting, news</title>
+<style>
+ :root{--bg:#f6f7f9;--panel:#fff;--texto:#1c2833;--suave:#5D6D7E;--borde:#e2e6ea;
+       --marca:#1A5276;--resalte:#fff3cd;
+       --azul:#1A5276;--verde:#1E8449;--naranja:#D35400;--morado:#6C3483;
+       --celeste:#2E86C1;--dorado:#B7950B;}
+ @media (prefers-color-scheme:dark){
+  :root{--bg:#14181d;--panel:#1c2229;--texto:#e8ecef;--suave:#9aa7b4;--borde:#2b333c;
+        --marca:#5dade2;--resalte:#3d3a1f;
+        --azul:#5dade2;--verde:#52be80;--naranja:#e59866;--morado:#bb8fce;
+        --celeste:#5dade2;--dorado:#d4ac0d;}}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--texto);
+      font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55}
+ header{position:sticky;top:0;z-index:20;background:var(--panel);
+        border-bottom:1px solid var(--borde);padding:.7rem 1rem;
+        box-shadow:0 1px 8px rgba(0,0,0,.06)}
+ .fila{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;
+       max-width:820px;margin:0 auto}
+ h1{font-size:1rem;margin:0;color:var(--marca);white-space:nowrap}
+ h1 small{color:var(--suave);font-weight:400}
+ button{border:1px solid var(--borde);background:var(--bg);color:var(--texto);
+        border-radius:8px;padding:.4rem .7rem;cursor:pointer;font:inherit;font-size:.85rem}
+ button:hover{border-color:var(--marca);color:var(--marca)}
+ button.on{background:var(--marca);color:#fff;border-color:var(--marca)}
+ #barra{flex:1 1 8rem;height:6px;background:var(--borde);border-radius:3px;
+        cursor:pointer;min-width:6rem;position:relative}
+ #progreso{height:100%;width:0;background:var(--marca);border-radius:3px}
+ #reloj{font-size:.8rem;color:var(--suave);font-variant-numeric:tabular-nums}
+ main{max-width:820px;margin:0 auto;padding:1rem}
+ .ficha{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:1rem;margin-bottom:1.2rem}
+ .ficha h2{margin:.2rem 0 .4rem;font-size:1.3rem;color:var(--marca)}
+ #practicar a{display:block;text-decoration:none;background:var(--panel);
+   border:1px solid var(--borde);border-left:4px solid var(--verde);border-radius:12px;
+   padding:.9rem 1.1rem;margin:1.4rem 0 .4rem;color:var(--texto)}
+ #practicar a:hover{border-color:var(--verde)}
+ #practicar b{color:var(--verde);display:block;font-size:1.05rem}
+ #practicar small{color:var(--suave)}
+ .ficha p{margin:.3rem 0;color:var(--suave);font-size:.9rem}
+ .seg{display:flex;gap:.7rem;padding:.55rem .7rem;border-radius:8px;cursor:pointer}
+ .seg:hover{background:rgba(127,127,127,.08)}
+ .seg.activo{background:var(--resalte)}
+ .quien{flex:0 0 5.5rem;font-size:.72rem;text-transform:uppercase;
+        letter-spacing:.03em;padding-top:.35rem;color:var(--suave)}
+ .cuerpo{flex:1;min-width:0}
+ .zh{font-size:1.25rem}
+ .py{font-size:.85rem;color:var(--naranja)}
+ .es{font-size:.88rem;color:var(--suave);font-style:italic}
+ .extra{font-size:.78rem;margin-top:.15rem}
+ .nuevo{color:var(--verde)}
+ .doc{color:var(--morado)}
+ body.sin-py .py{display:none}
+ body.sin-es .es{display:none}
+ body.sin-extra .extra{display:none}
+ body.sin-tablas #tablas{display:none}
+ /* ---------- chuletas ---------- */
+ #tablas{margin-bottom:1.2rem}
+ .tabla{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:.8rem 1rem;margin-bottom:.8rem;overflow-x:auto}
+ .tabla h3{margin:0 0 .5rem;font-size:1rem;color:var(--marca)}
+ .tabla table{border-collapse:collapse;width:100%;font-size:.9rem}
+ .tabla th,.tabla td{text-align:left;padding:.35rem .6rem;border-bottom:1px solid var(--borde);
+        vertical-align:top}
+ .tabla th{color:var(--suave);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+ .tabla td:first-child{font-weight:600;white-space:nowrap}
+ .tabla td .es{display:block;margin-top:.15rem}
+ .tabla tr:last-child td{border-bottom:none}
+ .tabla .nota{color:var(--suave);font-size:.82rem;margin:.5rem 0 0;font-style:italic}
+ /* ---------- modo vídeo ---------- */
+ #video{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;
+        flex-direction:column;padding:1.2rem clamp(1rem,4vw,3rem)}
+ body.video #video{display:flex}
+ body.video{overflow:hidden}
+ #v-cab{display:flex;align-items:center;gap:.8rem;color:var(--suave);font-size:.85rem}
+ #v-barra{flex:1;height:6px;background:var(--panel);border-radius:3px;cursor:pointer;overflow:hidden}
+ #v-prog{height:100%;width:0;background:var(--marca)}
+ #v-centro{flex:1;display:flex;flex-direction:column;justify-content:center;
+           align-items:center;gap:1rem;text-align:center;min-height:0;overflow-y:auto}
+ #v-quien{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+ #v-texto{font-size:clamp(1.5rem,3.6vw,2.9rem);line-height:1.3;font-weight:600;max-width:22ch}
+ #v-es{font-size:clamp(1rem,1.7vw,1.35rem);color:var(--suave);font-style:italic;max-width:30ch}
+ #v-tabla{width:100%;max-width:960px;margin-top:.4rem}
+ #v-tabla h3{margin:0 0 .4rem;font-size:.9rem;color:var(--marca)}
+ #v-tabla table{border-collapse:collapse;width:100%;font-size:clamp(.72rem,1.1vw,.95rem)}
+ #v-tabla th,#v-tabla td{padding:.3rem .5rem;border-bottom:1px solid var(--borde);
+        text-align:left;vertical-align:top;opacity:.42}
+ #v-tabla th{font-size:.72rem;text-transform:uppercase;color:var(--suave);opacity:.6}
+ #v-tabla tr.foco td{opacity:1;background:var(--resalte)}
+ #v-tabla td .es{display:block;font-size:.88em}
+ #v-pie{display:flex;align-items:center;justify-content:center;gap:.6rem;padding-top:.8rem}
+ #v-pie button{font-size:1rem;padding:.45rem .9rem}
+ #v-salir{margin-left:auto}
+ @media(max-width:700px){ #v-texto{max-width:100%} #v-tabla{display:none} }
+ footer{color:var(--suave);font-size:.8rem;text-align:center;padding:2rem 1rem}
+ kbd{background:var(--panel);border:1px solid var(--borde);border-radius:4px;padding:0 .3rem}
+</style>
+</head>
+<body>
+<header>
+ <div class="fila">
+  <h1>English for the Exam · Inglés para el examen <small>· ep. 20</small></h1>
+  <button id="play">▶ Escuchar</button>
+  <div id="barra"><div id="progreso"></div></div>
+  <span id="reloj">0:00</span>
+  <button id="btn-py">Romanización</button>
+  <button id="btn-es">Español</button>
+  <button id="btn-extra">Notas</button>
+  <button id="btn-tablas">📋 Tablas</button>
+  <button id="btn-video">🎬 Ver como vídeo</button>
+  <button id="btn-vel" title="Velocidad: 1× · 1,25× · 1,5× · 2× · 0,8×">1×</button>
+ </div>
+</header>
+
+<div id="video">
+ <div id="v-cab">
+  <b>ep. 20</b>
+  <span id="v-titulo">Funciones II: conversación — opinar, discrepar con tacto, quejas, disculpas, agradecer, interrumpir, noticias</span>
+  <div id="v-barra"><div id="v-prog"></div></div>
+  <span id="v-reloj">0:00</span>
+ </div>
+ <div id="v-centro">
+  <div id="v-quien"></div>
+  <div id="v-texto"></div>
+  <div id="v-es"></div>
+  <div id="v-tabla"></div>
+ </div>
+ <div id="v-pie">
+  <button id="v-atras" title="Atrás 5 s">⏪</button>
+  <button id="v-play">▶</button>
+  <button id="v-alante" title="Adelante 5 s">⏩</button>
+  <button id="v-vel" title="Velocidad">1×</button>
+  <button id="v-salir">✕ Salir</button>
+ </div>
+</div>
+<main>
+ <div class="ficha">
+  <h2>Functions II: conversation — opinions, disagreeing politely, complaints, apologies, thanks, interrupting, news · Funciones II: conversación — opinar, discrepar con tacto, quejas, disculpas, agradecer, interrumpir, noticias</h2>
+  <p>nivel B1-B2 · 74 frases · 8:12</p>
+  <p>Las funciones del nivel avanzado: dar y pedir opiniones, acuerdo y desacuerdo suave, sugerencias cuidadosas, ventajas y desventajas, quejas y disculpas, gratitud, interrumpir y cambiar de tema, dar noticias, simpatía y alivio, animar, permiso y ofrecimientos, y cerrar una conversación. En diálogos entre Ava y Tom con el profesor señalando la fórmula. Práctica con pausas. Cubre 'Language used to break off a conversation, explain and check understanding, agree, give and respond to compliments, make careful suggestions, show careful disagreement, discuss advantages and disadvantages, introduce requests, show gratitude, encourage, interrupt and announce news, offer and ask for help, change the subject, generalize, show sympathy, concern and relief, make complaints, tell important news, talk about hopes and worries, discuss moral dilemmas, give and respond to opinions, make offers, ask for permission, give reasons and results'.</p>
+  <p style="color:var(--morado)">Morado = frase que ya viene en tu documento de vocabulario ·
+     <span style="color:var(--verde)">verde = palabra nueva</span></p>
+ </div>
+ <div id="tablas"></div>
+ <div id="texto"></div>
+ <div id="practicar"></div>
+ <footer>
+  Clic en cualquier frase para oírla suelta · <kbd>espacio</kbd> reproduce o pausa · <kbd>←</kbd> <kbd>→</kbd> saltan 5 s · el botón de velocidad rota 1×, 1,25×, 1,5×, 2×, 0,8×<br>
+  VASTORIA — voces de Microsoft (edge-tts): en-US-AndrewMultilingual, en-US-Ava, en-US-Brian, es-MX-Jorge, es-PE-Camila
+ </footer>
+</main>
+<script>
+const D = {"segmentos": [{"voz": "profesor", "texto": "Inglés para el examen, episodio veinte. Funciones dos: la conversación. Opinar, discrepar sin ofender, quejarse, disculparse, agradecer, interrumpir, dar noticias. Ava y Tom conversan; yo señalo las fórmulas.", "es": "", "archivo": "001.mp3"}, {"voz": "profesor", "texto": "En este nivel, el examen no solo pregunta qué se dice, sino qué se dice con tacto. Casi siempre la opción correcta es la más suave y la más larga; la incorrecta, la traducción literal.", "es": "", "archivo": "002.mp3"}, {"voz": "profesor", "texto": "Escena uno: opiniones y desacuerdo.", "es": "", "archivo": "003.mp3"}, {"voz": "tom", "texto": "What do you think of the new schedule?", "es": "¿Qué opinas del nuevo horario?", "archivo": "004.mp3"}, {"voz": "ava", "texto": "In my opinion, it's a good idea. We'll have more time in the afternoons.", "es": "En mi opinión, es buena idea. Tendremos más tiempo por las tardes.", "archivo": "005.mp3"}, {"voz": "tom", "texto": "I see your point, but I'm not sure I agree. Starting at seven is too early for most people.", "es": "Entiendo tu punto, pero no estoy seguro de estar de acuerdo. Empezar a las siete es muy temprano para la mayoría.", "archivo": "006.mp3"}, {"voz": "ava", "texto": "That's true up to a point. Perhaps we could start at eight instead?", "es": "Es verdad hasta cierto punto. ¿Quizá podríamos empezar a las ocho?", "archivo": "007.mp3"}, {"voz": "tom", "texto": "Absolutely. I couldn't agree more.", "es": "Totalmente. No podría estar más de acuerdo.", "archivo": "008.mp3"}, {"voz": "profesor", "texto": "What do you think of, nunca how do you think. In my opinion. I see your point, but: reconoces antes de discrepar. Up to a point: hasta cierto punto. Perhaps we could: sugerencia cuidadosa. Y nunca I am agree: agree es verbo.", "es": "", "archivo": "009.mp3"}, {"voz": "profesor", "texto": "Escena dos: ventajas, desventajas y generalizar.", "es": "", "archivo": "010.mp3"}, {"voz": "ava", "texto": "One of the main advantages of living in the city is that everything is close.", "es": "Una de las principales ventajas de vivir en la ciudad es que todo está cerca.", "archivo": "011.mp3"}, {"voz": "tom", "texto": "On the other hand, the main drawback is the noise. Generally speaking, people sleep better in the suburbs.", "es": "Por otro lado, la principal desventaja es el ruido. En general, la gente duerme mejor en las afueras.", "archivo": "012.mp3"}, {"voz": "profesor", "texto": "On the one hand, on the other hand: nunca in the other hand. Drawback o downside, la desventaja. Generally speaking, on the whole, para generalizar.", "es": "", "archivo": "013.mp3"}, {"voz": "profesor", "texto": "Escena tres: una queja en el hotel, y la respuesta.", "es": "", "archivo": "014.mp3"}, {"voz": "tom", "texto": "I'm sorry, but there's a problem with my room. It hasn't been cleaned. Could you send someone up?", "es": "Disculpe, hay un problema con mi habitación. No la han limpiado. ¿Podría enviar a alguien?", "archivo": "015.mp3"}, {"voz": "ava", "texto": "I do apologise, sir. I'll sort it out right away.", "es": "Le pido disculpas, señor. Lo soluciono ahora mismo.", "archivo": "016.mp3"}, {"voz": "profesor", "texto": "La queja empieza con I'm sorry, but, o I'm afraid: cortés y firme. Sort it out, solucionarlo. Y en la respuesta, I do apologise: ese do refuerza la disculpa.", "es": "", "archivo": "017.mp3"}, {"voz": "profesor", "texto": "Para devolver un producto:", "es": "", "archivo": "018.mp3"}, {"voz": "tom", "texto": "I bought this yesterday and it doesn't work. I'd like a refund, please.", "es": "Compré esto ayer y no funciona. Quisiera un reembolso, por favor.", "archivo": "019.mp3"}, {"voz": "profesor", "texto": "A refund, el reembolso; an exchange, un cambio. Nunca reclaim: es falso amigo.", "es": "", "archivo": "020.mp3"}, {"voz": "profesor", "texto": "Escena cuatro: disculpas y agradecimiento.", "es": "", "archivo": "021.mp3"}, {"voz": "ava", "texto": "I'm really sorry I'm late. The traffic was terrible.", "es": "Lo siento mucho, llego tarde. El tráfico estaba terrible.", "archivo": "022.mp3"}, {"voz": "tom", "texto": "Don't worry, it doesn't matter. Thanks so much for covering my shift yesterday, by the way. I really appreciate it.", "es": "No te preocupes, no importa. Por cierto, muchas gracias por cubrir mi turno ayer. Te lo agradezco de verdad.", "archivo": "023.mp3"}, {"voz": "ava", "texto": "Don't mention it. You'd do the same for me.", "es": "No hay de qué. Tú harías lo mismo por mí.", "archivo": "024.mp3"}, {"voz": "tom", "texto": "I owe you one.", "es": "Te debo una.", "archivo": "025.mp3"}, {"voz": "profesor", "texto": "Para aceptar una disculpa: don't worry, it doesn't matter, never mind. Nunca you're welcome, que es para gracias. Para responder a gracias: you're welcome, don't mention it, not at all, my pleasure. I owe you one: te debo una.", "es": "", "archivo": "026.mp3"}, {"voz": "profesor", "texto": "Escena cinco: pedir un favor grande, permiso, y ofrecer ayuda.", "es": "", "archivo": "027.mp3"}, {"voz": "ava", "texto": "Sorry to bother you. I was wondering if you could possibly lend me your car this weekend.", "es": "Perdona que te moleste. Me preguntaba si podrías prestarme tu carro este fin de semana.", "archivo": "028.mp3"}, {"voz": "tom", "texto": "Sure, no problem. Do you mind if I ask what for?", "es": "Claro, sin problema. ¿Te importa si pregunto para qué?", "archivo": "029.mp3"}, {"voz": "ava", "texto": "Not at all. I'm moving house. Would you like a hand with anything in return?", "es": "En absoluto. Me mudo. ¿Quieres que te ayude con algo a cambio?", "archivo": "030.mp3"}, {"voz": "profesor", "texto": "I was wondering if you could: la petición más cortés. Do you mind if I: permiso; y la respuesta que da permiso es negativa: not at all, go ahead. Would you like a hand, shall I, let me help: ofrecer.", "es": "", "archivo": "031.mp3"}, {"voz": "profesor", "texto": "Escena seis: interrumpir, cambiar de tema, dar noticias.", "es": "", "archivo": "032.mp3"}, {"voz": "tom", "texto": "So, as I was saying, the budget for next year…", "es": "Bueno, como decía, el presupuesto del próximo año…", "archivo": "033.mp3"}, {"voz": "ava", "texto": "Sorry to interrupt, but could I just add something? By the way, have you heard the news? Guess what: Marta's been promoted!", "es": "Perdón por interrumpir, ¿puedo añadir algo? Por cierto, ¿te enteraste? ¡Adivina qué: ascendieron a Marta!", "archivo": "034.mp3"}, {"voz": "tom", "texto": "No way! That's fantastic. Anyway, going back to the budget…", "es": "¡No me digas! Es fantástico. En fin, volviendo al presupuesto…", "archivo": "035.mp3"}, {"voz": "profesor", "texto": "Sorry to interrupt, but. By the way, that reminds me: cambiar de tema. Guess what, you'll never guess: dar una noticia. No way, really, you're kidding: sorpresa. Anyway, going back to: volver al tema.", "es": "", "archivo": "036.mp3"}, {"voz": "profesor", "texto": "Y para una noticia mala, se prepara al oyente:", "es": "", "archivo": "037.mp3"}, {"voz": "ava", "texto": "I'm afraid I've got some bad news. You'd better sit down.", "es": "Me temo que tengo malas noticias. Mejor siéntate.", "archivo": "038.mp3"}, {"voz": "profesor", "texto": "News es incontable: some news, nunca a new.", "es": "", "archivo": "039.mp3"}, {"voz": "profesor", "texto": "Escena siete: simpatía, preocupación, alivio y ánimo.", "es": "", "archivo": "040.mp3"}, {"voz": "tom", "texto": "You look worried. Is everything all right?", "es": "Pareces preocupada. ¿Va todo bien?", "archivo": "041.mp3"}, {"voz": "ava", "texto": "My mum's in hospital. I failed my driving test again, and I'm so worried about the exam.", "es": "Mi mamá está en el hospital. Reprobé el examen de manejo otra vez, y estoy muy preocupada por el examen.", "archivo": "042.mp3"}, {"voz": "tom", "texto": "Oh no, I'm so sorry to hear that. Is there anything I can do? And don't worry about the exam: you've worked really hard. You'll be fine.", "es": "Ay, cuánto lo siento. ¿Puedo hacer algo? Y no te preocupes por el examen: has trabajado muchísimo. Te irá bien.", "archivo": "043.mp3"}, {"voz": "ava", "texto": "Thanks. Oh, the hospital just texted: she's fine. What a relief!", "es": "Gracias. Ah, el hospital acaba de escribir: está bien. ¡Qué alivio!", "archivo": "044.mp3"}, {"voz": "profesor", "texto": "I'm so sorry to hear that. Is there anything I can do. Worried about, con about. You'll be fine, keep it up, go for it: animar. What a relief, thank goodness: alivio.", "es": "", "archivo": "045.mp3"}, {"voz": "profesor", "texto": "Escena ocho: comprobar que entiendes, y cerrar la conversación.", "es": "", "archivo": "046.mp3"}, {"voz": "tom", "texto": "So, you fill in the form first, then submit it online. Does that make sense?", "es": "Entonces, primero rellenas el formulario y luego lo envías en línea. ¿Tiene sentido?", "archivo": "047.mp3"}, {"voz": "ava", "texto": "So, you mean I don't need to print it? Is that right?", "es": "O sea, ¿que no necesito imprimirlo? ¿Es así?", "archivo": "048.mp3"}, {"voz": "tom", "texto": "Exactly. In other words, everything is online. Anyway, I'd better let you go. It was great talking to you.", "es": "Exacto. En otras palabras, todo es en línea. En fin, no te entretengo más. Fue genial hablar contigo.", "archivo": "049.mp3"}, {"voz": "profesor", "texto": "Does that make sense: comprobar que te entienden. So, you mean, is that right: comprobar que entiendes. In other words: aclarar. I'd better let you go, I must be going: cerrar.", "es": "", "archivo": "050.mp3"}, {"voz": "profesor", "texto": "Practica. Ava describe la situación. Tú dices la fórmula.", "es": "", "archivo": "051.mp3"}, {"voz": "ava", "texto": "You want to disagree with your boss, politely.", "es": "→ ¿qué dices?", "pausa": 3, "archivo": "052.mp3"}, {"voz": "tom", "texto": "I see your point, but I'm not sure I agree.", "es": "Entiendo tu punto, pero no estoy seguro de estar de acuerdo.", "archivo": "053.mp3"}, {"voz": "ava", "texto": "You want to suggest something carefully in a meeting.", "es": "→ ¿qué dices?", "pausa": 3, "archivo": "054.mp3"}, {"voz": "tom", "texto": "Perhaps we could consider moving the meeting?", "es": "¿Quizá podríamos considerar mover la reunión?", "archivo": "055.mp3"}, {"voz": "ava", "texto": "Your hotel room hasn't been cleaned.", "es": "→ ¿qué dices?", "pausa": 3, "archivo": "056.mp3"}, {"voz": "tom", "texto": "I'm sorry, but the room hasn't been cleaned. Could you sort it out?", "es": "Disculpe, no han limpiado la habitación. ¿Podría solucionarlo?", "archivo": "057.mp3"}, {"voz": "ava", "texto": "Someone says: thanks so much for your help.", "es": "→ ¿qué respondes?", "pausa": 3, "archivo": "058.mp3"}, {"voz": "tom", "texto": "Don't mention it.", "es": "No hay de qué.", "archivo": "059.mp3"}, {"voz": "ava", "texto": "Someone says: I'm really sorry, I broke your cup.", "es": "→ ¿qué respondes?", "pausa": 3, "archivo": "060.mp3"}, {"voz": "tom", "texto": "Don't worry, it doesn't matter.", "es": "No te preocupes, no importa.", "archivo": "061.mp3"}, {"voz": "ava", "texto": "Someone asks: do you mind if I sit here? You want to say yes.", "es": "→ ¿qué respondes?", "pausa": 3, "archivo": "062.mp3"}, {"voz": "tom", "texto": "Not at all. Go ahead.", "es": "En absoluto. Adelante.", "archivo": "063.mp3"}, {"voz": "ava", "texto": "You want to add something while someone is speaking.", "es": "→ ¿qué dices?", "pausa": 3, "archivo": "064.mp3"}, {"voz": "tom", "texto": "Sorry to interrupt, but could I just add something?", "es": "Perdón por interrumpir, ¿puedo añadir algo?", "archivo": "065.mp3"}, {"voz": "ava", "texto": "You have some exciting news to tell.", "es": "→ ¿cómo empiezas?", "pausa": 3, "archivo": "066.mp3"}, {"voz": "tom", "texto": "Guess what? I've been promoted!", "es": "¿Adivina qué? ¡Me ascendieron!", "archivo": "067.mp3"}, {"voz": "ava", "texto": "A friend says their grandmother died.", "es": "→ ¿qué dices?", "pausa": 3, "archivo": "068.mp3"}, {"voz": "tom", "texto": "I'm so sorry for your loss.", "es": "Lamento mucho tu pérdida.", "archivo": "069.mp3"}, {"voz": "ava", "texto": "You want to end a phone call politely.", "es": "→ ¿qué dices?", "pausa": 3, "archivo": "070.mp3"}, {"voz": "tom", "texto": "Anyway, I'd better let you go. It was great talking to you.", "es": "En fin, no te entretengo más. Fue genial hablar contigo.", "archivo": "071.mp3"}, {"voz": "profesor", "texto": "Resumen. La opción correcta suele ser la más suave: I see your point, but; perhaps we could; I was wondering if you could; I'm sorry, but there's a problem. Don't mention it para gracias; don't worry para disculpas; not at all para do you mind.", "es": "", "archivo": "072.mp3"}, {"voz": "profesor", "texto": "Sorry to interrupt; by the way; guess what; I'm afraid I've got some bad news; what a relief; I'd better let you go.", "es": "", "archivo": "073.mp3"}, {"voz": "profesor", "texto": "Último episodio, el veintiuno: comprensión de lectura. La estrategia para las dos lecturas del examen, con un texto real resuelto en voz alta. Nos vemos.", "es": "", "archivo": "074.mp3"}], "voces": {"profesor": {"nombre": "Profesor", "edge": "en-US-AndrewMultilingualNeural", "color": "azul", "edge_es": "en-US-AndrewMultilingualNeural"}, "ava": {"nombre": "Ava", "edge": "en-US-AvaNeural", "color": "verde", "edge_es": "es-PE-CamilaNeural"}, "tom": {"nombre": "Tom", "edge": "en-US-BrianNeural", "color": "naranja", "edge_es": "es-MX-JorgeNeural"}}, "tiempos": [{"inicio": 0.0, "fin": 17.424}, {"inicio": 17.928, "fin": 30.048}, {"inicio": 30.552, "fin": 33.6}, {"inicio": 34.104, "fin": 36.168}, {"inicio": 36.672, "fin": 41.256}, {"inicio": 41.76, "fin": 47.976}, {"inicio": 48.48, "fin": 52.488}, {"inicio": 52.992, "fin": 55.704}, {"inicio": 56.208, "fin": 72.696}, {"inicio": 73.2, "fin": 77.64}, {"inicio": 78.144, "fin": 82.584}, {"inicio": 83.088, "fin": 89.784}, {"inicio": 90.288, "fin": 100.872}, {"inicio": 101.376, "fin": 105.384}, {"inicio": 105.888, "fin": 112.32}, {"inicio": 112.824, "fin": 116.4}, {"inicio": 116.904, "fin": 129.144}, {"inicio": 129.648, "fin": 131.52}, {"inicio": 132.024, "fin": 136.656}, {"inicio": 137.16, "fin": 144.048}, {"inicio": 144.552, "fin": 148.008}, {"inicio": 148.512, "fin": 152.448}, {"inicio": 152.952, "fin": 160.128}, {"inicio": 160.632, "fin": 163.632}, {"inicio": 164.136, "fin": 166.008}, {"inicio": 166.512, "fin": 183.528}, {"inicio": 184.032, "fin": 189.192}, {"inicio": 189.696, "fin": 194.88}, {"inicio": 195.384, "fin": 199.032}, {"inicio": 199.536, "fin": 204.6}, {"inicio": 205.104, "fin": 220.272}, {"inicio": 220.776, "fin": 225.672}, {"inicio": 226.176, "fin": 229.32}, {"inicio": 229.824, "fin": 237.72}, {"inicio": 238.224, "fin": 242.808}, {"inicio": 243.312, "fin": 259.08}, {"inicio": 259.584, "fin": 262.8}, {"inicio": 263.304, "fin": 267.408}, {"inicio": 267.912, "fin": 271.896}, {"inicio": 272.4, "fin": 277.68}, {"inicio": 278.184, "fin": 281.16}, {"inicio": 281.664, "fin": 287.808}, {"inicio": 288.312, "fin": 297.696}, {"inicio": 298.2, "fin": 304.08}, {"inicio": 304.584, "fin": 316.104}, {"inicio": 316.608, "fin": 321.072}, {"inicio": 321.576, "fin": 327.168}, {"inicio": 327.672, "fin": 331.128}, {"inicio": 331.632, "fin": 339.48}, {"inicio": 339.984, "fin": 352.992}, {"inicio": 353.496, "fin": 357.912}, {"inicio": 358.416, "fin": 361.032}, {"inicio": 364.56, "fin": 367.512}, {"inicio": 368.016, "fin": 370.992}, {"inicio": 374.52, "fin": 377.352}, {"inicio": 377.856, "fin": 380.256}, {"inicio": 383.784, "fin": 388.464}, {"inicio": 388.968, "fin": 392.352}, {"inicio": 395.88, "fin": 397.752}, {"inicio": 398.256, "fin": 402.192}, {"inicio": 405.72, "fin": 407.688}, {"inicio": 408.192, "fin": 412.44}, {"inicio": 415.968, "fin": 418.176}, {"inicio": 418.68, "fin": 421.248}, {"inicio": 424.776, "fin": 428.352}, {"inicio": 428.856, "fin": 430.896}, {"inicio": 434.424, "fin": 436.92}, {"inicio": 437.424, "fin": 439.848}, {"inicio": 443.376, "fin": 445.296}, {"inicio": 445.8, "fin": 448.08}, {"inicio": 451.608, "fin": 455.352}, {"inicio": 455.856, "fin": 472.032}, {"inicio": 472.536, "fin": 480.576}, {"inicio": 481.08, "fin": 491.832}], "tablas": [{"titulo": "Opinar, acordar, discrepar, sugerir", "cabecera": ["Función", "Fórmulas"], "filas": [["Pedir opinión", "What do you think of / about…? · What are your thoughts on…? · How do you feel about…?"], ["Dar opinión", "In my opinion… · I think / I believe… · From my point of view… · As far as I'm concerned…"], ["Acuerdo fuerte", "Absolutely. · I couldn't agree more. · That's exactly what I think."], ["Acuerdo parcial", "That's true up to a point, but… · I see what you mean, but…"], ["Desacuerdo suave", "I see your point, but I'm not sure I agree. · I'm afraid I don't quite agree. · I'm not convinced."], ["Sugerencia cuidadosa", "Perhaps we could… · It might be worth + -ing · I was wondering if it might be an idea to… · Have you thought about + -ing?"], ["Ventajas / desventajas", "One of the main advantages / benefits is that… · On the one hand… on the other hand… · The main drawback / downside is…"], ["Generalizar", "On the whole… · Generally speaking… · For the most part… · People tend to…"]], "filas_es": [["", "¿Qué opinas de…? · ¿Qué te parece…? · ¿Cómo lo ves?"], ["", "En mi opinión… · Creo que… · Desde mi punto de vista… · Por lo que a mí respecta…"], ["", "Totalmente. · No podría estar más de acuerdo. · Es exactamente lo que pienso."], ["", "Hasta cierto punto es verdad, pero… · Entiendo lo que dices, pero…"], ["", "Veo tu punto, pero no estoy seguro de estar de acuerdo. · Me temo que no acabo de estar de acuerdo. · No me convence."], ["", "Quizá podríamos… · Puede que valga la pena… · Me preguntaba si sería buena idea… · ¿Has pensado en…?"], ["", "Una de las principales ventajas es que… · Por un lado… por otro lado… · El principal inconveniente es…"], ["", "En general… · Hablando en general… · En su mayor parte… · La gente tiende a…"]]}, {"titulo": "Quejas, disculpas, gratitud, peticiones", "cabecera": ["Función", "Fórmulas"], "filas": [["Queja educada", "I'm sorry, but there's a problem with… · I'm afraid the room hasn't been cleaned. · Could you sort it out?"], ["Devolver algo", "I bought this yesterday and it doesn't work. I'd like a refund / an exchange."], ["Responder a una queja", "I do apologise. I'll sort it out right away. · I'm terribly sorry about that."], ["Disculparse", "I'm sorry I'm late. · I apologise for the mistake. · Sorry to bother you, but…"], ["Aceptar disculpa", "Don't worry, it doesn't matter. · No problem. · Never mind."], ["Agradecer", "Thanks a lot. · I really appreciate it. · That's very kind of you. · I owe you one."], ["Responder a gracias", "You're welcome. · Don't mention it. · Not at all. · My pleasure."], ["Pedir un favor grande", "I was wondering if you could possibly… · Would it be possible to…? · Could you do me a favour?"], ["Permiso", "Do you mind if I…? (→ Not at all / Go ahead) · Would it be OK if I…? · May I…?"], ["Ofrecer ayuda", "Shall I…? · Would you like a hand? · Let me help you with that. · Would you like me to…?"]], "filas_es": [["", "Perdone, pero hay un problema con… · Me temo que no han limpiado la habitación. · ¿Podría solucionarlo?"], ["", "Compré esto ayer y no funciona. Querría un reembolso / un cambio."], ["", "Le pido disculpas. Lo soluciono ahora mismo. · Lo siento muchísimo."], ["", "Siento llegar tarde. · Pido disculpas por el error. · Perdona que te moleste, pero…"], ["", "No te preocupes, no importa. · No hay problema. · Da igual."], ["", "Muchas gracias. · Te lo agradezco de verdad. · Qué amable de tu parte. · Te debo una."], ["", "De nada. · No hay de qué. · En absoluto. · Un placer."], ["", "Me preguntaba si podrías… · ¿Sería posible…? · ¿Me harías un favor?"], ["", "¿Te importa si…? (→ Para nada / Adelante) · ¿Te parecería bien si…? · ¿Puedo…?"], ["", "¿Quieres que…? · ¿Te echo una mano? · Deja que te ayude con eso. · ¿Quieres que te…?"]]}, {"titulo": "Manejar la conversación", "cabecera": ["Función", "Fórmulas"], "filas": [["Interrumpir", "Sorry to interrupt, but… · Can I just say something? · Can I come in here?"], ["Cambiar de tema", "By the way… · That reminds me… · Speaking of which… · Anyway, going back to…"], ["Comprobar que entienden", "Does that make sense? · Is that clear? · Are you with me?"], ["Comprobar que entiendes", "So, you mean…? · Is that right? · Sorry, could you repeat that? · What does X mean?"], ["Aclarar", "In other words… · What I mean is… · To put it another way…"], ["Dar noticias", "Guess what? · You'll never guess what happened! · I've got some (good / bad) news. · I'm afraid I've got some bad news."], ["Sorpresa e interés", "Really? · No way! · You're kidding! · Wow, congratulations! · And then what happened?"], ["Simpatía, preocupación, alivio", "I'm so sorry to hear that. · Is everything all right? · Is there anything I can do? · What a relief! · Thank goodness!"], ["Animar", "Don't worry, you'll be fine. · Keep it up! · You're almost there. · Go for it!"], ["Cumplidos", "That was a really impressive presentation. · I love your jacket! → Thanks! I got it in the sales."], ["Cerrar", "Anyway, I'd better let you go. · It's been lovely, but I really must be going. · I'll have to cut you off there."], ["Razones y resultados", "because · because of · due to · so · therefore · as a result · that's why"]], "filas_es": [["", "Perdona que interrumpa, pero… · ¿Puedo decir una cosa? · ¿Puedo intervenir?"], ["", "Por cierto… · Eso me recuerda… · Hablando de eso… · En fin, volviendo a…"], ["", "¿Tiene sentido? · ¿Queda claro? · ¿Me sigues?"], ["", "¿O sea que…? · ¿Es así? · Perdona, ¿puedes repetir? · ¿Qué significa X?"], ["", "En otras palabras… · Lo que quiero decir es… · Dicho de otro modo…"], ["", "¿A que no sabes qué? · ¡No te imaginas lo que ha pasado! · Tengo noticias (buenas / malas). · Me temo que traigo malas noticias."], ["", "¿En serio? · ¡No puede ser! · ¡Estás de broma! · ¡Vaya, enhorabuena! · ¿Y entonces qué pasó?"], ["", "Siento mucho oír eso. · ¿Va todo bien? · ¿Puedo hacer algo? · ¡Qué alivio! · ¡Menos mal!"], ["", "No te preocupes, saldrá bien. · ¡Sigue así! · Ya casi está. · ¡A por ello!"], ["", "Ha sido una presentación muy buena. · ¡Me encanta tu chaqueta! → ¡Gracias! La compré en rebajas."], ["", "En fin, no te entretengo más. · Ha sido un placer, pero tengo que irme. · Voy a tener que dejarte aquí."], ["", "porque · a causa de · debido a · así que · por lo tanto · como resultado · por eso"]]}], "temas": ["fn_opinion_preferences", "fn_agree_disagree", "fn_careful_suggestions", "fn_advantages", "fn_complaints", "fn_apologize", "fn_gratitude", "fn_introduce_requests", "fn_encourage", "fn_interrupt_news", "fn_offer_ask_help", "fn_change_subject", "fn_public_info", "fn_generalize", "fn_concern_relief", "fn_telephone_formal", "fn_important_news", "fn_hopes_worries", "fn_moral_dilemmas", "fn_opinions_respond", "fn_offers_permission", "fn_reasons_results", "fn_explain_check", "fn_break_off", "fn_compliments", "fn_sympathy", "fn_surprise_interest", "fn_ask_help"], "focos": [{"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 0, "f": 1}, {"t": 0, "f": 4}, {"t": 0, "f": 5}, {"t": 0, "f": 2}, {"t": 0, "f": 5}, {"t": 0, "f": 6}, {"t": 0, "f": 6}, {"t": 0, "f": 7}, {"t": 0, "f": 6}, {"t": 0, "f": 6}, {"t": 1, "f": 0}, {"t": 1, "f": 0}, {"t": 1, "f": 0}, {"t": 1, "f": 0}, {"t": 1, "f": 0}, {"t": 1, "f": 0}, {"t": 1, "f": 0}, {"t": 1, "f": 0}, {"t": 1, "f": 4}, {"t": 1, "f": 6}, {"t": 1, "f": 5}, {"t": 1, "f": 4}, {"t": 1, "f": 7}, {"t": 1, "f": 7}, {"t": 1, "f": 4}, {"t": 1, "f": 9}, {"t": 1, "f": 9}, {"t": 2, "f": 1}, {"t": 2, "f": 1}, {"t": 2, "f": 0}, {"t": 2, "f": 1}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 7}, {"t": 2, "f": 7}, {"t": 2, "f": 7}, {"t": 2, "f": 7}, {"t": 2, "f": 7}, {"t": 2, "f": 7}, {"t": 2, "f": 3}, {"t": 2, "f": 2}, {"t": 2, "f": 3}, {"t": 2, "f": 10}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 5}, {"t": 0, "f": 5}, {"t": 1, "f": 0}, {"t": 1, "f": 0}, {"t": 1, "f": 6}, {"t": 1, "f": 6}, {"t": 1, "f": 4}, {"t": 1, "f": 4}, {"t": 1, "f": 6}, {"t": 1, "f": 6}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 10}, {"t": 0, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}]};
+const audio = new Audio("ep20.mp3");
+const cont = document.getElementById("texto");
+let indice = -1, sueltoActual = null;
+
+D.segmentos.forEach((s, i) => {
+  const d = document.createElement("div");
+  d.className = "seg"; d.dataset.i = i;
+  const q = document.createElement("div");
+  q.className = "quien";
+  q.textContent = D.voces[s.voz] ? D.voces[s.voz].nombre : s.voz;
+  q.style.color = "var(--" + (D.voces[s.voz] ? D.voces[s.voz].color : "suave") + ")";
+  const c = document.createElement("div"); c.className = "cuerpo";
+  const zh = document.createElement("div"); zh.className = "zh"; zh.textContent = s.texto;
+  c.append(zh);
+  if (s.py) { const py = document.createElement("div"); py.className = "py"; py.textContent = s.py; c.append(py); }
+  const es = document.createElement("div"); es.className = "es"; es.textContent = s.es;
+  c.append(es);
+  if (s.nuevo) { const e = document.createElement("div"); e.className = "extra nuevo"; e.textContent = "◆ " + s.nuevo; c.append(e); }
+  if (s.doc)   { const e = document.createElement("div"); e.className = "extra doc";   e.textContent = "▪ en tu documento: " + s.doc; c.append(e); }
+  d.append(q, c);
+  d.onclick = () => reproducirSuelto(i);
+  cont.append(d);
+});
+
+function fmt(t){ t=Math.max(0,t|0); return (t/60|0)+":"+String(t%60).padStart(2,"0"); }
+
+function marcar(i){
+  if (i === indice) return;
+  document.querySelectorAll(".seg.activo").forEach(n=>n.classList.remove("activo"));
+  indice = i;
+  const n = cont.children[i];
+  if (n){ n.classList.add("activo");
+    const r = n.getBoundingClientRect();
+    if (r.top < 90 || r.bottom > innerHeight-40) n.scrollIntoView({block:"center",behavior:"smooth"});
+  }
+  pintarVideo(i);
+}
+
+audio.addEventListener("timeupdate", () => {
+  const t = audio.currentTime;
+  const pct = (100*t/(audio.duration||1))+"%";
+  document.getElementById("progreso").style.width = pct;
+  document.getElementById("reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  if (document.body.classList.contains("video")){
+    document.getElementById("v-prog").style.width = pct;
+    document.getElementById("v-reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  }
+  const i = D.tiempos.findIndex(s => t >= s.inicio && t < s.fin);
+  if (i >= 0) marcar(i);
+});
+
+/* ================= modo vídeo =================
+   La misma línea de tiempo, puesta en pantalla como un explicativo: la frase
+   grande, su traducción debajo y la tabla que se está explicando al lado, con
+   la fila encendida. El foco viene calculado desde historia.py (D.focos). */
+let vFoco = "";
+function pintarTablaFoco(foco){
+  const caja = document.getElementById("v-tabla");
+  const clave = foco ? foco.t + ":" + foco.f : "";
+  if (clave === vFoco) return;
+  vFoco = clave;
+  caja.innerHTML = "";
+  if (!foco) return;
+  const t = (D.tablas || [])[foco.t];
+  if (!t) return;
+  const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+  const tb = document.createElement("table");
+  if (t.cabecera && t.cabecera.length){
+    const tr = document.createElement("tr");
+    t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+    tb.append(tr);
+  }
+  (t.filas || []).forEach((f, iF) => {
+    const tr = document.createElement("tr");
+    if (iF === foco.f) tr.className = "foco";
+    const fes = (t.filas_es || [])[iF] || [];
+    f.forEach((c, iC) => {
+      const td = document.createElement("td");
+      td.append(document.createTextNode(c));
+      if (fes[iC]){
+        const s = document.createElement("span");
+        s.className = "es"; s.textContent = fes[iC];
+        td.append(s);
+      }
+      tr.append(td);
+    });
+    tb.append(tr);
+  });
+  caja.append(tb);
+}
+
+function pintarVideo(i){
+  if (!document.body.classList.contains("video")) return;
+  const s = D.segmentos[i];
+  if (!s) return;
+  const v = D.voces[s.voz];
+  const q = document.getElementById("v-quien");
+  q.textContent = v ? v.nombre : s.voz;
+  q.style.color = "var(--" + (v ? v.color : "suave") + ")";
+  document.getElementById("v-texto").textContent = s.texto;
+  document.getElementById("v-es").textContent = s.es || "";
+  pintarTablaFoco((D.focos || [])[i]);
+}
+
+function abrirVideo(){
+  document.body.classList.add("video");
+  vFoco = "__";                       // fuerza el repintado de la tabla
+  pintarVideo(Math.max(0, indice));
+  if (audio.paused) audio.play().catch(()=>{});
+  sincroBotones();
+}
+function cerrarVideo(){ document.body.classList.remove("video"); }
+function sincroBotones(){
+  const txt = audio.paused ? "▶" : "⏸";
+  document.getElementById("v-play").textContent = txt;
+}
+
+document.getElementById("btn-video").onclick = abrirVideo;
+document.getElementById("v-salir").onclick = cerrarVideo;
+document.getElementById("v-play").onclick = () => {
+  if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
+};
+document.getElementById("v-atras").onclick  = () => { audio.currentTime -= 5; };
+document.getElementById("v-alante").onclick = () => { audio.currentTime += 5; };
+document.getElementById("v-barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+audio.addEventListener("play", sincroBotones);
+audio.addEventListener("pause", sincroBotones);
+audio.addEventListener("ended", () => { play.textContent = "▶ Escuchar"; });
+
+const play = document.getElementById("play");
+play.onclick = () => {
+  if (audio.paused){ audio.play(); play.textContent = "⏸ Pausa"; }
+  else { audio.pause(); play.textContent = "▶ Escuchar"; }
+};
+document.getElementById("barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+
+function reproducirSuelto(i){
+  audio.pause(); play.textContent = "▶ Escuchar";
+  if (sueltoActual) sueltoActual.pause();
+  sueltoActual = new Audio("audio/" + D.segmentos[i].archivo);
+  sueltoActual.playbackRate = audio.playbackRate;
+  sueltoActual.play().catch(()=>{});
+  marcar(i);
+}
+
+function alterna(id, clase){
+  const b = document.getElementById(id);
+  b.classList.add("on");
+  b.onclick = () => { document.body.classList.toggle(clase); b.classList.toggle("on"); };
+}
+if (D.segmentos.some(s => s.py)) alterna("btn-py","sin-py");
+else document.getElementById("btn-py").style.display = "none";
+alterna("btn-es","sin-es"); alterna("btn-extra","sin-extra");
+
+/* chuletas: tablas del guion, encima de la transcripción */
+const tablas = D.tablas || [];
+if (tablas.length) {
+  const zona = document.getElementById("tablas");
+  tablas.forEach(t => {
+    const caja = document.createElement("div"); caja.className = "tabla";
+    const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+    const tb = document.createElement("table");
+    if (t.cabecera && t.cabecera.length) {
+      const tr = document.createElement("tr");
+      t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+      tb.append(tr);
+    }
+    /* filas_es: la traducción celda a celda, con la misma forma que filas.
+       Va con clase "es", así que el botón Español la enseña y la esconde
+       igual que las traducciones de la transcripción. */
+    (t.filas || []).forEach((f, iF) => {
+      const tr = document.createElement("tr");
+      const fes = (t.filas_es || [])[iF] || [];
+      f.forEach((c, iC) => {
+        const td = document.createElement("td");
+        td.append(document.createTextNode(c));
+        if (fes[iC]) {
+          td.append(document.createElement("br"));
+          const s = document.createElement("span");
+          s.className = "es"; s.textContent = fes[iC];
+          td.append(s);
+        }
+        tr.append(td);
+      });
+      tb.append(tr);
+    });
+    caja.append(tb);
+    if (t.nota) { const n = document.createElement("p"); n.className = "nota"; n.textContent = t.nota; caja.append(n); }
+    zona.append(caja);
+  });
+  alterna("btn-tablas","sin-tablas");
+} else document.getElementById("btn-tablas").style.display = "none";
+
+/* cierra el círculo: del episodio a las preguntas de sus propios temas */
+if (D.temas && D.temas.length){
+  const a = document.createElement("a");
+  a.href = "../../../examen/bachillerato.html?temas=" + D.temas.join(",");
+  const b = document.createElement("b"); b.textContent = "📝 Practicar este episodio";
+  const s2 = document.createElement("small");
+  s2.textContent = "Las preguntas de los " + D.temas.length + " temas que acabas de oír, con corrección al instante.";
+  a.append(b, s2);
+  document.getElementById("practicar").append(a);
+}
+
+/* velocidad: rota 1 → 1,25 → 1,5 → 2 → 0,8; se recuerda entre episodios */
+const VELOCIDADES = [1, 1.25, 1.5, 2, 0.8];
+const btnVel = document.getElementById("btn-vel");
+function ponerVelocidad(v){
+  audio.playbackRate = v;
+  if (sueltoActual) sueltoActual.playbackRate = v;
+  btnVel.textContent = String(v).replace(".", ",") + "×";
+  btnVel.classList.toggle("on", v !== 1);
+  document.getElementById("v-vel").textContent = btnVel.textContent;
+  try{ localStorage.setItem("vastoria_velocidad", String(v)); }catch(e){}
+}
+function rotarVelocidad(){
+  const i = VELOCIDADES.indexOf(audio.playbackRate);
+  ponerVelocidad(VELOCIDADES[(i + 1) % VELOCIDADES.length]);
+}
+btnVel.onclick = rotarVelocidad;
+document.getElementById("v-vel").onclick = rotarVelocidad;
+try{
+  const guardada = parseFloat(localStorage.getItem("vastoria_velocidad"));
+  if (VELOCIDADES.includes(guardada)) ponerVelocidad(guardada);
+}catch(e){}
+
+addEventListener("keydown", e => {
+  if (e.code === "Space"){ e.preventDefault(); play.click(); }
+  if (e.key === "ArrowRight") audio.currentTime += 5;
+  if (e.key === "ArrowLeft")  audio.currentTime -= 5;
+  if (e.key === "Escape") cerrarVideo();
+  if (e.key === "v" || e.key === "V"){
+    document.body.classList.contains("video") ? cerrarVideo() : abrirVideo();
+  }
+});
+</script>
+</body>
+</html>

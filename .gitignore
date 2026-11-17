@@ -1,0 +1,22 @@
+# Fuentes y residuos de LaTeX: el PDF sí sube, lo demás no sirve en la web.
+*.tex
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# Comprimidos: GitHub no admite archivos de más de 100 MB y aquí no pintan nada.
+*.rar
+*.zip
+
+# Herramientas y datos internos.
+__pycache__/
+*.pyc
+_tools/
+
+# Las pruebas de voz fueron para elegir el timbre del profesor; ya está elegido.
+voces/
+
+# Notas sueltas.
+notas.md

@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speaking · Ingles</title>
+<style>
+ :root{--bg:#f6f7f9;--panel:#fff;--texto:#1c2833;--suave:#5D6D7E;--borde:#e2e6ea;
+   --marca:#1A5276;--verde:#1E8449;--naranja:#D35400;--rojo:#C0392B;--dorado:#B7950B;
+   --ok:#d5f5e3;--resalte:#fff3cd}
+ @media (prefers-color-scheme:dark){
+  :root{--bg:#14181d;--panel:#1c2229;--texto:#e8ecef;--suave:#9aa7b4;--borde:#2b333c;
+   --marca:#5dade2;--verde:#52be80;--naranja:#e59866;--rojo:#ec7063;--dorado:#d4ac0d;
+   --ok:#1e4634;--resalte:#3d3a1f}}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--texto);
+   font-family:"Segoe UI",system-ui,sans-serif;line-height:1.5}
+ header{position:sticky;top:0;z-index:20;background:var(--panel);
+   border-bottom:1px solid var(--borde);padding:.6rem 1rem;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+ .fila{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;max-width:720px;margin:0 auto}
+ h1{font-size:1rem;margin:0;color:var(--marca);cursor:pointer;white-space:nowrap}
+ .chip{border:1px solid var(--borde);border-radius:999px;padding:.2rem .7rem;
+   font-size:.85rem;background:var(--bg);white-space:nowrap}
+ button{border:1px solid var(--borde);background:var(--bg);color:var(--texto);
+   border-radius:10px;padding:.5rem .9rem;cursor:pointer;font:inherit;font-size:.95rem}
+ button:hover{border-color:var(--marca);color:var(--marca)}
+ button:disabled{opacity:.45;cursor:not-allowed}
+ .primario{background:var(--marca);color:#fff;border-color:var(--marca)}
+ .primario:hover{opacity:.9;color:#fff}
+ main{max-width:720px;margin:0 auto;padding:1.1rem .9rem 3rem}
+ .oculto{display:none!important}
+ .panel{background:var(--panel);border:1px solid var(--borde);border-radius:14px;padding:1.1rem;margin-bottom:.9rem}
+ .sub{color:var(--suave);font-size:.9rem}
+ /* ---------- inicio ---------- */
+ .modos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.7rem;margin:.9rem 0}
+ .modo{text-align:left;padding:1rem;border-radius:14px;background:var(--panel);border:1px solid var(--borde)}
+ .modo b{display:block;font-size:1.05rem;margin-bottom:.15rem}
+ .modo small{color:var(--suave)}
+ .barra{height:10px;background:var(--borde);border-radius:5px;overflow:hidden;margin:.5rem 0}
+ .barra div{height:100%;background:var(--verde);width:0;transition:width .3s}
+ .leyenda{display:flex;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:var(--suave)}
+ /* ---------- tarjeta ---------- */
+ .paso{font-size:.8rem;color:var(--suave);text-transform:uppercase;letter-spacing:.05em}
+ .es{font-size:1.5rem;font-weight:600;margin:.5rem 0 .2rem;line-height:1.3}
+ .uso{color:var(--suave);font-size:.95rem;font-style:italic;margin-bottom:1rem}
+ .en{font-size:1.65rem;color:var(--marca);margin:.8rem 0;min-height:2.2em;
+   display:flex;align-items:center;justify-content:center;text-align:center;
+   background:var(--bg);border:1px dashed var(--borde);border-radius:12px;padding:.8rem;
+   transition:filter .2s}
+ .en.tapado{filter:blur(9px);user-select:none}
+ .en.tapado::after{content:"?"}
+ .en.tapado span{opacity:0}
+ .turno{text-align:center;padding:1.4rem 0}
+ .turno .grande{font-size:2.6rem;font-weight:700;color:var(--naranja);font-variant-numeric:tabular-nums}
+ .turno .msg{color:var(--suave);font-size:.95rem}
+ .onda{display:flex;gap:4px;justify-content:center;align-items:flex-end;height:28px;margin-top:.5rem}
+ .onda i{width:5px;background:var(--naranja);border-radius:3px;animation:o .9s infinite ease-in-out}
+ .onda i:nth-child(2){animation-delay:.1s} .onda i:nth-child(3){animation-delay:.2s}
+ .onda i:nth-child(4){animation-delay:.3s} .onda i:nth-child(5){animation-delay:.4s}
+ @keyframes o{0%,100%{height:8px}50%{height:26px}}
+ .acciones{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem}
+ .acciones .izq{margin-right:auto}
+ .votos{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem}
+ .votos button{padding:.8rem .4rem;font-size:.95rem}
+ .votos .v-no:hover{border-color:var(--rojo);color:var(--rojo)}
+ .votos .v-reg:hover{border-color:var(--naranja);color:var(--naranja)}
+ .votos .v-si:hover{border-color:var(--verde);color:var(--verde)}
+ .votos b{display:block;font-size:1.4rem}
+ .qbar{height:7px;background:var(--borde);border-radius:4px;margin:.2rem 0 .9rem}
+ .qbar div{height:100%;background:var(--marca);border-radius:4px;width:0;transition:width .25s}
+ /* ---------- fin ---------- */
+ .fin-nota{text-align:center}
+ .fin-nota .grande{font-size:2.4rem;font-weight:700;color:var(--marca)}
+ .lista div{display:flex;gap:.7rem;padding:.4rem 0;border-bottom:1px solid var(--borde);font-size:.93rem}
+ .lista div:last-child{border-bottom:none}
+ .lista .n{flex:1}
+ footer{text-align:center;color:var(--suave);font-size:.78rem;padding:1.6rem 1rem}
+ footer button{font-size:.75rem;padding:.2rem .6rem}
+ kbd{background:var(--panel);border:1px solid var(--borde);border-radius:4px;padding:0 .35rem}
+</style>
+</head>
+<body>
+<header>
+ <div class="fila">
+  <h1 id="titulo">🗣️ Speaking · Ingles</h1>
+  <span class="chip" id="c-pendientes">0 para hoy</span>
+  <span class="chip" id="c-racha">🔥 0</span>
+  <span class="chip oculto" id="c-guardado" title="localStorage bloqueado">⚠ sin guardar</span>
+ </div>
+</header>
+<main>
+ <section id="p-inicio">
+  <div class="modos">
+   <button class="modo primario" id="b-empezar"><b>▶ Practicar</b><small id="s-empezar"></small></button>
+   <button class="modo" id="b-manos-libres"><b>🎧 Manos libres</b><small>para el bus: encadena las frases solas, sin tocar nada</small></button>
+  </div>
+  <div class="panel">
+   <h2 style="margin:.1rem 0 .5rem;font-size:1.05rem;color:var(--marca)">Tu avance</h2>
+   <div class="barra"><div id="barra-avance"></div></div>
+   <div class="leyenda">
+    <span id="l-dominadas">◆ dominadas 0</span>
+    <span id="l-proceso">◆ en proceso 0</span>
+    <span id="l-nuevas">◆ sin ver 0</span>
+   </div>
+   <p class="sub" style="margin-top:.8rem">Escuchas, repites en voz alta y te calificas.
+    Lo que te sale mal vuelve mañana; lo que dominas, en semanas.
+    Las frases nuevas las <b>imitas</b> viendo el inglés; cuando las asientas, pasan a
+    <b>producir</b>: solo ves el español y la tienes que decir tú.</p>
+  </div>
+ </section>
+
+ <section id="p-sesion" class="oculto">
+  <div class="fila" style="justify-content:space-between;font-size:.85rem;color:var(--suave)">
+   <span id="q-modo"></span><span id="q-contador"></span>
+  </div>
+  <div class="qbar"><div id="q-barra"></div></div>
+  <div class="panel">
+   <div class="paso" id="q-paso">Paso 1 · escucha</div>
+   <div class="es" id="f-es"></div>
+   <div class="uso" id="f-uso"></div>
+   <div class="en" id="f-en"><span></span></div>
+   <div class="turno oculto" id="q-turno">
+    <div class="grande" id="q-cuenta">3</div>
+    <div class="msg">Dilo en voz alta</div>
+    <div class="onda"><i></i><i></i><i></i><i></i><i></i></div>
+   </div>
+   <div class="acciones">
+    <button class="izq" id="b-salir">✕ Salir</button>
+    <button id="b-escucha">🔊 Escuchar</button>
+    <button id="b-revelar" class="primario">Mi turno →</button>
+   </div>
+   <div class="votos oculto" id="q-votos">
+    <button class="v-no" id="b-no"><b>😖</b>No me salió</button>
+    <button class="v-reg" id="b-regular"><b>🤔</b>Regular</button>
+    <button class="v-si" id="b-si"><b>😎</b>Me salió</button>
+   </div>
+  </div>
+ </section>
+
+ <section id="p-fin" class="oculto">
+  <div class="panel fin-nota">
+   <div class="grande" id="r-resumen"></div>
+   <div class="sub" id="r-sub"></div>
+  </div>
+  <div class="panel"><h2 style="margin:.1rem 0 .5rem;font-size:1.05rem;color:var(--marca)">Para repasar</h2>
+   <div class="lista" id="r-lista"></div></div>
+  <div class="acciones">
+   <button id="b-otra">▶ Otra tanda</button>
+   <button class="primario" id="b-volver">Volver al inicio</button>
+  </div>
+ </section>
+
+ <footer>
+  <kbd>espacio</kbd> escuchar · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> calificar ·
+  el progreso se guarda en este navegador<br>
+  VASTORIA — generado con <code>_tools/speaking.py</code> ·
+  <button id="b-reiniciar">Reiniciar progreso</button>
+ </footer>
+</main>
+<script>
+const N = (function(){
+  /* Mismo calendario que el mapa: aciertas y el intervalo se estira; fallas y
+     vuelve mañana. Aquí la nota la pones tú (no / regular / sí). */
+  const INTERVALOS = [1, 1, 3, 7, 14, 30, 60, 120];
+  const NIVEL_MAX = INTERVALOS.length - 1;
+
+  function sumarDias(iso, dias){
+    const d = new Date(iso + "T12:00:00");
+    d.setDate(d.getDate() + dias);
+    const p = n => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  function registrar(ficha, voto, hoy){
+    const f = Object.assign({n: 0, d: "", a: 0, f: 0, v: ""}, ficha || {});
+    if (voto === "si"){ f.n = Math.min(f.n + 1, NIVEL_MAX); f.a++; }
+    else if (voto === "regular"){ f.a++; }          // mantiene el nivel
+    else { f.n = 0; f.f++; }
+    f.d = sumarDias(hoy, INTERVALOS[f.n]);
+    f.v = hoy;
+    return f;
+  }
+  /* Nueva o recién fallada: la imitas. Ya asentada: la produces tú. */
+  function modo(ficha){ return (!ficha || ficha.n < 2) ? "imitar" : "producir"; }
+
+  function vencidas(ids, prog, hoy){
+    const fichas = (prog && prog.fichas) || {};
+    return ids.filter(id => fichas[id] && fichas[id].d && fichas[id].d <= hoy);
+  }
+  function baraja(a, rng){
+    rng = rng || Math.random; a = a.slice();
+    for (let i = a.length - 1; i > 0; i--){
+      const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  /* La tanda: primero lo que toca repasar hoy, y se completa con frases
+     nuevas (las que nunca has visto), hasta el tamaño pedido. */
+  function armarTanda(frases, prog, hoy, tam, rng){
+    const fichas = (prog && prog.fichas) || {};
+    const pendientes = frases.filter(f => fichas[f.id] && fichas[f.id].d <= hoy);
+    const nuevas = frases.filter(f => !fichas[f.id]);
+    const vistas = frases.filter(f => fichas[f.id] && fichas[f.id].d > hoy);
+    const tanda = pendientes.slice(0, tam);
+    for (const f of baraja(nuevas, rng)){ if (tanda.length >= tam) break; tanda.push(f); }
+    // si no hay vencidas ni nuevas, se repasa lo ya visto antes de tiempo
+    for (const f of baraja(vistas, rng)){ if (tanda.length >= tam) break; tanda.push(f); }
+    return tanda;
+  }
+  function resumen(votos){
+    const r = {si: 0, regular: 0, no: 0, total: votos.length};
+    votos.forEach(v => { if (r[v.v] !== undefined) r[v.v]++; });
+    r.pct = r.total ? Math.round(100 * r.si / r.total) : 0;
+    return r;
+  }
+  return {INTERVALOS, NIVEL_MAX, registrar, modo, vencidas, baraja, armarTanda, resumen, sumarDias};
+})();
+if (typeof module !== "undefined") module.exports = N;
+const D = {"frases": [{"id": "6b1b1860c466", "texto": "Sorry, I didn't catch that.", "es": "Perdón, no lo capté.", "uso": "Ganar una repetición sin quedar mal.", "dur": 2.88, "hueco": 4.14}, {"id": "8edfd3281a21", "texto": "Could you say that again, please?", "es": "¿Puede repetirlo?", "uso": "Versión larga y formal de lo anterior.", "dur": 2.78, "hueco": 4.02}, {"id": "08833db24da7", "texto": "What does X mean?", "es": "¿Qué significa X?", "uso": "Preguntar una palabra concreta.", "dur": 2.11, "hueco": 3.15}, {"id": "4c73c8379f5a", "texto": "How do you say X in English?", "es": "¿Cómo se dice X en inglés?", "uso": "Cuando te falta la palabra.", "dur": 2.52, "hueco": 3.68}, {"id": "593ee5bbbd75", "texto": "Sorry, my English isn't great.", "es": "Perdón, mi inglés no es muy bueno.", "uso": "Baja las expectativas y la gente habla más despacio.", "dur": 3.02, "hueco": 4.33}, {"id": "4e83dd6734af", "texto": "Does that make sense?", "es": "¿Se entiende lo que digo?", "uso": "Comprobar que TE entendieron a ti.", "dur": 2.16, "hueco": 3.21}, {"id": "629928f1c37a", "texto": "Hi, I'm Laura. Nice to meet you.", "es": "Hola, soy Laura. Encantada de conocerte.", "uso": "", "dur": 4.2, "hueco": 5.86}, {"id": "eddfd36e3e48", "texto": "Nice to meet you too. I'm Joseph.", "es": "Igualmente. Yo soy Joseph.", "uso": "", "dur": 4.06, "hueco": 5.67}, {"id": "4b6f0fd0df2d", "texto": "So, what do you do?", "es": "Y, ¿a qué te dedicas?", "uso": "", "dur": 2.33, "hueco": 3.43}, {"id": "961eed65628f", "texto": "I'm a software developer. How about you?", "es": "Soy desarrollador de software. ¿Y tú?", "uso": "", "dur": 4.15, "hueco": 5.8}, {"id": "09c238ae58dc", "texto": "I work in marketing. Have you been here before?", "es": "Trabajo en marketing. ¿Habías venido antes?", "uso": "", "dur": 4.22, "hueco": 5.89}, {"id": "4c7b7e02a837", "texto": "No, it's my first time. It's a great place.", "es": "No, es mi primera vez. Es un buen sitio.", "uso": "", "dur": 4.68, "hueco": 6.48}, {"id": "3bfa69a9f832", "texto": "Hey! How's it going?", "es": "¡Ey! ¿Cómo va todo?", "uso": "", "dur": 3.17, "hueco": 4.52}, {"id": "cca8f4a84ee7", "texto": "Pretty good, thanks. You?", "es": "Bastante bien, gracias. ¿Tú?", "uso": "", "dur": 3.55, "hueco": 5.02}, {"id": "15be5a3aae8f", "texto": "Can't complain. Long time no see!", "es": "No me quejo. ¡Hace mucho que no te veía!", "uso": "", "dur": 4.03, "hueco": 5.64}, {"id": "1177090ec692", "texto": "I know, right? It's been ages.", "es": "¿Verdad que sí? Ha pasado un siglo.", "uso": "", "dur": 3.98, "hueco": 5.58}, {"id": "3031897e2821", "texto": "How are you?", "es": "¿Cómo estás?", "uso": "Saludo neutro, sirve siempre. Se responde: Fine, thanks. And you?", "dur": 1.78, "hueco": 2.71}, {"id": "8e2ed126db34", "texto": "How's it going?", "es": "¿Cómo va?", "uso": "Informal. Se responde: Good, thanks. You?", "dur": 1.8, "hueco": 2.74}, {"id": "4e6df1f1bf4d", "texto": "What's up?", "es": "¿Qué tal? ¿Qué pasa?", "uso": "Muy informal (amigos). Se responde: Not much. You? --- NO cuentes tu vida.", "dur": 1.78, "hueco": 2.71}, {"id": "ffc227897a3c", "texto": "How have you been?", "es": "¿Cómo has estado?", "uso": "A alguien que no ves en semanas. Pretty good, busy with work.", "dur": 1.9, "hueco": 2.86}, {"id": "64753c6fe019", "texto": "Nice to meet you.", "es": "Encantado de conocerte.", "uso": "Solo la primera vez. Se responde: Nice to meet you too.", "dur": 1.99, "hueco": 2.99}, {"id": "199f0292bbf0", "texto": "Nice to see you.", "es": "Qué gusto verte.", "uso": "Cuando ya lo conocías. Ojo con confundirla con la anterior.", "dur": 1.94, "hueco": 2.93}, {"id": "432e1865a0ad", "texto": "Long time no see!", "es": "¡Hace mucho que no te veo!", "uso": "Informal, muy común. I know! It's been ages.", "dur": 2.23, "hueco": 3.3}, {"id": "0064ae14b5b9", "texto": "I'm sorry, what was your name again?", "es": "Perdón, ¿cómo era tu nombre?", "uso": "Fórmula educada para pedir el nombre otra vez.", "dur": 2.93, "hueco": 4.21}, {"id": "174deaa75953", "texto": "This is my colleague, Ana.", "es": "Te presento a mi colega, Ana.", "uso": "Presentar a alguien. Ana responde: Hi, nice to meet you.", "dur": 2.66, "hueco": 3.86}, {"id": "083bc6abc15b", "texto": "Morning! Crazy weather today, huh?", "es": "¡Buenos días! Vaya tiempo hace hoy, ¿eh?", "uso": "", "dur": 4.03, "hueco": 5.64}, {"id": "4c5c7e9008f3", "texto": "Tell me about it. I got soaked on the way in.", "es": "Ni me lo digas. Me empapé viniendo.", "uso": "", "dur": 4.3, "hueco": 5.98}, {"id": "7f8f879b65e6", "texto": "Any plans for the weekend?", "es": "¿Planes para el fin de semana?", "uso": "", "dur": 2.42, "hueco": 3.55}, {"id": "636160dc7909", "texto": "Nothing special. Probably just resting. What about you?", "es": "Nada especial. Descansar, seguramente. ¿Y tú?", "uso": "", "dur": 6.02, "hueco": 8.23}, {"id": "802570e75ad3", "texto": "We're having some friends over on Saturday.", "es": "Vamos a tener amigos en casa el sábado.", "uso": "", "dur": 3.22, "hueco": 4.58}, {"id": "76e8b25adb8d", "texto": "Nice! Well, have a good one.", "es": "¡Qué bien! Bueno, que lo pases bien.", "uso": "", "dur": 0.6, "hueco": 1.2}, {"id": "c91d8c91fa80", "texto": "Nice weather today, isn't it?", "es": "Buen tiempo hoy, ¿no?", "uso": "Arranque universal. Se responde: Yeah, finally!", "dur": 2.81, "hueco": 4.05}, {"id": "d505fc6de13f", "texto": "How was your weekend?", "es": "¿Cómo fue tu fin de semana?", "uso": "Lunes en la oficina. It was good, thanks. Yours?", "dur": 2.09, "hueco": 3.11}, {"id": "7f44f9e66c37", "texto": "How's work going?", "es": "¿Cómo va el trabajo?", "uso": "Busy, but good. (respuesta segura)", "dur": 1.94, "hueco": 2.93}, {"id": "eb61e0d3c26b", "texto": "Tell me about it.", "es": "Ni me lo digas.", "uso": "Solidaridad ante una queja.", "dur": 1.97, "hueco": 2.96}, {"id": "8ddd3743eae1", "texto": "I know what you mean.", "es": "Sé lo que quieres decir.", "uso": "Mostrar acuerdo sin repetir nada.", "dur": 2.04, "hueco": 3.05}, {"id": "16490cbd97be", "texto": "Same here.", "es": "Lo mismo por aquí.", "uso": "Coincidir rápido.", "dur": 1.8, "hueco": 2.74}, {"id": "8b7c6fcf2f99", "texto": "That's good to hear.", "es": "Me alegra oír eso.", "uso": "Cerrar una buena noticia del otro.", "dur": 2.09, "hueco": 3.11}, {"id": "7479d25791be", "texto": "Anyway...", "es": "Bueno, en fin...", "uso": "Señal de que vas a cambiar de tema o cerrar.", "dur": 1.78, "hueco": 2.71}, {"id": "9adce5208b30", "texto": "I should get going.", "es": "Debería irme ya.", "uso": "Salida educada de una charla.", "dur": 2.06, "hueco": 3.08}, {"id": "e0911d004824", "texto": "Well, I'd better get going.", "es": "Bueno, mejor me voy ya.", "uso": "", "dur": 2.54, "hueco": 3.71}, {"id": "156d2465c1f2", "texto": "Sure. It was great catching up.", "es": "Claro. Qué bueno ponernos al día.", "uso": "", "dur": 3.89, "hueco": 5.45}, {"id": "5d35d66139a6", "texto": "Likewise. Let's grab a coffee sometime.", "es": "Igualmente. A ver si tomamos un café algún día.", "uso": "", "dur": 4.44, "hueco": 6.17}, {"id": "c228951faf5b", "texto": "Sounds good. Take care!", "es": "Me parece bien. ¡Cuídate!", "uso": "", "dur": 3.46, "hueco": 4.89}, {"id": "ab217eb50d31", "texto": "You too. See you around.", "es": "Tú también. Nos vemos.", "uso": "", "dur": 3.48, "hueco": 4.92}, {"id": "c11a58f9ee42", "texto": "See you later", "es": "Nos vemos.", "uso": "Genérico, no implica hora concreta.", "dur": 1.8, "hueco": 2.74}, {"id": "18efe6828e2e", "texto": "See you tomorrow", "es": "Hasta mañana / el lunes.", "uso": "Cuando sí sabes cuándo.", "dur": 1.97, "hueco": 2.96}, {"id": "44981fc6bac7", "texto": "Take care!", "es": "¡Cuídate!", "uso": "Cálido y muy usado. You too!", "dur": 1.78, "hueco": 2.71}, {"id": "817f01b1c5f7", "texto": "Have a good one!", "es": "¡Que te vaya bien!", "uso": "Al despedirse de un cliente o compañero.", "dur": 1.9, "hueco": 2.86}, {"id": "785d7c97eff9", "texto": "Catch you later.", "es": "Luego te veo.", "uso": "Informal.", "dur": 1.85, "hueco": 2.8}, {"id": "a8a6720b218a", "texto": "It was nice talking to you.", "es": "Fue un gusto hablar contigo.", "uso": "Cierre educado con un desconocido.", "dur": 2.38, "hueco": 3.49}, {"id": "d4e93289eaa7", "texto": "I've got to run.", "es": "Me tengo que ir volando.", "uso": "Cuando de verdad tienes prisa.", "dur": 1.99, "hueco": 2.99}, {"id": "68b5d240718a", "texto": "Say hi to Ana for me.", "es": "Saluda a Ana de mi parte.", "uso": "I will, thanks.", "dur": 2.42, "hueco": 3.55}, {"id": "bf8ede6939e0", "texto": "Good night.", "es": "Buenas noches (al irse).", "uso": "Solo para despedirse. Para saludar de noche: Good evening.", "dur": 1.78, "hueco": 2.71}, {"id": "757eef584c0a", "texto": "Excuse me, would you mind moving your bag?", "es": "Perdone, ¿le importaría mover su bolso?", "uso": "", "dur": 3.41, "hueco": 4.83}, {"id": "65f2dd3083f5", "texto": "Oh, sorry! Of course.", "es": "¡Ah, perdón! Claro que no.", "uso": "", "dur": 3.6, "hueco": 5.08}, {"id": "34fcccac036d", "texto": "Thanks, I appreciate it.", "es": "Gracias, se lo agradezco.", "uso": "", "dur": 2.64, "hueco": 3.83}, {"id": "d8a1e2e2e6a9", "texto": "No problem at all.", "es": "No hay ningún problema.", "uso": "", "dur": 2.11, "hueco": 3.15}, {"id": "02cf3a6a9451", "texto": "I'm really sorry about yesterday. I completely forgot.", "es": "Siento mucho lo de ayer. Me olvidé por completo.", "uso": "", "dur": 5.02, "hueco": 6.92}, {"id": "8365a1666a0e", "texto": "It's fine, don't worry about it.", "es": "Está bien, no te preocupes.", "uso": "", "dur": 2.93, "hueco": 4.21}, {"id": "bdd90c8c49a7", "texto": "It won't happen again.", "es": "No volverá a pasar.", "uso": "", "dur": 2.23, "hueco": 3.3}, {"id": "a9c92e06ab23", "texto": "No harm done.", "es": "No pasó nada grave.", "uso": "", "dur": 2.02, "hueco": 3.02}, {"id": "471adfc1082c", "texto": "Excuse me.", "es": "Disculpe.", "uso": "Para llamar la atención o pasar. No es pedir perdón.", "dur": 1.9, "hueco": 2.86}, {"id": "d449c9de9a05", "texto": "Sorry.", "es": "Perdón / lo siento.", "uso": "Para disculparse por algo ya hecho.", "dur": 1.78, "hueco": 2.71}, {"id": "2344c0489304", "texto": "Could you...?", "es": "¿Podrías...?", "uso": "Petición educada estándar. Sure, no problem.", "dur": 1.78, "hueco": 2.71}, {"id": "8d4e8549c403", "texto": "Do you mind if I...?", "es": "¿Te importa si...?", "uso": "Pedir permiso. Not at all / Go ahead.", "dur": 2.02, "hueco": 3.02}, {"id": "961577568394", "texto": "Would you mind + -ing?", "es": "¿Te importaría...?", "uso": "Muy educado. Not at all.", "dur": 2.54, "hueco": 3.71}, {"id": "d9f5d9906f8c", "texto": "Thanks a lot", "es": "Muchas gracias.", "uso": "Neutro y cálido.", "dur": 1.85, "hueco": 2.8}, {"id": "d0d35436117b", "texto": "I really appreciate it.", "es": "Te lo agradezco de verdad.", "uso": "Un nivel más de gratitud.", "dur": 2.47, "hueco": 3.61}, {"id": "25b02b6f1b5d", "texto": "You're welcome.", "es": "De nada.", "uso": "Respuesta estándar.", "dur": 1.78, "hueco": 2.71}, {"id": "be5b786677c8", "texto": "No problem.", "es": "No hay problema.", "uso": "Informal, muy frecuente.", "dur": 1.82, "hueco": 2.77}, {"id": "3423a5a816c4", "texto": "Don't mention it.", "es": "No hay de qué.", "uso": "Un poco más formal.", "dur": 1.97, "hueco": 2.96}, {"id": "c7235b1803b6", "texto": "My apologies.", "es": "Mis disculpas.", "uso": "Formal, correo o trabajo.", "dur": 2.09, "hueco": 3.11}, {"id": "44065295340b", "texto": "That's very kind of you.", "es": "Es muy amable de tu parte.", "uso": "Cuando alguien te ofrece algo.", "dur": 2.3, "hueco": 3.4}, {"id": "0d54e4b066f6", "texto": "We'll need the deck by EOD, otherwise we're gonna miss the window.", "es": "Necesitamos la presentación al final del día o perderemos la oportunidad.", "uso": "", "dur": 4.66, "hueco": 6.45}, {"id": "8eb83d513a3b", "texto": "Sorry, I didn't catch that. Could you say it again, a bit slower?", "es": "Perdón, no lo capté. ¿Puedes repetirlo un poco más despacio?", "uso": "", "dur": 5.69, "hueco": 7.79}, {"id": "584e0e0406bb", "texto": "Sure. I need the presentation finished today.", "es": "Claro. Necesito la presentación terminada hoy.", "uso": "", "dur": 4.54, "hueco": 6.3}, {"id": "26b16be89c39", "texto": "Got it. And what does EOD mean?", "es": "Entendido. ¿Y qué significa EOD?", "uso": "", "dur": 3.84, "hueco": 5.39}, {"id": "8e9c08394ac7", "texto": "End of day --- around six.", "es": "Final del día, sobre las seis.", "uso": "", "dur": 2.5, "hueco": 3.64}, {"id": "9b28417d7863", "texto": "Okay, so I send it to you before six. Is that right?", "es": "Vale, entonces te la mando antes de las seis. ¿Correcto?", "uso": "", "dur": 5.16, "hueco": 7.11}, {"id": "de04e0a8362e", "texto": "Exactly.", "es": "Exacto.", "uso": "", "dur": 1.85, "hueco": 2.8}, {"id": "26052976f3d9", "texto": "Sorry?", "es": "¿Perdón?", "uso": "Una sola palabra, pide repetición.", "dur": 1.78, "hueco": 2.71}, {"id": "3ee30896ca77", "texto": "I didn't catch that.", "es": "No lo capté.", "uso": "Natural y muy usado.", "dur": 2.18, "hueco": 3.24}, {"id": "34061763548a", "texto": "Could you repeat that, please?", "es": "¿Puede repetirlo?", "uso": "Formal.", "dur": 2.62, "hueco": 3.8}, {"id": "601be41c6e25", "texto": "Could you speak a bit slower?", "es": "¿Puede hablar más despacio?", "uso": "Perfectamente normal pedirlo.", "dur": 2.45, "hueco": 3.58}, {"id": "b015673ace8f", "texto": "I don't follow.", "es": "No te sigo.", "uso": "No entiendes el razonamiento, no la palabra.", "dur": 1.94, "hueco": 2.93}, {"id": "e9743660b7bc", "texto": "What do you mean (by that)?", "es": "¿Qué quieres decir?", "uso": "Pedir aclaración.", "dur": 2.5, "hueco": 3.64}, {"id": "3f3d1381c108", "texto": "How do you spell that?", "es": "¿Cómo se escribe?", "uso": "Nombres, calles, correos.", "dur": 2.11, "hueco": 3.15}, {"id": "d43f49b31b51", "texto": "So, if I understand correctly...", "es": "Si entiendo bien...", "uso": "Abre tu reformulación.", "dur": 3.19, "hueco": 4.55}, {"id": "24813fc5e4a7", "texto": "Let me make sure I've got this right.", "es": "Déjame confirmar que lo entendí.", "uso": "Muy profesional.", "dur": 2.83, "hueco": 4.08}, {"id": "761e1e531d53", "texto": "Is that right?", "es": "¿Es correcto?", "uso": "Cierra la confirmación.", "dur": 1.82, "hueco": 2.77}, {"id": "4622fb7c895b", "texto": "Sorry, I'm still learning English.", "es": "Perdón, aún estoy aprendiendo inglés.", "uso": "Desactiva la prisa del otro.", "dur": 3.1, "hueco": 4.42}, {"id": "af3eb20608ba", "texto": "Hi, what can I get you?", "es": "Hola, ¿qué le sirvo?", "uso": "", "dur": 2.52, "hueco": 3.68}, {"id": "eab0ab1c1df1", "texto": "Can I get a large latte, please?", "es": "¿Me da un latte grande, por favor?", "uso": "", "dur": 3.02, "hueco": 4.33}, {"id": "848758c3ad3c", "texto": "Sure. For here or to go?", "es": "Claro. ¿Para tomar aquí o para llevar?", "uso": "", "dur": 3.58, "hueco": 5.05}, {"id": "287c8b8d25e7", "texto": "To go, please.", "es": "Para llevar, por favor.", "uso": "", "dur": 2.11, "hueco": 3.15}, {"id": "4689b4128b3d", "texto": "Anything else?", "es": "¿Algo más?", "uso": "", "dur": 1.85, "hueco": 2.8}, {"id": "251852a2c213", "texto": "No, that's all, thanks. How much is it?", "es": "No, eso es todo, gracias. ¿Cuánto es?", "uso": "", "dur": 4.49, "hueco": 6.23}, {"id": "8011cbf97090", "texto": "Four fifty. Card or cash?", "es": "Cuatro cincuenta. ¿Tarjeta o efectivo?", "uso": "", "dur": 3.77, "hueco": 5.3}, {"id": "8c1cb78ab404", "texto": "Card, please.", "es": "Tarjeta, por favor.", "uso": "", "dur": 2.14, "hueco": 3.18}, {"id": "f96e3d89659d", "texto": "Good evening. Do you have a reservation?", "es": "Buenas noches. ¿Tiene reserva?", "uso": "", "dur": 3.89, "hueco": 5.45}, {"id": "3840d8f0cf33", "texto": "Yes, a table for two under Joseph.", "es": "Sí, mesa para dos a nombre de Joseph.", "uso": "", "dur": 3.36, "hueco": 4.77}, {"id": "b61deed8123d", "texto": "Right this way. … Are you ready to order?", "es": "Por aquí. … ¿Listos para pedir?", "uso": "", "dur": 3.86, "hueco": 5.42}, {"id": "21befb74bbdd", "texto": "Could I have a minute? … What do you recommend?", "es": "¿Me da un minuto? … ¿Qué me recomienda?", "uso": "", "dur": 4.03, "hueco": 5.64}, {"id": "0eab999e4a27", "texto": "The salmon is very good.", "es": "El salmón está muy bueno.", "uso": "", "dur": 2.42, "hueco": 3.55}, {"id": "dad37489cbca", "texto": "I'll have that, then. And some still water, please.", "es": "Entonces tomaré eso. Y agua sin gas, por favor.", "uso": "", "dur": 4.97, "hueco": 6.86}, {"id": "1f733b572930", "texto": "How would you like your steak?", "es": "¿Cómo quiere el filete?", "uso": "", "dur": 2.33, "hueco": 3.43}, {"id": "9ce49160ac91", "texto": "Medium, please.", "es": "Al punto, por favor.", "uso": "", "dur": 2.33, "hueco": 3.43}, {"id": "bbf3c14ff806", "texto": "Can I get you anything else? … I'll bring the check.", "es": "¿Algo más? … Le traigo la cuenta.", "uso": "", "dur": 4.32, "hueco": 6.02}, {"id": "a4b533271bf8", "texto": "What can I get you?", "es": "¿Qué le sirvo?", "uso": "Pregunta del camarero. Responde: Can I get a...", "dur": 2.04, "hueco": 3.05}, {"id": "12838787eca5", "texto": "Can I get", "es": "¿Me da...?", "uso": "La forma normal de pedir.", "dur": 1.78, "hueco": 2.71}, {"id": "652a0734cc5f", "texto": "I'll have the chicken.", "es": "Voy a pedir el pollo.", "uso": "Al pedir del menú.", "dur": 2.06, "hueco": 3.08}, {"id": "838462c85a89", "texto": "For here or to go?", "es": "¿Aquí o para llevar?", "uso": "To go, please.", "dur": 2.09, "hueco": 3.11}, {"id": "3f3a6b3e04ba", "texto": "Are you ready to order?", "es": "¿Listos para pedir?", "uso": "Not yet, a couple more minutes.", "dur": 2.09, "hueco": 3.11}, {"id": "c458ddd7fcf4", "texto": "What do you recommend?", "es": "¿Qué recomienda?", "uso": "Salva cualquier menú incomprensible.", "dur": 2.11, "hueco": 3.15}, {"id": "fb091b0c5128", "texto": "I'm allergic to nuts.", "es": "Soy alérgico a los frutos secos.", "uso": "Frase de seguridad, apréndela.", "dur": 2.28, "hueco": 3.36}, {"id": "2d6186892de2", "texto": "Could we get the check, please?", "es": "¿Nos trae la cuenta?", "uso": "Final de la comida.", "dur": 2.62, "hueco": 3.8}, {"id": "427f0c2b8dc4", "texto": "Keep the change.", "es": "Quédese con el cambio.", "uso": "Propina.", "dur": 1.97, "hueco": 2.96}, {"id": "4940dd5c75e0", "texto": "It was delicious.", "es": "Estaba delicioso.", "uso": "Cortesía al salir.", "dur": 2.04, "hueco": 3.05}, {"id": "7044808be9b1", "texto": "Hi, are you looking for anything in particular?", "es": "Hola, ¿busca algo en concreto?", "uso": "", "dur": 3.38, "hueco": 4.8}, {"id": "41ba6b09001a", "texto": "I'm just looking, thanks.", "es": "Solo estoy mirando, gracias.", "uso": "", "dur": 2.59, "hueco": 3.77}, {"id": "6a78ff0207fe", "texto": "Actually --- do you have this in a medium?", "es": "De hecho, ¿tiene esto en talla mediana?", "uso": "", "dur": 2.81, "hueco": 4.05}, {"id": "cb5f3d4cc98e", "texto": "Let me check. … Here you go. The fitting rooms are over there.", "es": "Déjeme ver. … Aquí tiene. Los probadores están allí.", "uso": "", "dur": 6.02, "hueco": 8.23}, {"id": "b88b321e3679", "texto": "Thanks. … It doesn't fit. Do you have a larger size?", "es": "Gracias. … No me queda. ¿Tiene una talla más grande?", "uso": "", "dur": 5.74, "hueco": 7.86}, {"id": "98bd148f2ed4", "texto": "I'm afraid that's the last one.", "es": "Me temo que es la última.", "uso": "", "dur": 2.62, "hueco": 3.8}, {"id": "5d12422fd8c4", "texto": "No worries. Can I pay by card?", "es": "No hay problema. ¿Puedo pagar con tarjeta?", "uso": "", "dur": 3.89, "hueco": 5.45}, {"id": "2acd5c4c8b2a", "texto": "Of course. Would you like a bag?", "es": "Por supuesto. ¿Quiere una bolsa?", "uso": "", "dur": 3.72, "hueco": 5.24}, {"id": "12f611cc0f32", "texto": "How much is this?", "es": "¿Cuánto cuesta esto?", "uso": "Precio de un artículo.", "dur": 1.99, "hueco": 2.99}, {"id": "ed6ff4cfee23", "texto": "Do you have this in another size/colour?", "es": "¿Lo tiene en otra talla/color?", "uso": "Let me check.", "dur": 3.24, "hueco": 4.61}, {"id": "4daffa60a919", "texto": "Can I try it on?", "es": "¿Me lo puedo probar?", "uso": "Sure, the fitting rooms are there.", "dur": 1.99, "hueco": 2.99}, {"id": "2f2ce29c156b", "texto": "It doesn't fit.", "es": "No me queda (de talla).", "uso": "Distinto de I don't like it.", "dur": 1.97, "hueco": 2.96}, {"id": "26ddb538a54c", "texto": "It's a bit too expensive for me.", "es": "Es un poco caro para mí.", "uso": "Rechazo educado.", "dur": 2.78, "hueco": 4.02}, {"id": "0e8c6259cbdb", "texto": "Is it on sale?", "es": "¿Está en rebaja?", "uso": "Yes, 20% off.", "dur": 1.94, "hueco": 2.93}, {"id": "164caa75f64e", "texto": "Can I pay by card?", "es": "¿Puedo pagar con tarjeta?", "uso": "Sure, tap or insert.", "dur": 2.14, "hueco": 3.18}, {"id": "3e19bfb39ad0", "texto": "Can I get a receipt?", "es": "¿Me da el recibo?", "uso": "Necesario para devolver.", "dur": 2.09, "hueco": 3.11}, {"id": "13447a0032de", "texto": "I'd like to return this.", "es": "Quisiera devolver esto.", "uso": "Do you have the receipt?", "dur": 2.33, "hueco": 3.43}, {"id": "e84fc94c149a", "texto": "I'll take it.", "es": "Me lo llevo.", "uso": "Decisión de compra.", "dur": 1.8, "hueco": 2.74}, {"id": "c3797131bdd5", "texto": "Excuse me, how do I get to the train station?", "es": "Disculpe, ¿cómo llego a la estación de tren?", "uso": "", "dur": 3.6, "hueco": 5.08}, {"id": "716ca3cafd59", "texto": "Go straight ahead and turn left at the lights. It's about a ten-minute walk.", "es": "Siga recto y gire a la izquierda en el semáforo. Está a unos diez minutos andando.", "uso": "", "dur": 5.81, "hueco": 7.95}, {"id": "931041e246fa", "texto": "Sorry, is it far?", "es": "Perdón, ¿está lejos?", "uso": "", "dur": 2.3, "hueco": 3.4}, {"id": "c20c07abd16e", "texto": "Not really. Or you can take the number 8 bus.", "es": "No mucho. O puede tomar el autobús número 8.", "uso": "", "dur": 4.49, "hueco": 6.23}, {"id": "cc87e6894b6e", "texto": "Where's the nearest bus stop?", "es": "¿Dónde está la parada más cercana?", "uso": "", "dur": 2.62, "hueco": 3.8}, {"id": "917ca9cabaf3", "texto": "Just around the corner, next to the pharmacy.", "es": "A la vuelta de la esquina, junto a la farmacia.", "uso": "", "dur": 3.53, "hueco": 4.99}, {"id": "c22e4cdb5a82", "texto": "Great, thank you so much.", "es": "Perfecto, muchísimas gracias.", "uso": "", "dur": 2.59, "hueco": 3.77}, {"id": "f7a5dda94ebf", "texto": "No problem. Have a good day!", "es": "De nada. ¡Buen día!", "uso": "", "dur": 3.7, "hueco": 5.2}, {"id": "d35fbb10fde1", "texto": "How do I get to...?", "es": "¿Cómo llego a...?", "uso": "La pregunta base.", "dur": 2.06, "hueco": 3.08}, {"id": "17b15e648c18", "texto": "Where is the nearest...?", "es": "¿Dónde está el/la más cercano/a?", "uso": "Cajero, baño, farmacia.", "dur": 2.09, "hueco": 3.11}, {"id": "fe57aee8dd4c", "texto": "Is it within walking distance?", "es": "¿Se puede ir andando?", "uso": "Yes, about ten minutes.", "dur": 2.59, "hueco": 3.77}, {"id": "7e59c2cb66b5", "texto": "Go straight ahead.", "es": "Siga recto.", "uso": "Instrucción típica que oirás.", "dur": 2.02, "hueco": 3.02}, {"id": "920999160e9e", "texto": "Turn left", "es": "Gire a la izquierda/derecha en la esquina.", "uso": "Escúchala con atención.", "dur": 1.8, "hueco": 2.74}, {"id": "515e688d3dac", "texto": "It's on your left.", "es": "Está a su izquierda.", "uso": "Cierre de las indicaciones.", "dur": 2.02, "hueco": 3.02}, {"id": "7291a37c4e19", "texto": "Does this bus go to the centre?", "es": "¿Este autobús va al centro?", "uso": "Al conductor. Yes, four stops.", "dur": 2.57, "hueco": 3.74}, {"id": "a3a07c2b6359", "texto": "Which line do I take?", "es": "¿Qué línea tomo?", "uso": "Metro.", "dur": 2.28, "hueco": 3.36}, {"id": "5d5a8193a2cf", "texto": "Do I need to change trains?", "es": "¿Tengo que hacer transbordo?", "uso": "Yes, at Central.", "dur": 2.62, "hueco": 3.8}, {"id": "45f439eea01c", "texto": "One ticket to Oxford, please.", "es": "Un billete a Oxford, por favor.", "uso": "Single or return?", "dur": 3.02, "hueco": 4.33}, {"id": "dd1186892a2f", "texto": "Single", "es": "Ida / ida y vuelta.", "uso": "Respuesta a la anterior (Reino Unido).", "dur": 1.78, "hueco": 2.71}, {"id": "734aa9b914d2", "texto": "Is this seat taken?", "es": "¿Está ocupado este asiento?", "uso": "No, go ahead.", "dur": 2.11, "hueco": 3.15}, {"id": "79d5863bbb9a", "texto": "Hello, this is Joseph speaking.", "es": "Hola, habla Joseph.", "uso": "", "dur": 2.88, "hueco": 4.14}, {"id": "7af56e5f72b6", "texto": "Hi Joseph, it's Ana from Vastoria. Is now a good time?", "es": "Hola Joseph, soy Ana de Vastoria. ¿Es buen momento?", "uso": "", "dur": 5.47, "hueco": 7.51}, {"id": "a81d62db3231", "texto": "Sure, go ahead.", "es": "Claro, dime.", "uso": "", "dur": 2.33, "hueco": 3.43}, {"id": "70fcad557a07", "texto": "I'm calling about the invoice. Could you send it today?", "es": "Llamo por la factura. ¿Podrías enviarla hoy?", "uso": "", "dur": 4.58, "hueco": 6.36}, {"id": "7d3133c72d95", "texto": "Of course. Sorry, you're breaking up a bit --- could you repeat the date?", "es": "Por supuesto. Perdón, se te corta un poco. ¿Puedes repetir la fecha?", "uso": "", "dur": 5.42, "hueco": 7.45}, {"id": "a8216ecc19eb", "texto": "The 15th.", "es": "El 15.", "uso": "", "dur": 1.87, "hueco": 2.83}, {"id": "1a7c0a897a5f", "texto": "Got it. I'll send it this afternoon.", "es": "Entendido. La envío esta tarde.", "uso": "", "dur": 3.79, "hueco": 5.33}, {"id": "1fdc8ff8518e", "texto": "Perfect. Thanks for your time. Bye!", "es": "Perfecto. Gracias por tu tiempo. ¡Adiós!", "uso": "", "dur": 5.02, "hueco": 6.92}, {"id": "9959183e8014", "texto": "This is Joseph speaking.", "es": "Habla Joseph.", "uso": "Identificarse al contestar.", "dur": 2.4, "hueco": 3.52}, {"id": "1902f1933a02", "texto": "Who's calling, please?", "es": "¿Quién habla?", "uso": "It's Ana from...", "dur": 2.38, "hueco": 3.49}, {"id": "1b9e867adafd", "texto": "Can I speak to Ana, please?", "es": "¿Puedo hablar con Ana?", "uso": "Hold on, I'll put you through.", "dur": 2.74, "hueco": 3.96}, {"id": "e1934693ab69", "texto": "Hold on a second.", "es": "Un momento.", "uso": "Antes de pasar la llamada.", "dur": 2.06, "hueco": 3.08}, {"id": "edb4c3ab3967", "texto": "Is now a good time?", "es": "¿Es buen momento?", "uso": "Cortesía muy valorada.", "dur": 2.14, "hueco": 3.18}, {"id": "67f028830b21", "texto": "Sorry, you're breaking up.", "es": "Perdón, se corta.", "uso": "Mala señal.", "dur": 2.57, "hueco": 3.74}, {"id": "f3663513906d", "texto": "Can you hear me?", "es": "¿Me oyes?", "uso": "Videollamada. Yes, loud and clear.", "dur": 1.82, "hueco": 2.77}, {"id": "b731848105aa", "texto": "You're on mute.", "es": "Tienes el micro apagado.", "uso": "La frase más usada del siglo XXI.", "dur": 1.87, "hueco": 2.83}, {"id": "8ff1d2e98620", "texto": "Let me share my screen.", "es": "Voy a compartir pantalla.", "uso": "Reuniones.", "dur": 2.35, "hueco": 3.46}, {"id": "8ce2d38f993e", "texto": "Sorry, I have to jump on another call.", "es": "Perdón, tengo otra llamada.", "uso": "Salida educada.", "dur": 3.31, "hueco": 4.71}, {"id": "bed98dd32e77", "texto": "I'll get back to you.", "es": "Te contesto luego.", "uso": "Cuando no tienes la respuesta ahora.", "dur": 2.02, "hueco": 3.02}, {"id": "83da34d326d4", "texto": "Thanks everyone for joining. Let's get started.", "es": "Gracias a todos por venir. Empecemos.", "uso": "", "dur": 4.46, "hueco": 6.2}, {"id": "e7f070708cd8", "texto": "Sorry to interrupt --- can I ask a quick question?", "es": "Perdón por interrumpir, ¿puedo hacer una pregunta rápida?", "uso": "", "dur": 3.55, "hueco": 5.02}, {"id": "b1f554cbe6d6", "texto": "Go ahead.", "es": "Adelante.", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "1abd8b1ba993", "texto": "Who's taking care of the testing?", "es": "¿Quién se encarga de las pruebas?", "uso": "", "dur": 2.62, "hueco": 3.8}, {"id": "76aab1509536", "texto": "Good question. Joseph, could you take that on?", "es": "Buena pregunta. Joseph, ¿podrías asumirlo tú?", "uso": "", "dur": 4.49, "hueco": 6.23}, {"id": "99c3761b2a02", "texto": "Sure, I'll take care of it. When do you need it by?", "es": "Claro, yo me encargo. ¿Para cuándo lo necesitas?", "uso": "", "dur": 4.75, "hueco": 6.58}, {"id": "25f8f0948ad0", "texto": "By Friday, if possible.", "es": "Para el viernes, si es posible.", "uso": "", "dur": 2.66, "hueco": 3.86}, {"id": "a98593f1715d", "texto": "That works for me.", "es": "Me sirve.", "uso": "", "dur": 2.09, "hueco": 3.11}, {"id": "f3fb4056ad29", "texto": "Great. Let's wrap up there. I'll send the notes.", "es": "Perfecto. Cerramos aquí. Envío las notas.", "uso": "", "dur": 5.59, "hueco": 7.67}, {"id": "10e93aee5222", "texto": "Let's get started.", "es": "Empecemos.", "uso": "Abrir la reunión.", "dur": 2.11, "hueco": 3.15}, {"id": "846eef139f84", "texto": "Sorry to interrupt, but...", "es": "Perdón por interrumpir, pero...", "uso": "Única forma educada de cortar.", "dur": 2.71, "hueco": 3.93}, {"id": "f9411aeb172b", "texto": "Could you walk me through it?", "es": "¿Me lo puedes explicar paso a paso?", "uso": "Pedir detalle sin parecer perdido.", "dur": 2.26, "hueco": 3.33}, {"id": "99f9a66fc4d6", "texto": "That makes sense.", "es": "Tiene sentido.", "uso": "Aceptar una explicación.", "dur": 2.09, "hueco": 3.11}, {"id": "f099b23297df", "texto": "I'll take care of it.", "es": "Yo me encargo.", "uso": "Asumir una tarea.", "dur": 2.14, "hueco": 3.18}, {"id": "ce47a01af494", "texto": "When do you need it by?", "es": "¿Para cuándo lo necesitas?", "uso": "Siempre pregúntalo.", "dur": 2.16, "hueco": 3.21}, {"id": "26953b3ca6dc", "texto": "Let's touch base next week.", "es": "Retomemos contacto la próxima semana.", "uso": "Muy usado en oficinas.", "dur": 2.69, "hueco": 3.89}, {"id": "8e0da0282137", "texto": "Can we circle back to this?", "es": "¿Podemos volver a esto luego?", "uso": "Aparcar un tema.", "dur": 2.45, "hueco": 3.58}, {"id": "e8ad6427e2b9", "texto": "Let's wrap up.", "es": "Vamos cerrando.", "uso": "Fin de la reunión.", "dur": 1.99, "hueco": 2.99}, {"id": "c9d3d9600570", "texto": "Just following up on my last email.", "es": "Retomo mi correo anterior.", "uso": "Recordatorio educado por escrito.", "dur": 3.05, "hueco": 4.36}, {"id": "059431f14e6d", "texto": "Please let me know if you have any questions.", "es": "Avísame si tienes dudas.", "uso": "Cierre estándar de correo.", "dur": 3.22, "hueco": 4.58}, {"id": "100ef7c63ba8", "texto": "Looking forward to hearing from you.", "es": "Quedo a la espera de tu respuesta.", "uso": "Cierre formal de correo.", "dur": 2.78, "hueco": 4.02}, {"id": "8b266ce001ea", "texto": "What's the purpose of your visit?", "es": "¿Cuál es el motivo de su viaje?", "uso": "", "dur": 2.47, "hueco": 3.61}, {"id": "e6346ad31a90", "texto": "Tourism. I'm staying for two weeks.", "es": "Turismo. Me quedo dos semanas.", "uso": "", "dur": 4.08, "hueco": 5.7}, {"id": "19591aa77eaa", "texto": "Where will you be staying?", "es": "¿Dónde se alojará?", "uso": "", "dur": 2.14, "hueco": 3.18}, {"id": "4a25cc1e6558", "texto": "At the Central Hotel, downtown.", "es": "En el Hotel Central, en el centro.", "uso": "", "dur": 3.07, "hueco": 4.39}, {"id": "81705bb372d3", "texto": "Good afternoon. Do you have a booking?", "es": "Buenas tardes. ¿Tiene reserva?", "uso": "", "dur": 3.74, "hueco": 5.27}, {"id": "959dcf69f6bd", "texto": "Yes, under Yauri. I'd like to check in, please.", "es": "Sí, a nombre de Yauri. Quisiera registrarme, por favor.", "uso": "", "dur": 4.97, "hueco": 6.86}, {"id": "2c5903b1838e", "texto": "Could I see your passport? … Room 304. Breakfast is from seven to ten.", "es": "¿Me deja su pasaporte? … Habitación 304. El desayuno es de siete a diez.", "uso": "", "dur": 7.08, "hueco": 9.6}, {"id": "00f448b81215", "texto": "Is Wi-Fi included?", "es": "¿Está incluido el wifi?", "uso": "", "dur": 2.33, "hueco": 3.43}, {"id": "167efec30007", "texto": "Yes, the password is on the card.", "es": "Sí, la contraseña está en la tarjeta.", "uso": "", "dur": 3.02, "hueco": 4.33}, {"id": "b6d05f2eda5d", "texto": "Great. What time is check-out?", "es": "Perfecto. ¿A qué hora es la salida?", "uso": "", "dur": 3.74, "hueco": 5.27}, {"id": "3d8750200d42", "texto": "I have a connecting flight.", "es": "Tengo un vuelo de conexión.", "uso": "En el control o mostrador.", "dur": 2.42, "hueco": 3.55}, {"id": "e7244469f9c9", "texto": "Where's the baggage claim?", "es": "¿Dónde está la recogida de equipaje?", "uso": "Al llegar.", "dur": 2.33, "hueco": 3.43}, {"id": "9534db99143c", "texto": "Is this the line for check-in?", "es": "¿Es esta la fila del mostrador?", "uso": "Yes, right here.", "dur": 2.5, "hueco": 3.64}, {"id": "57aaf6e0f5ef", "texto": "Aisle or window?", "es": "¿Pasillo o ventana?", "uso": "Te lo preguntan al facturar.", "dur": 2.09, "hueco": 3.11}, {"id": "4b7ccd3c415d", "texto": "My flight has been delayed/cancelled.", "es": "Mi vuelo se retrasó/canceló.", "uso": "Para reclamar.", "dur": 3.29, "hueco": 4.67}, {"id": "b97a59311d3a", "texto": "I'd like to check in", "es": "Quisiera registrarme / dejar la habitación.", "uso": "Hotel.", "dur": 2.11, "hueco": 3.15}, {"id": "49c372c7d445", "texto": "Is breakfast included?", "es": "¿Incluye desayuno?", "uso": "Yes, from 7 to 10.", "dur": 2.28, "hueco": 3.36}, {"id": "deba2d3b0d8a", "texto": "Could I have a wake-up call at six?", "es": "¿Me pueden despertar a las seis?", "uso": "Recepción.", "dur": 2.9, "hueco": 4.18}, {"id": "dc54beef4de3", "texto": "Could you call me a taxi?", "es": "¿Me puede pedir un taxi?", "uso": "Sure, it'll be five minutes.", "dur": 2.33, "hueco": 3.43}, {"id": "0e8a26f48ac4", "texto": "The air conditioning isn't working.", "es": "El aire no funciona.", "uso": "Reportar un problema.", "dur": 2.95, "hueco": 4.24}, {"id": "76f7eb435bbd", "texto": "Could I leave my luggage here?", "es": "¿Puedo dejar mi maleta aquí?", "uso": "Después del check-out.", "dur": 2.35, "hueco": 3.46}, {"id": "86a71485c833", "texto": "What seems to be the problem?", "es": "¿Cuál parece ser el problema?", "uso": "", "dur": 2.42, "hueco": 3.55}, {"id": "03ede7a7a517", "texto": "I've had a sore throat for three days, and a headache.", "es": "Llevo tres días con dolor de garganta y dolor de cabeza.", "uso": "", "dur": 3.91, "hueco": 5.49}, {"id": "f51876186376", "texto": "Any fever?", "es": "¿Fiebre?", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "37e5be8e505c", "texto": "A little, yesterday. It hurts when I swallow.", "es": "Un poco, ayer. Me duele al tragar.", "uso": "", "dur": 4.51, "hueco": 6.27}, {"id": "cb37d6ec09d6", "texto": "Are you allergic to any medication?", "es": "¿Es alérgico a algún medicamento?", "uso": "", "dur": 2.9, "hueco": 4.18}, {"id": "973de18e5e4e", "texto": "Not that I know of.", "es": "No que yo sepa.", "uso": "", "dur": 2.18, "hueco": 3.24}, {"id": "f01b2d4063d9", "texto": "I'll prescribe something. Take it twice a day after meals.", "es": "Le voy a recetar algo. Tómelo dos veces al día después de las comidas.", "uso": "", "dur": 4.97, "hueco": 6.86}, {"id": "74cfa7751c69", "texto": "How long should I take it for?", "es": "¿Por cuánto tiempo debo tomarlo?", "uso": "", "dur": 2.54, "hueco": 3.71}, {"id": "ab347d1587a2", "texto": "One week. Come back if it gets worse.", "es": "Una semana. Vuelva si empeora.", "uso": "", "dur": 4.15, "hueco": 5.8}, {"id": "55c81a4fba37", "texto": "I don't feel well.", "es": "No me siento bien.", "uso": "Frase general.", "dur": 2.04, "hueco": 3.05}, {"id": "39252e45eccc", "texto": "I have a headache", "es": "Me duele la cabeza / la garganta / tengo tos.", "uso": "Síntomas frecuentes.", "dur": 2.06, "hueco": 3.08}, {"id": "1b1a674aeb48", "texto": "My stomach hurts.", "es": "Me duele el estómago.", "uso": "X hurts = me duele X.", "dur": 2.09, "hueco": 3.11}, {"id": "0d2795ac709a", "texto": "I need to see a doctor.", "es": "Necesito ver a un médico.", "uso": "En recepción o hotel.", "dur": 2.26, "hueco": 3.33}, {"id": "b486a14c8b84", "texto": "I'd like to make an appointment.", "es": "Quisiera pedir cita.", "uso": "When are you available?", "dur": 2.47, "hueco": 3.61}, {"id": "690ba5a55597", "texto": "Do I need a prescription?", "es": "¿Necesito receta?", "uso": "Farmacia.", "dur": 2.23, "hueco": 3.3}, {"id": "cd2f896e2f41", "texto": "Do you have anything for a cold?", "es": "¿Tiene algo para el resfriado?", "uso": "Farmacia sin receta.", "dur": 2.57, "hueco": 3.74}, {"id": "1a3c45c6b1e1", "texto": "I'm allergic to penicillin.", "es": "Soy alérgico a la penicilina.", "uso": "Crítica. Memorízala.", "dur": 2.54, "hueco": 3.71}, {"id": "fe2e9411f687", "texto": "Call an ambulance!", "es": "¡Llame a una ambulancia!", "uso": "Emergencia.", "dur": 2.16, "hueco": 3.21}, {"id": "eb868d71e6a3", "texto": "It's an emergency.", "es": "Es una emergencia.", "uso": "Al teléfono con el 911/112.", "dur": 2.11, "hueco": 3.15}, {"id": "08b0c73156fc", "texto": "Are you okay?", "es": "¿Estás bien?", "uso": "Lo que dirás si alguien se cae.", "dur": 1.82, "hueco": 2.77}, {"id": "f4c21955c5ad", "texto": "I think we should launch next month.", "es": "Creo que deberíamos lanzar el mes que viene.", "uso": "", "dur": 2.83, "hueco": 4.08}, {"id": "3a2349088352", "texto": "I see your point, but I'm not sure we'll be ready.", "es": "Entiendo tu punto, pero no estoy seguro de que estemos listos.", "uso": "", "dur": 3.58, "hueco": 5.05}, {"id": "f55b6b838da3", "texto": "What makes you say that?", "es": "¿Por qué lo dices?", "uso": "", "dur": 2.26, "hueco": 3.33}, {"id": "b1912c066b5f", "texto": "We still have bugs. Wouldn't it be better to wait two weeks?", "es": "Aún tenemos errores. ¿No sería mejor esperar dos semanas?", "uso": "", "dur": 5.09, "hueco": 7.01}, {"id": "6a273bd630d2", "texto": "Fair enough. Let's say the 15th, then.", "es": "Es justo. Digamos el 15, entonces.", "uso": "", "dur": 4.49, "hueco": 6.23}, {"id": "4c75b8fe4d09", "texto": "That sounds reasonable to me.", "es": "Eso me parece razonable.", "uso": "", "dur": 2.54, "hueco": 3.71}, {"id": "0596d6f00a33", "texto": "I think", "es": "Creo que...", "uso": "Abrir una opinión.", "dur": 1.78, "hueco": 2.71}, {"id": "2c5a7bb7213a", "texto": "In my opinion...", "es": "En mi opinión...", "uso": "Algo más formal.", "dur": 1.99, "hueco": 2.99}, {"id": "10f2176dddd3", "texto": "If you ask me...", "es": "Si me lo preguntas...", "uso": "Informal.", "dur": 1.97, "hueco": 2.96}, {"id": "bcc517ba6346", "texto": "Exactly!", "es": "¡Exacto! ¡Totalmente!", "uso": "Acuerdo fuerte.", "dur": 1.8, "hueco": 2.74}, {"id": "27c5b9b39f68", "texto": "I couldn't agree more.", "es": "Estoy completamente de acuerdo.", "uso": "Acuerdo máximo.", "dur": 2.26, "hueco": 3.33}, {"id": "af3687c1f90b", "texto": "That's a good point.", "es": "Buen punto.", "uso": "Reconocer al otro.", "dur": 2.11, "hueco": 3.15}, {"id": "14823993a784", "texto": "I see your point, but...", "es": "Entiendo tu punto, pero...", "uso": "Desacuerdo educado.", "dur": 2.42, "hueco": 3.55}, {"id": "cbfbeed09594", "texto": "I'm not so sure about that.", "es": "No estoy tan seguro de eso.", "uso": "Duda suave.", "dur": 2.57, "hueco": 3.74}, {"id": "c5f5c289c79f", "texto": "I'm afraid I disagree.", "es": "Me temo que no estoy de acuerdo.", "uso": "Desacuerdo formal.", "dur": 2.33, "hueco": 3.43}, {"id": "dab83e0236f2", "texto": "It depends.", "es": "Depende.", "uso": "Respuesta segura ante preguntas difíciles.", "dur": 1.85, "hueco": 2.8}, {"id": "35878b384480", "texto": "Fair enough.", "es": "Me parece justo.", "uso": "Aceptar el argumento del otro.", "dur": 1.8, "hueco": 2.74}, {"id": "e8e9b6bda032", "texto": "Let's agree to disagree.", "es": "Dejémoslo en que no coincidimos.", "uso": "Cerrar sin ganador.", "dur": 2.35, "hueco": 3.46}, {"id": "ebdbf02c45fa", "texto": "Do you want to grab dinner on Friday?", "es": "¿Quieres que cenemos el viernes?", "uso": "", "dur": 2.86, "hueco": 4.11}, {"id": "285bff843b54", "texto": "I'd love to! What time works for you?", "es": "¡Me encantaría! ¿A qué hora te va bien?", "uso": "", "dur": 4.03, "hueco": 5.64}, {"id": "599b9a35c86e", "texto": "How about eight?", "es": "¿Qué tal a las ocho?", "uso": "", "dur": 1.9, "hueco": 2.86}, {"id": "0632d3dd58b9", "texto": "Eight works. Where should we meet?", "es": "Las ocho me sirven. ¿Dónde nos vemos?", "uso": "", "dur": 3.65, "hueco": 5.14}, {"id": "4a02a09ec6b0", "texto": "Let's meet at the square.", "es": "Nos vemos en la plaza.", "uso": "", "dur": 2.26, "hueco": 3.33}, {"id": "b4fc4330dadd", "texto": "Perfect. See you then!", "es": "Perfecto. ¡Nos vemos!", "uso": "", "dur": 3.31, "hueco": 4.71}, {"id": "660e34740f10", "texto": "Are you free on Saturday?", "es": "¿Estás libre el sábado?", "uso": "", "dur": 2.38, "hueco": 3.49}, {"id": "4ee0c2eed0db", "texto": "I'd love to, but I already have plans. Maybe another time?", "es": "Me encantaría, pero ya tengo planes. ¿Otro día?", "uso": "", "dur": 5.42, "hueco": 7.45}, {"id": "9cd10d045ce3", "texto": "Sure, no worries.", "es": "Claro, sin problema.", "uso": "", "dur": 2.42, "hueco": 3.55}, {"id": "9bd797dc59f5", "texto": "Do you want to...?", "es": "¿Quieres...?", "uso": "Invitación informal (la 2., británica).", "dur": 1.85, "hueco": 2.8}, {"id": "7c74d595abd2", "texto": "Would you like to join us?", "es": "¿Te gustaría venir con nosotros?", "uso": "Más educado.", "dur": 2.26, "hueco": 3.33}, {"id": "bdcb5cf9eb14", "texto": "Are you free on Friday?", "es": "¿Estás libre el viernes?", "uso": "Antes de proponer.", "dur": 2.21, "hueco": 3.27}, {"id": "94a4b5a7eb8f", "texto": "What time works for you?", "es": "¿Qué hora te va bien?", "uso": "Coordinar.", "dur": 2.28, "hueco": 3.36}, {"id": "170ab4dc92e3", "texto": "Let's meet at...", "es": "Nos vemos en...", "uso": "Fijar lugar.", "dur": 1.94, "hueco": 2.93}, {"id": "e5023a910765", "texto": "I'd love to!", "es": "¡Me encantaría!", "uso": "Aceptar con entusiasmo.", "dur": 1.85, "hueco": 2.8}, {"id": "88a04b66e38f", "texto": "Sounds good", "es": "Me parece bien.", "uso": "Aceptar neutro.", "dur": 1.85, "hueco": 2.8}, {"id": "b4e15c4f8aff", "texto": "I'd love to, but I can't make it.", "es": "Me encantaría, pero no puedo.", "uso": "Rechazo educado.", "dur": 2.93, "hueco": 4.21}, {"id": "cf0f42234449", "texto": "Can we take a rain check?", "es": "¿Lo dejamos para otro día?", "uso": "Informal (EE.UU.).", "dur": 2.33, "hueco": 3.43}, {"id": "f8a2e0a19f7b", "texto": "Something came up.", "es": "Me surgió algo.", "uso": "Cancelar sin dar detalles.", "dur": 2.11, "hueco": 3.15}, {"id": "5edbadb3bbd2", "texto": "I'm running late, sorry!", "es": "¡Voy tarde, perdón!", "uso": "Mensaje que enviarás seguro.", "dur": 2.5, "hueco": 3.64}, {"id": "2cc9b34dcbfd", "texto": "So I got the job.", "es": "Así que conseguí el trabajo.", "uso": "", "dur": 2.21, "hueco": 3.27}, {"id": "d34c190777ac", "texto": "No way! Congratulations!", "es": "¡No me digas! ¡Felicidades!", "uso": "", "dur": 3.77, "hueco": 5.3}, {"id": "357f4eed27ae", "texto": "Thanks! But I have to move to London.", "es": "¡Gracias! Pero tengo que mudarme a Londres.", "uso": "", "dur": 3.96, "hueco": 5.55}, {"id": "7ad4668655d4", "texto": "Really? Wow. How do you feel about that?", "es": "¿En serio? Vaya. ¿Cómo te sientes al respecto?", "uso": "", "dur": 5.18, "hueco": 7.14}, {"id": "d6fafd54d03a", "texto": "Honestly, a bit nervous.", "es": "Sinceramente, algo nervioso.", "uso": "", "dur": 2.69, "hueco": 3.89}, {"id": "481780871b91", "texto": "That makes sense. Well, good for you --- you deserve it.", "es": "Es normal. Bueno, me alegro por ti; te lo mereces.", "uso": "", "dur": 4.9, "hueco": 6.76}, {"id": "e7da47b65ddb", "texto": "Really?", "es": "¿En serio?", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "0568d541cc1f", "texto": "No way!", "es": "¡No puede ser!", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "2de679abcd1c", "texto": "You're kidding!", "es": "¡Bromeas!", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "232ac5ae8989", "texto": "Seriously?", "es": "¿En serio?", "uso": "", "dur": 1.8, "hueco": 2.74}, {"id": "fbc63d4038f6", "texto": "Right.", "es": "Ya veo.", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "6cd6c3f74592", "texto": "Uh-huh.", "es": "Ajá.", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "54616d2d89e8", "texto": "And then what?", "es": "¿Y luego?", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "683b29fc1d25", "texto": "Tell me more.", "es": "Cuéntame más.", "uso": "", "dur": 1.8, "hueco": 2.74}, {"id": "168b798291f9", "texto": "That's too bad.", "es": "Qué lástima.", "uso": "", "dur": 2.04, "hueco": 3.05}, {"id": "9b3c3d2b1d72", "texto": "I'm so sorry to hear that.", "es": "Cuánto lo siento.", "uso": "", "dur": 2.54, "hueco": 3.71}, {"id": "872cc4c11074", "texto": "That must be hard.", "es": "Debe ser difícil.", "uso": "", "dur": 2.14, "hueco": 3.18}, {"id": "f77a32c7b27e", "texto": "Hang in there.", "es": "Aguanta, ánimo.", "uso": "", "dur": 1.8, "hueco": 2.74}, {"id": "82bb2708fd69", "texto": "That's great!", "es": "¡Qué bien!", "uso": "", "dur": 1.85, "hueco": 2.8}, {"id": "0e34ead2aa00", "texto": "Good for you!", "es": "¡Me alegro por ti!", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "5939270df6aa", "texto": "Congrats!", "es": "¡Felicidades!", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "12532d83ae47", "texto": "Well done!", "es": "¡Bien hecho!", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "7b1901acce7f", "texto": "Well...", "es": "Bueno...", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "1e8a49875996", "texto": "Let me think.", "es": "Déjame pensar.", "uso": "", "dur": 1.9, "hueco": 2.86}, {"id": "30622c45a247", "texto": "That's a good question.", "es": "Buena pregunta.", "uso": "", "dur": 2.26, "hueco": 3.33}, {"id": "cb618b92e86c", "texto": "How can I put this?", "es": "¿Cómo lo digo?", "uso": "", "dur": 2.09, "hueco": 3.11}, {"id": "94d29bd2456c", "texto": "Kind of.", "es": "Algo así.", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "38a907a7fff5", "texto": "Not really.", "es": "No mucho.", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "630c8fb2120a", "texto": "I guess so.", "es": "Supongo que sí.", "uso": "", "dur": 1.87, "hueco": 2.83}, {"id": "7dd074ad35f4", "texto": "More or less.", "es": "Más o menos.", "uso": "", "dur": 1.9, "hueco": 2.86}, {"id": "0f1eb90e0257", "texto": "I'm afraid I have some bad news. We lost the client.", "es": "Me temo que tengo malas noticias. Perdimos al cliente.", "uso": "", "dur": 4.9, "hueco": 6.76}, {"id": "9507c19cfb21", "texto": "Oh no. What happened?", "es": "Ay, no. ¿Qué pasó?", "uso": "", "dur": 3.34, "hueco": 4.74}, {"id": "eee478bf8c87", "texto": "They went with a cheaper option.", "es": "Se fueron con una opción más barata.", "uso": "", "dur": 2.62, "hueco": 3.8}, {"id": "11dde2a83eed", "texto": "That's a shame. Is there anything we can do?", "es": "Es una pena. ¿Hay algo que podamos hacer?", "uso": "", "dur": 4.15, "hueco": 5.8}, {"id": "3df261d17d6f", "texto": "Not for now. Let's focus on the next one.", "es": "Por ahora no. Centrémonos en el siguiente.", "uso": "", "dur": 4.39, "hueco": 6.11}, {"id": "202d3084aaec", "texto": "Agreed. We'll bounce back.", "es": "De acuerdo. Nos recuperaremos.", "uso": "", "dur": 3.58, "hueco": 5.05}, {"id": "5451968d43d0", "texto": "I have some good news.", "es": "Tengo buenas noticias.", "uso": "Preparar al oyente.", "dur": 2.3, "hueco": 3.4}, {"id": "af04b316156d", "texto": "I'm afraid I have bad news.", "es": "Me temo que tengo malas noticias.", "uso": "Amortiguador estándar.", "dur": 2.66, "hueco": 3.86}, {"id": "7c52abbbf52d", "texto": "Guess what!", "es": "¡Adivina qué!", "uso": "Informal, antes de una novedad.", "dur": 1.78, "hueco": 2.71}, {"id": "a0376d9a6c0d", "texto": "You'll never believe what happened.", "es": "No te vas a creer lo que pasó.", "uso": "Abrir una historia.", "dur": 2.59, "hueco": 3.77}, {"id": "abd12af257da", "texto": "That's a shame.", "es": "Es una pena.", "uso": "Reacción a algo malo.", "dur": 1.85, "hueco": 2.8}, {"id": "21b3ac9b3e76", "texto": "Congratulations on the new job!", "es": "¡Felicidades por el nuevo trabajo!", "uso": "Thanks, I appreciate it.", "dur": 2.83, "hueco": 4.08}, {"id": "4cac969f260c", "texto": "Fingers crossed!", "es": "¡Cruzo los dedos!", "uso": "Antes de un resultado.", "dur": 2.02, "hueco": 3.02}, {"id": "8e30d6aac813", "texto": "Good luck!", "es": "¡Buena suerte!", "uso": "Thanks, I'll need it.", "dur": 1.78, "hueco": 2.71}, {"id": "5d35e9b36604", "texto": "It'll be fine.", "es": "Todo saldrá bien.", "uso": "Tranquilizar.", "dur": 1.87, "hueco": 2.83}, {"id": "617f46edb0e7", "texto": "You look busy. Do you need a hand?", "es": "Pareces ocupado. ¿Necesitas una mano?", "uso": "", "dur": 3.84, "hueco": 5.39}, {"id": "0af018113f5a", "texto": "Actually, yes --- would you mind helping me carry this?", "es": "Pues sí. ¿Te importaría ayudarme a cargar esto?", "uso": "", "dur": 3.74, "hueco": 5.27}, {"id": "1fe3d42e47ac", "texto": "Not at all. Where does it go?", "es": "Para nada. ¿Dónde va?", "uso": "", "dur": 3.6, "hueco": 5.08}, {"id": "4823ae079f47", "texto": "Upstairs. Thanks, you're a lifesaver.", "es": "Arriba. Gracias, me salvas la vida.", "uso": "", "dur": 4.34, "hueco": 6.05}, {"id": "1a9629512a38", "texto": "Anytime.", "es": "Cuando quieras.", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "a9e5aa3c5301", "texto": "Can I help you?", "es": "¿Le puedo ayudar?", "uso": "En tiendas es también “¿qué busca?”.", "dur": 1.78, "hueco": 2.71}, {"id": "157c66e801fb", "texto": "Do you need a hand?", "es": "¿Necesitas una mano?", "uso": "Informal y muy natural.", "dur": 2.04, "hueco": 3.05}, {"id": "d54809586711", "texto": "Would you like me to...?", "es": "¿Quieres que yo...?", "uso": "Ofrecerse concretamente.", "dur": 2.09, "hueco": 3.11}, {"id": "24f47cfa6add", "texto": "Could you give me a hand with this?", "es": "¿Me das una mano con esto?", "uso": "Pedir ayuda física.", "dur": 2.57, "hueco": 3.74}, {"id": "d823bceef50a", "texto": "Can I ask you a favour?", "es": "¿Te puedo pedir un favor?", "uso": "Sure, what's up?", "dur": 2.3, "hueco": 3.4}, {"id": "addf80ef66ef", "texto": "Do you have a minute?", "es": "¿Tienes un minuto?", "uso": "Antes de interrumpir a alguien.", "dur": 1.97, "hueco": 2.96}, {"id": "a3d5088136cf", "texto": "That's very kind, but I'm fine, thanks.", "es": "Muy amable, pero estoy bien.", "uso": "Rechazar ayuda.", "dur": 3.62, "hueco": 5.11}, {"id": "496876bbaaf7", "texto": "You're a lifesaver.", "es": "Me salvas la vida.", "uso": "Agradecimiento cálido.", "dur": 2.09, "hueco": 3.11}, {"id": "d3d6fafd799a", "texto": "Let me know if you need anything.", "es": "Avísame si necesitas algo.", "uso": "Cierre generoso.", "dur": 2.57, "hueco": 3.74}, {"id": "8721eb15a055", "texto": "Never mind.", "es": "Olvídalo, no importa.", "uso": "--- What did you say? --- Never mind, it wasn't important.", "dur": 1.87, "hueco": 2.83}, {"id": "781e87da2e6f", "texto": "It's up to you.", "es": "Como tú quieras.", "uso": "--- Pizza or sushi? --- It's up to you.", "dur": 1.85, "hueco": 2.8}, {"id": "02b586570e88", "texto": "No big deal.", "es": "No es gran cosa.", "uso": "--- Sorry I'm late. --- No big deal.", "dur": 1.94, "hueco": 2.93}, {"id": "8799dce9a92f", "texto": "Just in case.", "es": "Por si acaso.", "uso": "Take an umbrella, just in case.", "dur": 1.99, "hueco": 2.99}, {"id": "653bd8a4a43b", "texto": "By the way", "es": "Por cierto", "uso": "By the way, did you see my email?", "dur": 1.78, "hueco": 2.71}, {"id": "93af17fc38a1", "texto": "As soon as possible (ASAP)", "es": "Cuanto antes", "uso": "Send it as soon as possible.", "dur": 3.02, "hueco": 4.33}, {"id": "816be475325f", "texto": "On my way.", "es": "Voy en camino.", "uso": "Mensaje de móvil clásico.", "dur": 1.85, "hueco": 2.8}, {"id": "68591c4c6e3d", "texto": "Let me check.", "es": "Déjame comprobar.", "uso": "Ganar 10 segundos con elegancia.", "dur": 1.9, "hueco": 2.86}, {"id": "03e21049391c", "texto": "It's not working.", "es": "No funciona.", "uso": "Aparatos, apps, todo.", "dur": 2.02, "hueco": 3.02}, {"id": "c1bf0615515d", "texto": "I'm on it.", "es": "Me pongo con ello.", "uso": "Respuesta laboral perfecta.", "dur": 1.78, "hueco": 2.71}, {"id": "37b9672fcdcd", "texto": "Take your time.", "es": "Tómate tu tiempo.", "uso": "Quitar presión al otro.", "dur": 1.9, "hueco": 2.86}, {"id": "cc094582f9e1", "texto": "Suit yourself.", "es": "Como quieras (con reproche).", "uso": "Cuidado: suena algo seco.", "dur": 1.99, "hueco": 2.99}, {"id": "24962f784414", "texto": "That's it.", "es": "Eso es todo / ya está.", "uso": "Cerrar una explicación.", "dur": 1.78, "hueco": 2.71}, {"id": "688fd398e21b", "texto": "Here you go.", "es": "Aquí tienes.", "uso": "Al entregar algo en mano.", "dur": 1.78, "hueco": 2.71}, {"id": "19b809dd01ae", "texto": "There you go.", "es": "Ahí lo tienes / eso es.", "uso": "Al confirmar que alguien acertó.", "dur": 1.78, "hueco": 2.71}, {"id": "af9fd7a348db", "texto": "Come on!", "es": "¡Vamos! / ¡Venga ya!", "uso": "Ánimo o incredulidad, según el tono.", "dur": 1.78, "hueco": 2.71}, {"id": "4d04d905f3b3", "texto": "Hang on a second.", "es": "Espera un segundo.", "uso": "Pausa breve.", "dur": 2.09, "hueco": 3.11}, {"id": "46b9c0939633", "texto": "I'd rather not.", "es": "Preferiría no hacerlo.", "uso": "Negarse con suavidad.", "dur": 1.99, "hueco": 2.99}, {"id": "b9823838f481", "texto": "It's worth it.", "es": "Vale la pena.", "uso": "Recomendar algo.", "dur": 1.92, "hueco": 2.9}, {"id": "5eb4eed96a10", "texto": "Better safe than sorry.", "es": "Más vale prevenir.", "uso": "Justificar una precaución.", "dur": 2.33, "hueco": 3.43}, {"id": "60ee3a8fc060", "texto": "pick up", "es": "recoger (I'll pick you up at eight)", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "ecdbd35c938d", "texto": "find out", "es": "averiguar", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "7c63de27beb6", "texto": "figure out", "es": "descubrir cómo, resolver", "uso": "", "dur": 1.82, "hueco": 2.77}, {"id": "54ceacd5d219", "texto": "give up", "es": "rendirse", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "683aa58683fb", "texto": "look for", "es": "buscar", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "bc7aa4df384a", "texto": "look forward to", "es": "tener ganas de", "uso": "", "dur": 2.09, "hueco": 3.11}, {"id": "ebd442e9547a", "texto": "run out of", "es": "quedarse sin", "uso": "", "dur": 1.85, "hueco": 2.8}, {"id": "0e6a89d8eb9a", "texto": "show up", "es": "aparecer, presentarse", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "ddc935bdef85", "texto": "get along (with)", "es": "llevarse bien", "uso": "", "dur": 2.04, "hueco": 3.05}, {"id": "b1425b245cf9", "texto": "put off", "es": "postergar", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "986372798141", "texto": "turn out", "es": "resultar (que)", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "5f00666aa977", "texto": "deal with", "es": "lidiar con, encargarse", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "b236b19e73ef", "texto": "come up with", "es": "idear, ocurrírsele", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "c270cbef8991", "texto": "catch up", "es": "ponerse al día", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "2c89dfd4f91a", "texto": "sort out", "es": "solucionar, arreglar", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "1b537010d613", "texto": "hang out", "es": "pasar el rato", "uso": "", "dur": 1.78, "hueco": 2.71}, {"id": "59f90017c283", "texto": "drop by", "es": "pasarse (por un sitio)", "uso": "", "dur": 1.8, "hueco": 2.74}, {"id": "8ab18c8f82fc", "texto": "end up", "es": "terminar (haciendo algo)", "uso": "", "dur": 1.78, "hueco": 2.71}], "porTanda": 20, "lang": "en-US"};
+const CLAVE = "vastoria_speaking_ingles";
+const RUTA_AUDIO = "../vocabulario/audio/";
+
+function $(s){ return document.querySelector(s); }
+function el(t, c, x){ const e = document.createElement(t); if (c) e.className = c;
+  if (x !== undefined) e.textContent = x; return e; }
+function hoy(){ const d = new Date(), p = n => String(n).padStart(2, "0");
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); }
+
+/* ================= estado ================= */
+function cargar(){ try{ return JSON.parse(localStorage.getItem(CLAVE)) || {}; }catch(e){ return {}; } }
+let S = Object.assign({fichas: {}, racha: {dias: 0, ultimo: ""}, sesiones: []}, cargar());
+function guardar(){
+  try{ localStorage.setItem(CLAVE, JSON.stringify(S)); }
+  catch(e){ $("#c-guardado").classList.remove("oculto"); }
+}
+function tocarRacha(){
+  const h = hoy(); if (S.racha.ultimo === h) return;
+  S.racha.dias = (S.racha.ultimo === N.sumarDias(h, -1)) ? S.racha.dias + 1 : 1;
+  S.racha.ultimo = h;
+}
+
+/* ================= audio ================= */
+let sonando = null;
+function reproducir(f, alTerminar){
+  if (sonando){ try{ sonando.pause(); }catch(e){} }
+  sonando = new Audio(RUTA_AUDIO + f.id + ".mp3");
+  sonando.onended = alTerminar || null;
+  sonando.play().catch(() => {           // sin MP3: la voz del navegador
+    if (!("speechSynthesis" in window)){ if (alTerminar) alTerminar(); return; }
+    const u = new SpeechSynthesisUtterance(f.texto);
+    u.lang = D.lang; u.onend = alTerminar || null;
+    try{ speechSynthesis.cancel(); speechSynthesis.speak(u); }
+    catch(e){ if (alTerminar) alTerminar(); }
+  });
+}
+function callar(){
+  if (sonando){ try{ sonando.pause(); }catch(e){} sonando = null; }
+  if ("speechSynthesis" in window) try{ speechSynthesis.cancel(); }catch(e){}
+}
+
+/* ================= inicio ================= */
+function pintarInicio(){
+  const ids = D.frases.map(f => f.id);
+  const pend = N.vencidas(ids, S, hoy()).length;
+  const nuevas = D.frases.filter(f => !S.fichas[f.id]).length;
+  const dominadas = D.frases.filter(f => (S.fichas[f.id] || {}).n >= 5).length;
+  const proceso = D.frases.length - nuevas - dominadas;
+  // "pendiente" es lo vencido; si no hay, lo que importa es cuánto queda sin ver
+  $("#c-pendientes").textContent = pend ? pend + " para hoy"
+    : nuevas ? nuevas + " sin ver" : "todo al día 🎉";
+  $("#c-racha").textContent = "🔥 " + (S.racha.dias || 0);
+  $("#s-empezar").textContent = pend
+    ? pend + " por repasar · tanda de " + Math.min(D.porTanda, Math.max(pend, 1))
+    : "sin repasos pendientes · tanda de " + D.porTanda + " frases nuevas";
+  $("#barra-avance").style.width = (100 * dominadas / D.frases.length) + "%";
+  $("#l-dominadas").textContent = "◆ dominadas " + dominadas;
+  $("#l-proceso").textContent = "◆ en proceso " + proceso;
+  $("#l-nuevas").textContent = "◆ sin ver " + nuevas;
+}
+function mostrar(id){
+  ["p-inicio", "p-sesion", "p-fin"].forEach(p => $("#" + p).classList.toggle("oculto", p !== id));
+  window.scrollTo(0, 0);
+}
+
+/* ================= sesión ================= */
+let ses = null, temporizador = null;
+
+function iniciar(auto){
+  const tanda = N.armarTanda(D.frases, S, hoy(), D.porTanda);
+  if (!tanda.length){ alert("No hay frases disponibles."); return; }
+  ses = {tanda, i: 0, votos: [], auto: !!auto, modo: null, revelado: false, fase: "escucha"};
+  mostrar("p-sesion");
+  pintarFrase();
+}
+function frase(){ return ses.tanda[ses.i]; }
+
+function pintarFrase(){
+  const f = frase();
+  ses.modo = N.modo(S.fichas[f.id]);
+  ses.revelado = ses.modo === "imitar";
+  ses.fase = "escucha";
+  $("#q-modo").textContent = ses.modo === "imitar"
+    ? "👂 Imitar · repite lo que oyes"
+    : "🗣️ Producir · dilo tú, luego comprueba";
+  $("#q-contador").textContent = (ses.i + 1) + " / " + ses.tanda.length;
+  $("#q-barra").style.width = (100 * ses.i / ses.tanda.length) + "%";
+  $("#f-es").textContent = f.es;
+  $("#f-uso").textContent = f.uso || "";
+  $("#f-uso").classList.toggle("oculto", !f.uso);
+  const en = $("#f-en"); en.innerHTML = ""; en.appendChild(el("span", "", f.texto));
+  en.classList.toggle("tapado", !ses.revelado);
+  $("#q-turno").classList.add("oculto");
+  $("#q-votos").classList.add("oculto");
+  $("#b-escucha").classList.remove("oculto");
+  $("#b-revelar").classList.remove("oculto");
+  $("#b-revelar").textContent = ses.modo === "imitar" ? "Mi turno →" : "Ya lo dije, mostrar →";
+  $("#q-paso").textContent = ses.modo === "imitar" ? "Paso 1 · escucha y mira" : "Paso 1 · dilo en inglés";
+  if (ses.auto) correrAuto(); else if (ses.modo === "imitar") escuchar();
+}
+
+function escuchar(){ $("#q-paso").textContent = "Suena…"; reproducir(frase(), () => {
+  $("#q-paso").textContent = ses.revelado ? "Paso 2 · repítela" : "Paso 1 · dilo en inglés"; }); }
+
+/* El hueco para repetir: cuenta atrás del largo de la frase */
+function turno(alTerminar){
+  const f = frase();
+  $("#q-turno").classList.remove("oculto");
+  $("#b-escucha").classList.add("oculto");
+  $("#b-revelar").classList.add("oculto");
+  $("#q-paso").textContent = "Paso 2 · tu turno";
+  let queda = Math.ceil(f.hueco);
+  $("#q-cuenta").textContent = queda;
+  clearInterval(temporizador);
+  temporizador = setInterval(() => {
+    queda--;
+    $("#q-cuenta").textContent = Math.max(0, queda);
+    if (queda <= 0){ clearInterval(temporizador); $("#q-turno").classList.add("oculto"); alTerminar(); }
+  }, 1000);
+}
+
+function revelar(){
+  const f = frase();
+  ses.revelado = true;
+  $("#f-en").classList.remove("tapado");
+  turno(() => {
+    $("#q-paso").textContent = "Paso 3 · compara";
+    reproducir(f, () => {
+      $("#q-votos").classList.remove("oculto");
+      $("#q-paso").textContent = "¿Te salió?";
+    });
+  });
+}
+
+function votar(v){
+  const f = frase();
+  S.fichas[f.id] = N.registrar(S.fichas[f.id], v, hoy());
+  ses.votos.push({id: f.id, v, texto: f.texto, es: f.es});
+  tocarRacha(); guardar();
+  callar(); clearInterval(temporizador);
+  if (ses.i < ses.tanda.length - 1){ ses.i++; pintarFrase(); }
+  else terminar();
+}
+
+/* manos libres: español, hueco, inglés, y a la siguiente */
+function correrAuto(){
+  const f = frase();
+  $("#f-en").classList.remove("tapado"); ses.revelado = true;
+  $("#q-paso").textContent = "🎧 manos libres";
+  $("#b-escucha").classList.add("oculto"); $("#b-revelar").classList.add("oculto");
+  reproducir(f, () => {
+    if (!ses) return;
+    turno(() => {
+      if (!ses) return;
+      reproducir(f, () => {
+        if (!ses) return;
+        if (ses.i < ses.tanda.length - 1){ ses.i++; pintarFrase(); } else terminar();
+      });
+    });
+  });
+}
+
+function terminar(){
+  callar(); clearInterval(temporizador);
+  const r = N.resumen(ses.votos);
+  const flojas = ses.votos.filter(v => v.v !== "si");
+  S.sesiones.unshift({fecha: hoy(), total: r.total, si: r.si, pct: r.pct});
+  S.sesiones = S.sesiones.slice(0, 30);
+  guardar();
+  $("#r-resumen").textContent = r.total ? r.si + " / " + r.total : "Tanda en automático";
+  $("#r-sub").textContent = r.total
+    ? "te salieron " + r.pct + " % · " + r.regular + " regular · " + r.no + " por repasar"
+    : "sin calificar: en manos libres solo se escucha";
+  const lista = $("#r-lista"); lista.innerHTML = "";
+  if (!flojas.length) lista.appendChild(el("div", "sub", "Ninguna. Todas te salieron. 🎉"));
+  flojas.forEach(v => {
+    const d = el("div");
+    d.appendChild(el("span", "n", v.texto));
+    d.appendChild(el("span", "sub", v.es));
+    lista.appendChild(d);
+  });
+  ses = null;
+  mostrar("p-fin");
+}
+
+function salir(){
+  callar(); clearInterval(temporizador);
+  ses = null; pintarInicio(); mostrar("p-inicio");
+}
+
+/* ================= eventos ================= */
+$("#b-empezar").onclick = () => iniciar(false);
+$("#b-manos-libres").onclick = () => iniciar(true);
+$("#b-escucha").onclick = escuchar;
+$("#b-revelar").onclick = revelar;
+$("#b-no").onclick = () => votar("no");
+$("#b-regular").onclick = () => votar("regular");
+$("#b-si").onclick = () => votar("si");
+$("#b-salir").onclick = salir;
+$("#b-volver").onclick = salir;
+$("#b-otra").onclick = () => iniciar(false);
+$("#titulo").onclick = () => { if (!ses) salir(); };
+$("#b-reiniciar").onclick = () => {
+  if (!confirm("¿Borrar todo tu progreso de speaking en este navegador?")) return;
+  S = {fichas: {}, racha: {dias: 0, ultimo: ""}, sesiones: []}; guardar(); pintarInicio();
+};
+document.addEventListener("keydown", e => {
+  if (!ses) return;
+  if (e.code === "Space"){ e.preventDefault();
+    if (!$("#b-escucha").classList.contains("oculto")) escuchar(); return; }
+  if (!$("#q-votos").classList.contains("oculto")){
+    if (e.key === "1") votar("no");
+    if (e.key === "2") votar("regular");
+    if (e.key === "3") votar("si");
+  }
+});
+
+pintarInicio();
+// atajos de comprobación: ?modo=practicar | auto
+const params = new URLSearchParams(location.search);
+if (params.get("modo") === "practicar") iniciar(false);
+if (params.get("modo") === "auto") iniciar(true);
+</script>
+</body>
+</html>

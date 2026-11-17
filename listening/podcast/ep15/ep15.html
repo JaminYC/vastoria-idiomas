@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English for the Exam · Inglés para el examen · Vocabulary I: people, personality, family, life stages, body and health</title>
+<style>
+ :root{--bg:#f6f7f9;--panel:#fff;--texto:#1c2833;--suave:#5D6D7E;--borde:#e2e6ea;
+       --marca:#1A5276;--resalte:#fff3cd;
+       --azul:#1A5276;--verde:#1E8449;--naranja:#D35400;--morado:#6C3483;
+       --celeste:#2E86C1;--dorado:#B7950B;}
+ @media (prefers-color-scheme:dark){
+  :root{--bg:#14181d;--panel:#1c2229;--texto:#e8ecef;--suave:#9aa7b4;--borde:#2b333c;
+        --marca:#5dade2;--resalte:#3d3a1f;
+        --azul:#5dade2;--verde:#52be80;--naranja:#e59866;--morado:#bb8fce;
+        --celeste:#5dade2;--dorado:#d4ac0d;}}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--texto);
+      font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55}
+ header{position:sticky;top:0;z-index:20;background:var(--panel);
+        border-bottom:1px solid var(--borde);padding:.7rem 1rem;
+        box-shadow:0 1px 8px rgba(0,0,0,.06)}
+ .fila{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;
+       max-width:820px;margin:0 auto}
+ h1{font-size:1rem;margin:0;color:var(--marca);white-space:nowrap}
+ h1 small{color:var(--suave);font-weight:400}
+ button{border:1px solid var(--borde);background:var(--bg);color:var(--texto);
+        border-radius:8px;padding:.4rem .7rem;cursor:pointer;font:inherit;font-size:.85rem}
+ button:hover{border-color:var(--marca);color:var(--marca)}
+ button.on{background:var(--marca);color:#fff;border-color:var(--marca)}
+ #barra{flex:1 1 8rem;height:6px;background:var(--borde);border-radius:3px;
+        cursor:pointer;min-width:6rem;position:relative}
+ #progreso{height:100%;width:0;background:var(--marca);border-radius:3px}
+ #reloj{font-size:.8rem;color:var(--suave);font-variant-numeric:tabular-nums}
+ main{max-width:820px;margin:0 auto;padding:1rem}
+ .ficha{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:1rem;margin-bottom:1.2rem}
+ .ficha h2{margin:.2rem 0 .4rem;font-size:1.3rem;color:var(--marca)}
+ #practicar a{display:block;text-decoration:none;background:var(--panel);
+   border:1px solid var(--borde);border-left:4px solid var(--verde);border-radius:12px;
+   padding:.9rem 1.1rem;margin:1.4rem 0 .4rem;color:var(--texto)}
+ #practicar a:hover{border-color:var(--verde)}
+ #practicar b{color:var(--verde);display:block;font-size:1.05rem}
+ #practicar small{color:var(--suave)}
+ .ficha p{margin:.3rem 0;color:var(--suave);font-size:.9rem}
+ .seg{display:flex;gap:.7rem;padding:.55rem .7rem;border-radius:8px;cursor:pointer}
+ .seg:hover{background:rgba(127,127,127,.08)}
+ .seg.activo{background:var(--resalte)}
+ .quien{flex:0 0 5.5rem;font-size:.72rem;text-transform:uppercase;
+        letter-spacing:.03em;padding-top:.35rem;color:var(--suave)}
+ .cuerpo{flex:1;min-width:0}
+ .zh{font-size:1.25rem}
+ .py{font-size:.85rem;color:var(--naranja)}
+ .es{font-size:.88rem;color:var(--suave);font-style:italic}
+ .extra{font-size:.78rem;margin-top:.15rem}
+ .nuevo{color:var(--verde)}
+ .doc{color:var(--morado)}
+ body.sin-py .py{display:none}
+ body.sin-es .es{display:none}
+ body.sin-extra .extra{display:none}
+ body.sin-tablas #tablas{display:none}
+ /* ---------- chuletas ---------- */
+ #tablas{margin-bottom:1.2rem}
+ .tabla{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:.8rem 1rem;margin-bottom:.8rem;overflow-x:auto}
+ .tabla h3{margin:0 0 .5rem;font-size:1rem;color:var(--marca)}
+ .tabla table{border-collapse:collapse;width:100%;font-size:.9rem}
+ .tabla th,.tabla td{text-align:left;padding:.35rem .6rem;border-bottom:1px solid var(--borde);
+        vertical-align:top}
+ .tabla th{color:var(--suave);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+ .tabla td:first-child{font-weight:600;white-space:nowrap}
+ .tabla td .es{display:block;margin-top:.15rem}
+ .tabla tr:last-child td{border-bottom:none}
+ .tabla .nota{color:var(--suave);font-size:.82rem;margin:.5rem 0 0;font-style:italic}
+ /* ---------- modo vídeo ---------- */
+ #video{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;
+        flex-direction:column;padding:1.2rem clamp(1rem,4vw,3rem)}
+ body.video #video{display:flex}
+ body.video{overflow:hidden}
+ #v-cab{display:flex;align-items:center;gap:.8rem;color:var(--suave);font-size:.85rem}
+ #v-barra{flex:1;height:6px;background:var(--panel);border-radius:3px;cursor:pointer;overflow:hidden}
+ #v-prog{height:100%;width:0;background:var(--marca)}
+ #v-centro{flex:1;display:flex;flex-direction:column;justify-content:center;
+           align-items:center;gap:1rem;text-align:center;min-height:0;overflow-y:auto}
+ #v-quien{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+ #v-texto{font-size:clamp(1.5rem,3.6vw,2.9rem);line-height:1.3;font-weight:600;max-width:22ch}
+ #v-es{font-size:clamp(1rem,1.7vw,1.35rem);color:var(--suave);font-style:italic;max-width:30ch}
+ #v-tabla{width:100%;max-width:960px;margin-top:.4rem}
+ #v-tabla h3{margin:0 0 .4rem;font-size:.9rem;color:var(--marca)}
+ #v-tabla table{border-collapse:collapse;width:100%;font-size:clamp(.72rem,1.1vw,.95rem)}
+ #v-tabla th,#v-tabla td{padding:.3rem .5rem;border-bottom:1px solid var(--borde);
+        text-align:left;vertical-align:top;opacity:.42}
+ #v-tabla th{font-size:.72rem;text-transform:uppercase;color:var(--suave);opacity:.6}
+ #v-tabla tr.foco td{opacity:1;background:var(--resalte)}
+ #v-tabla td .es{display:block;font-size:.88em}
+ #v-pie{display:flex;align-items:center;justify-content:center;gap:.6rem;padding-top:.8rem}
+ #v-pie button{font-size:1rem;padding:.45rem .9rem}
+ #v-salir{margin-left:auto}
+ @media(max-width:700px){ #v-texto{max-width:100%} #v-tabla{display:none} }
+ footer{color:var(--suave);font-size:.8rem;text-align:center;padding:2rem 1rem}
+ kbd{background:var(--panel);border:1px solid var(--borde);border-radius:4px;padding:0 .3rem}
+</style>
+</head>
+<body>
+<header>
+ <div class="fila">
+  <h1>English for the Exam · Inglés para el examen <small>· ep. 15</small></h1>
+  <button id="play">▶ Escuchar</button>
+  <div id="barra"><div id="progreso"></div></div>
+  <span id="reloj">0:00</span>
+  <button id="btn-py">Romanización</button>
+  <button id="btn-es">Español</button>
+  <button id="btn-extra">Notas</button>
+  <button id="btn-tablas">📋 Tablas</button>
+  <button id="btn-video">🎬 Ver como vídeo</button>
+  <button id="btn-vel" title="Velocidad: 1× · 1,25× · 1,5× · 2× · 0,8×">1×</button>
+ </div>
+</header>
+
+<div id="video">
+ <div id="v-cab">
+  <b>ep. 15</b>
+  <span id="v-titulo">Vocabulario I: personas, personalidad, familia, etapas de la vida, cuerpo y salud</span>
+  <div id="v-barra"><div id="v-prog"></div></div>
+  <span id="v-reloj">0:00</span>
+ </div>
+ <div id="v-centro">
+  <div id="v-quien"></div>
+  <div id="v-texto"></div>
+  <div id="v-es"></div>
+  <div id="v-tabla"></div>
+ </div>
+ <div id="v-pie">
+  <button id="v-atras" title="Atrás 5 s">⏪</button>
+  <button id="v-play">▶</button>
+  <button id="v-alante" title="Adelante 5 s">⏩</button>
+  <button id="v-vel" title="Velocidad">1×</button>
+  <button id="v-salir">✕ Salir</button>
+ </div>
+</div>
+<main>
+ <div class="ficha">
+  <h2>Vocabulary I: people, personality, family, life stages, body and health · Vocabulario I: personas, personalidad, familia, etapas de la vida, cuerpo y salud</h2>
+  <p>nivel B1 · 61 frases · 7:00</p>
+  <p>Las palabras de estos campos que más caen, en frases de contexto leídas por Ava, con los falsos amigos (sensible, sympathetic, embarrassed, constipated) y las colocaciones (have a temperature, take medicine, get married). Práctica: definición → palabra. Cubre 'people, personality, life stages, parts of the body, health, family' y 'adjectives to describe attitude, character, personality, feelings'.</p>
+  <p style="color:var(--morado)">Morado = frase que ya viene en tu documento de vocabulario ·
+     <span style="color:var(--verde)">verde = palabra nueva</span></p>
+ </div>
+ <div id="tablas"></div>
+ <div id="texto"></div>
+ <div id="practicar"></div>
+ <footer>
+  Clic en cualquier frase para oírla suelta · <kbd>espacio</kbd> reproduce o pausa · <kbd>←</kbd> <kbd>→</kbd> saltan 5 s · el botón de velocidad rota 1×, 1,25×, 1,5×, 2×, 0,8×<br>
+  VASTORIA — voces de Microsoft (edge-tts): en-US-AndrewMultilingual, en-US-Ava, es-PE-Camila
+ </footer>
+</main>
+<script>
+const D = {"segmentos": [{"voz": "profesor", "texto": "Inglés para el examen, episodio quince. Empieza el vocabulario: personas, personalidad, familia, etapas de la vida, cuerpo y salud.", "es": "", "archivo": "001.mp3"}, {"voz": "profesor", "texto": "En el examen, el vocabulario se pregunta de tres formas: una definición y eliges la palabra, una frase con hueco, o cuál no encaja en el grupo. Así que vamos a oír cada palabra en una frase, no suelta.", "es": "", "archivo": "002.mp3"}, {"voz": "profesor", "texto": "Personalidad. Escucha los pares.", "es": "", "archivo": "003.mp3"}, {"voz": "ava", "texto": "She's very sociable: she loves meeting new people. Her brother is shy and doesn't talk much.", "es": "Es muy sociable: le encanta conocer gente. Su hermano es tímido y habla poco.", "archivo": "004.mp3"}, {"voz": "ava", "texto": "He's generous: he always pays for everyone. His cousin is mean: he never buys anyone a coffee.", "es": "Es generoso: siempre paga por todos. Su primo es tacaño: nunca invita un café.", "archivo": "005.mp3"}, {"voz": "profesor", "texto": "Mean tiene dos sentidos: tacaño, y también cruel. Y generous, generoso.", "es": "", "archivo": "006.mp3"}, {"voz": "ava", "texto": "She's patient: she can wait for hours without getting angry. He's hard-working; his sister is lazy.", "es": "Es paciente: puede esperar horas sin enfadarse. Él es trabajador; su hermana, perezosa.", "archivo": "007.mp3"}, {"voz": "ava", "texto": "You can trust him: he's reliable. She's polite; she always says please and thank you.", "es": "Puedes confiar en él: es de fiar. Ella es educada; siempre dice por favor y gracias.", "archivo": "008.mp3"}, {"voz": "profesor", "texto": "Polite es educado de modales. Educated es con estudios. No son lo mismo.", "es": "", "archivo": "009.mp3"}, {"voz": "ava", "texto": "He's confident when he speaks in public. She's easy-going: nothing bothers her. He's moody: happy one minute, angry the next.", "es": "Tiene seguridad al hablar en público. Ella es relajada: nada le molesta. Él es de humor cambiante.", "archivo": "010.mp3"}, {"voz": "ava", "texto": "She never gives up: she's determined. He never changes his mind: he's stubborn.", "es": "Nunca se rinde: es decidida. Él nunca cambia de opinión: es terco.", "archivo": "011.mp3"}, {"voz": "profesor", "texto": "Determined es positivo; stubborn, negativo. El mismo rasgo con dos caras.", "es": "", "archivo": "012.mp3"}, {"voz": "profesor", "texto": "Ahora los falsos amigos de este campo, que son los distractores perfectos. Sensible no es sensible: es sensato. Sensible en español es sensitive.", "es": "", "archivo": "013.mp3"}, {"voz": "ava", "texto": "She's very sensible: she never spends more than she earns. He's sensitive: he cries at sad films.", "es": "Es muy sensata: nunca gasta más de lo que gana. Él es sensible: llora con las películas tristes.", "archivo": "014.mp3"}, {"voz": "profesor", "texto": "Sympathetic no es simpático: es comprensivo. Simpático es friendly o nice.", "es": "", "archivo": "015.mp3"}, {"voz": "ava", "texto": "The doctor was very sympathetic when I told her about my problem.", "es": "La doctora fue muy comprensiva cuando le conté mi problema.", "archivo": "016.mp3"}, {"voz": "profesor", "texto": "Embarrassed es avergonzado. Embarazada es pregnant. Y constipated es estreñido, no resfriado: resfriado es have a cold.", "es": "", "archivo": "017.mp3"}, {"voz": "ava", "texto": "I was so embarrassed when I forgot her name. My sister is pregnant. I have a cold.", "es": "Me dio tanta vergüenza olvidar su nombre. Mi hermana está embarazada. Estoy resfriado.", "archivo": "018.mp3"}, {"voz": "profesor", "texto": "Y parents son solo los padres, papá y mamá. Parientes es relatives.", "es": "", "archivo": "019.mp3"}, {"voz": "profesor", "texto": "Familia. My mother's brother is my uncle. My sister's daughter is my niece; her son, my nephew.", "es": "", "archivo": "020.mp3"}, {"voz": "ava", "texto": "My uncle and my aunt have two children: my cousins.", "es": "Mi tío y mi tía tienen dos hijos: mis primos.", "archivo": "021.mp3"}, {"voz": "ava", "texto": "My wife's mother is my mother-in-law. I'm an only child: I have no brothers or sisters.", "es": "La madre de mi esposa es mi suegra. Soy hijo único.", "archivo": "022.mp3"}, {"voz": "profesor", "texto": "Etapas de la vida, en orden.", "es": "", "archivo": "023.mp3"}, {"voz": "ava", "texto": "She was born in Lima, grew up in Cusco, graduated from university at twenty-two, got a job, got engaged, got married and had two children. She retired at sixty-five.", "es": "Nació en Lima, creció en Cusco, se graduó a los 22, consiguió trabajo, se comprometió, se casó, tuvo dos hijos. Se jubiló a los 65.", "archivo": "024.mp3"}, {"voz": "profesor", "texto": "Fíjate en get: get a job, get engaged, get married. Y married to, no married with. A teenager es de trece a diecinueve años; un toddler, un niño de uno a tres.", "es": "", "archivo": "025.mp3"}, {"voz": "profesor", "texto": "El cuerpo. La cara: forehead, la frente; cheek, la mejilla; chin, la barbilla.", "es": "", "archivo": "026.mp3"}, {"voz": "ava", "texto": "Forehead, cheek, chin, eyebrow.", "es": "frente, mejilla, barbilla, ceja", "archivo": "027.mp3"}, {"voz": "profesor", "texto": "Las articulaciones, que confunden: shoulder, hombro; elbow, codo; wrist, muñeca; knee, rodilla; ankle, tobillo.", "es": "", "archivo": "028.mp3"}, {"voz": "ava", "texto": "I can't turn my head: my neck hurts. I fell and hurt my knee and my ankle.", "es": "No puedo girar la cabeza: me duele el cuello. Me caí y me lastimé la rodilla y el tobillo.", "archivo": "029.mp3"}, {"voz": "profesor", "texto": "Y los dedos: fingers en la mano, toes en el pie, thumb el pulgar.", "es": "", "archivo": "030.mp3"}, {"voz": "profesor", "texto": "Salud. Los síntomas van con have.", "es": "", "archivo": "031.mp3"}, {"voz": "ava", "texto": "I have a cough and a runny nose. I have a sore throat and a headache. She has a temperature of thirty-nine degrees.", "es": "Tengo tos y me gotea la nariz. Tengo la garganta irritada y dolor de cabeza. Tiene 39 de fiebre.", "archivo": "032.mp3"}, {"voz": "profesor", "texto": "En el médico: make an appointment, pedir cita. Prescription, la receta médica. Take medicine, tomar la medicina, con take, no drink.", "es": "", "archivo": "033.mp3"}, {"voz": "ava", "texto": "I made an appointment with the doctor. She gave me a prescription for antibiotics. Take these tablets twice a day.", "es": "Pedí cita con el médico. Me dio una receta de antibióticos. Toma estas pastillas dos veces al día.", "archivo": "034.mp3"}, {"voz": "profesor", "texto": "Tres palabras parecidas que el examen separa: recipe es receta de cocina; prescription, receta médica; receipt, el recibo de una compra.", "es": "", "archivo": "035.mp3"}, {"voz": "profesor", "texto": "Y estar en forma: get fit, ponerse en forma; lose weight, adelgazar; put on weight, engordar; a balanced diet, una dieta equilibrada.", "es": "", "archivo": "036.mp3"}, {"voz": "ava", "texto": "I want to get fit, so I'm going to the gym and eating a balanced diet. I've lost three kilos.", "es": "Quiero ponerme en forma, así que voy al gimnasio y como equilibrado. He bajado tres kilos.", "archivo": "037.mp3"}, {"voz": "profesor", "texto": "Practica. Ava da una definición o una frase con hueco. Tú dices la palabra en voz alta, y luego la oyes.", "es": "", "archivo": "038.mp3"}, {"voz": "ava", "texto": "Someone who never gets angry and can wait for hours.", "es": "→ ¿qué adjetivo?", "pausa": 3, "archivo": "039.mp3"}, {"voz": "ava", "texto": "Patient.", "es": "paciente", "archivo": "040.mp3"}, {"voz": "ava", "texto": "Someone who never spends more than they earn. Sensato.", "es": "→ ¿sensible o sensitive?", "pausa": 3, "archivo": "041.mp3"}, {"voz": "ava", "texto": "Sensible.", "es": "sensato", "archivo": "042.mp3"}, {"voz": "ava", "texto": "My sister's daughter is my…", "es": "→ ¿qué palabra?", "pausa": 3, "archivo": "043.mp3"}, {"voz": "ava", "texto": "Niece.", "es": "sobrina", "archivo": "044.mp3"}, {"voz": "ava", "texto": "A person between thirteen and nineteen years old.", "es": "→ ¿qué palabra?", "pausa": 3, "archivo": "045.mp3"}, {"voz": "ava", "texto": "A teenager.", "es": "adolescente", "archivo": "046.mp3"}, {"voz": "ava", "texto": "My grandmother stopped working at sixty-five. She…", "es": "→ ¿qué verbo?", "pausa": 3, "archivo": "047.mp3"}, {"voz": "ava", "texto": "She retired.", "es": "se jubiló", "archivo": "048.mp3"}, {"voz": "ava", "texto": "The joint in the middle of your leg.", "es": "→ ¿qué parte del cuerpo?", "pausa": 3, "archivo": "049.mp3"}, {"voz": "ava", "texto": "The knee.", "es": "la rodilla", "archivo": "050.mp3"}, {"voz": "ava", "texto": "The doctor gave me a… for antibiotics. Not a recipe.", "es": "→ ¿qué palabra?", "pausa": 3, "archivo": "051.mp3"}, {"voz": "ava", "texto": "A prescription.", "es": "una receta médica", "archivo": "052.mp3"}, {"voz": "ava", "texto": "I felt very… when I forgot her name. Avergonzado.", "es": "→ ¿qué adjetivo?", "pausa": 3, "archivo": "053.mp3"}, {"voz": "ava", "texto": "Embarrassed.", "es": "avergonzado", "archivo": "054.mp3"}, {"voz": "ava", "texto": "The opposite of generous.", "es": "→ ¿qué adjetivo?", "pausa": 3, "archivo": "055.mp3"}, {"voz": "ava", "texto": "Mean.", "es": "tacaño", "archivo": "056.mp3"}, {"voz": "ava", "texto": "They… married in 2020. Get, in the past.", "es": "→ ¿qué forma?", "pausa": 3, "archivo": "057.mp3"}, {"voz": "ava", "texto": "They got married in 2020.", "es": "Se casaron en 2020.", "archivo": "058.mp3"}, {"voz": "profesor", "texto": "Resumen. Sociable y shy, generous y mean, patient e impatient, reliable, polite, determined y stubborn. Sensible es sensato; sympathetic es comprensivo; embarrassed es avergonzado; parents son solo papá y mamá.", "es": "", "archivo": "059.mp3"}, {"voz": "profesor", "texto": "Get married, get a job, retire. Have a headache, take medicine, make an appointment. Recipe, prescription, receipt.", "es": "", "archivo": "060.mp3"}, {"voz": "profesor", "texto": "En el próximo episodio: casa, ciudad, viajes, transporte, geografía y medio ambiente. Nos vemos.", "es": "", "archivo": "061.mp3"}], "voces": {"profesor": {"nombre": "Profesor", "edge": "en-US-AndrewMultilingualNeural", "color": "azul", "edge_es": "en-US-AndrewMultilingualNeural"}, "ava": {"nombre": "Ava", "edge": "en-US-AvaNeural", "color": "verde", "edge_es": "es-PE-CamilaNeural"}}, "tiempos": [{"inicio": 0.0, "fin": 10.128}, {"inicio": 10.632, "fin": 24.36}, {"inicio": 24.864, "fin": 27.648}, {"inicio": 28.152, "fin": 34.608}, {"inicio": 35.112, "fin": 42.264}, {"inicio": 42.768, "fin": 48.744}, {"inicio": 49.248, "fin": 56.592}, {"inicio": 57.096, "fin": 63.48}, {"inicio": 63.984, "fin": 69.336}, {"inicio": 69.84, "fin": 78.648}, {"inicio": 79.152, "fin": 85.008}, {"inicio": 85.512, "fin": 91.464}, {"inicio": 91.968, "fin": 102.552}, {"inicio": 103.056, "fin": 110.52}, {"inicio": 111.024, "fin": 116.592}, {"inicio": 117.096, "fin": 121.128}, {"inicio": 121.632, "fin": 131.04}, {"inicio": 131.544, "fin": 137.544}, {"inicio": 138.048, "fin": 143.376}, {"inicio": 143.88, "fin": 150.864}, {"inicio": 151.368, "fin": 154.944}, {"inicio": 155.448, "fin": 161.592}, {"inicio": 162.096, "fin": 164.472}, {"inicio": 164.976, "fin": 177.504}, {"inicio": 178.008, "fin": 189.888}, {"inicio": 190.392, "fin": 197.976}, {"inicio": 198.48, "fin": 201.216}, {"inicio": 201.72, "fin": 213.36}, {"inicio": 213.864, "fin": 219.576}, {"inicio": 220.08, "fin": 225.168}, {"inicio": 225.672, "fin": 228.48}, {"inicio": 228.984, "fin": 236.376}, {"inicio": 236.88, "fin": 247.488}, {"inicio": 247.992, "fin": 255.288}, {"inicio": 255.792, "fin": 265.56}, {"inicio": 266.064, "fin": 276.864}, {"inicio": 277.368, "fin": 283.8}, {"inicio": 284.304, "fin": 291.984}, {"inicio": 292.488, "fin": 295.992}, {"inicio": 299.52, "fin": 301.392}, {"inicio": 301.896, "fin": 305.928}, {"inicio": 309.456, "fin": 311.328}, {"inicio": 311.832, "fin": 313.824}, {"inicio": 317.352, "fin": 319.224}, {"inicio": 319.728, "fin": 323.28}, {"inicio": 326.808, "fin": 328.68}, {"inicio": 329.184, "fin": 333.024}, {"inicio": 336.552, "fin": 338.424}, {"inicio": 338.928, "fin": 341.136}, {"inicio": 344.664, "fin": 346.536}, {"inicio": 347.04, "fin": 351.096}, {"inicio": 354.624, "fin": 356.496}, {"inicio": 357.0, "fin": 361.344}, {"inicio": 364.872, "fin": 366.744}, {"inicio": 367.248, "fin": 369.192}, {"inicio": 372.72, "fin": 374.592}, {"inicio": 375.096, "fin": 378.84}, {"inicio": 382.368, "fin": 384.624}, {"inicio": 385.128, "fin": 401.736}, {"inicio": 402.24, "fin": 410.76}, {"inicio": 411.264, "fin": 419.664}], "tablas": [{"titulo": "Personalidad: pares que caen", "cabecera": ["Positivo", "Negativo", "Ojo"], "filas": [["sociable / outgoing (sociable)", "shy (tímido)", ""], ["generous (generoso)", "mean / stingy (tacaño)", "mean también = cruel"], ["patient (paciente)", "impatient", "patient = paciente de médico también"], ["hard-working (trabajador)", "lazy (perezoso)", ""], ["reliable (de fiar)", "unreliable", ""], ["polite (educado)", "rude (maleducado)", "educated = con estudios, no educado"], ["confident (seguro de sí)", "insecure", ""], ["easy-going (relajado)", "moody (de humor cambiante) · bossy (mandón)", ""], ["sensible (sensato)", "reckless (imprudente)", "sensible ≠ sensible; sensitive = sensible"], ["determined (decidido)", "stubborn (terco)", ""]]}, {"titulo": "Falsos amigos de este campo", "cabecera": ["Inglés", "Significa", "No significa"], "filas": [["sensible", "sensato", "sensible (eso es sensitive)"], ["sympathetic", "comprensivo", "simpático (eso es friendly, nice)"], ["embarrassed", "avergonzado", "embarazada (eso es pregnant)"], ["constipated", "estreñido", "resfriado (eso es have a cold)"], ["parents", "padres (papá y mamá)", "parientes (eso es relatives)"], ["actually", "en realidad", "actualmente (eso es currently)"], ["assist", "ayudar", "asistir (eso es attend)"], ["large", "grande", "largo (eso es long)"]]}, {"titulo": "Familia y etapas de la vida", "cabecera": ["Palabra", "Significado", "Colocación"], "filas": [["uncle / aunt · nephew / niece · cousin", "tío / tía · sobrino / sobrina · primo", ""], ["mother-in-law · stepmother · only child", "suegra · madrastra · hijo único", ""], ["grandparents · grandchildren", "abuelos · nietos", ""], ["be born → grow up → graduate → get a job", "nacer → crecer → graduarse → conseguir trabajo", ""], ["get engaged → get married → have children", "comprometerse → casarse → tener hijos", "get married TO someone"], ["retire → pass away / die", "jubilarse → fallecer / morir", ""], ["toddler · child · teenager · adult · elderly", "niño pequeño · niño · adolescente · adulto · anciano", "teenager = thirteen–nineteen"]]}, {"titulo": "Cuerpo y salud", "cabecera": ["Tema", "Palabras", "Colocaciones"], "filas": [["Cara", "forehead (frente) · cheek (mejilla) · chin (barbilla) · eyebrow (ceja)", ""], ["Cuerpo", "neck (cuello) · shoulder (hombro) · elbow (codo) · wrist (muñeca) · knee (rodilla) · ankle (tobillo) · heel (talón)", ""], ["Dedos", "fingers (mano) · toes (pie) · thumb (pulgar)", ""], ["Síntomas", "cough (tos) · sore throat (garganta irritada) · headache · stomachache · runny nose · temperature / fever", "have a headache · have a temperature"], ["Médico", "prescription (receta médica) · medicine · tablets / pills · injection · appointment", "take medicine · make an appointment · see a doctor"], ["Lesiones", "cut (corte) · bruise (moretón) · burn (quemadura) · sprain (esguince)", "hurt / injure (lesionar) · hurt = doler"], ["Estado", "healthy / unhealthy · fit · ill / sick · get better · recover", "get fit · lose / put on weight · a balanced diet"]], "nota": "recipe = receta de cocina; prescription = receta médica; receipt = recibo de compra."}], "temas": ["voc_people_personality", "voc_family", "voc_life_stages", "voc_body", "voc_health", "voc_health_fitness", "voc_adj_character_feelings"], "focos": [null, null, null, null, null, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 1, "f": 4}, {"t": 1, "f": 4}, {"t": 1, "f": 4}, {"t": 2, "f": 1}, {"t": 2, "f": 1}, {"t": 2, "f": 1}, {"t": 2, "f": 1}, {"t": 2, "f": 1}, {"t": 2, "f": 1}, {"t": 3, "f": 1}, {"t": 3, "f": 1}, {"t": 3, "f": 1}, {"t": 3, "f": 1}, {"t": 3, "f": 3}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 6}, {"t": 3, "f": 6}, {"t": 3, "f": 6}, {"t": 3, "f": 6}, {"t": 3, "f": 6}, {"t": 3, "f": 6}, {"t": 3, "f": 6}, {"t": 3, "f": 6}, {"t": 3, "f": 6}, {"t": 3, "f": 6}, {"t": 3, "f": 6}, {"t": 3, "f": 6}, {"t": 3, "f": 6}, {"t": 3, "f": 6}, {"t": 3, "f": 6}, {"t": 3, "f": 6}, {"t": 3, "f": 6}, {"t": 3, "f": 6}, {"t": 3, "f": 6}, {"t": 3, "f": 6}, {"t": 3, "f": 6}, {"t": 3, "f": 6}, {"t": 3, "f": 6}, {"t": 3, "f": 6}, {"t": 3, "f": 4}, {"t": 3, "f": 4}]};
+const audio = new Audio("ep15.mp3");
+const cont = document.getElementById("texto");
+let indice = -1, sueltoActual = null;
+
+D.segmentos.forEach((s, i) => {
+  const d = document.createElement("div");
+  d.className = "seg"; d.dataset.i = i;
+  const q = document.createElement("div");
+  q.className = "quien";
+  q.textContent = D.voces[s.voz] ? D.voces[s.voz].nombre : s.voz;
+  q.style.color = "var(--" + (D.voces[s.voz] ? D.voces[s.voz].color : "suave") + ")";
+  const c = document.createElement("div"); c.className = "cuerpo";
+  const zh = document.createElement("div"); zh.className = "zh"; zh.textContent = s.texto;
+  c.append(zh);
+  if (s.py) { const py = document.createElement("div"); py.className = "py"; py.textContent = s.py; c.append(py); }
+  const es = document.createElement("div"); es.className = "es"; es.textContent = s.es;
+  c.append(es);
+  if (s.nuevo) { const e = document.createElement("div"); e.className = "extra nuevo"; e.textContent = "◆ " + s.nuevo; c.append(e); }
+  if (s.doc)   { const e = document.createElement("div"); e.className = "extra doc";   e.textContent = "▪ en tu documento: " + s.doc; c.append(e); }
+  d.append(q, c);
+  d.onclick = () => reproducirSuelto(i);
+  cont.append(d);
+});
+
+function fmt(t){ t=Math.max(0,t|0); return (t/60|0)+":"+String(t%60).padStart(2,"0"); }
+
+function marcar(i){
+  if (i === indice) return;
+  document.querySelectorAll(".seg.activo").forEach(n=>n.classList.remove("activo"));
+  indice = i;
+  const n = cont.children[i];
+  if (n){ n.classList.add("activo");
+    const r = n.getBoundingClientRect();
+    if (r.top < 90 || r.bottom > innerHeight-40) n.scrollIntoView({block:"center",behavior:"smooth"});
+  }
+  pintarVideo(i);
+}
+
+audio.addEventListener("timeupdate", () => {
+  const t = audio.currentTime;
+  const pct = (100*t/(audio.duration||1))+"%";
+  document.getElementById("progreso").style.width = pct;
+  document.getElementById("reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  if (document.body.classList.contains("video")){
+    document.getElementById("v-prog").style.width = pct;
+    document.getElementById("v-reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  }
+  const i = D.tiempos.findIndex(s => t >= s.inicio && t < s.fin);
+  if (i >= 0) marcar(i);
+});
+
+/* ================= modo vídeo =================
+   La misma línea de tiempo, puesta en pantalla como un explicativo: la frase
+   grande, su traducción debajo y la tabla que se está explicando al lado, con
+   la fila encendida. El foco viene calculado desde historia.py (D.focos). */
+let vFoco = "";
+function pintarTablaFoco(foco){
+  const caja = document.getElementById("v-tabla");
+  const clave = foco ? foco.t + ":" + foco.f : "";
+  if (clave === vFoco) return;
+  vFoco = clave;
+  caja.innerHTML = "";
+  if (!foco) return;
+  const t = (D.tablas || [])[foco.t];
+  if (!t) return;
+  const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+  const tb = document.createElement("table");
+  if (t.cabecera && t.cabecera.length){
+    const tr = document.createElement("tr");
+    t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+    tb.append(tr);
+  }
+  (t.filas || []).forEach((f, iF) => {
+    const tr = document.createElement("tr");
+    if (iF === foco.f) tr.className = "foco";
+    const fes = (t.filas_es || [])[iF] || [];
+    f.forEach((c, iC) => {
+      const td = document.createElement("td");
+      td.append(document.createTextNode(c));
+      if (fes[iC]){
+        const s = document.createElement("span");
+        s.className = "es"; s.textContent = fes[iC];
+        td.append(s);
+      }
+      tr.append(td);
+    });
+    tb.append(tr);
+  });
+  caja.append(tb);
+}
+
+function pintarVideo(i){
+  if (!document.body.classList.contains("video")) return;
+  const s = D.segmentos[i];
+  if (!s) return;
+  const v = D.voces[s.voz];
+  const q = document.getElementById("v-quien");
+  q.textContent = v ? v.nombre : s.voz;
+  q.style.color = "var(--" + (v ? v.color : "suave") + ")";
+  document.getElementById("v-texto").textContent = s.texto;
+  document.getElementById("v-es").textContent = s.es || "";
+  pintarTablaFoco((D.focos || [])[i]);
+}
+
+function abrirVideo(){
+  document.body.classList.add("video");
+  vFoco = "__";                       // fuerza el repintado de la tabla
+  pintarVideo(Math.max(0, indice));
+  if (audio.paused) audio.play().catch(()=>{});
+  sincroBotones();
+}
+function cerrarVideo(){ document.body.classList.remove("video"); }
+function sincroBotones(){
+  const txt = audio.paused ? "▶" : "⏸";
+  document.getElementById("v-play").textContent = txt;
+}
+
+document.getElementById("btn-video").onclick = abrirVideo;
+document.getElementById("v-salir").onclick = cerrarVideo;
+document.getElementById("v-play").onclick = () => {
+  if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
+};
+document.getElementById("v-atras").onclick  = () => { audio.currentTime -= 5; };
+document.getElementById("v-alante").onclick = () => { audio.currentTime += 5; };
+document.getElementById("v-barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+audio.addEventListener("play", sincroBotones);
+audio.addEventListener("pause", sincroBotones);
+audio.addEventListener("ended", () => { play.textContent = "▶ Escuchar"; });
+
+const play = document.getElementById("play");
+play.onclick = () => {
+  if (audio.paused){ audio.play(); play.textContent = "⏸ Pausa"; }
+  else { audio.pause(); play.textContent = "▶ Escuchar"; }
+};
+document.getElementById("barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+
+function reproducirSuelto(i){
+  audio.pause(); play.textContent = "▶ Escuchar";
+  if (sueltoActual) sueltoActual.pause();
+  sueltoActual = new Audio("audio/" + D.segmentos[i].archivo);
+  sueltoActual.playbackRate = audio.playbackRate;
+  sueltoActual.play().catch(()=>{});
+  marcar(i);
+}
+
+function alterna(id, clase){
+  const b = document.getElementById(id);
+  b.classList.add("on");
+  b.onclick = () => { document.body.classList.toggle(clase); b.classList.toggle("on"); };
+}
+if (D.segmentos.some(s => s.py)) alterna("btn-py","sin-py");
+else document.getElementById("btn-py").style.display = "none";
+alterna("btn-es","sin-es"); alterna("btn-extra","sin-extra");
+
+/* chuletas: tablas del guion, encima de la transcripción */
+const tablas = D.tablas || [];
+if (tablas.length) {
+  const zona = document.getElementById("tablas");
+  tablas.forEach(t => {
+    const caja = document.createElement("div"); caja.className = "tabla";
+    const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+    const tb = document.createElement("table");
+    if (t.cabecera && t.cabecera.length) {
+      const tr = document.createElement("tr");
+      t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+      tb.append(tr);
+    }
+    /* filas_es: la traducción celda a celda, con la misma forma que filas.
+       Va con clase "es", así que el botón Español la enseña y la esconde
+       igual que las traducciones de la transcripción. */
+    (t.filas || []).forEach((f, iF) => {
+      const tr = document.createElement("tr");
+      const fes = (t.filas_es || [])[iF] || [];
+      f.forEach((c, iC) => {
+        const td = document.createElement("td");
+        td.append(document.createTextNode(c));
+        if (fes[iC]) {
+          td.append(document.createElement("br"));
+          const s = document.createElement("span");
+          s.className = "es"; s.textContent = fes[iC];
+          td.append(s);
+        }
+        tr.append(td);
+      });
+      tb.append(tr);
+    });
+    caja.append(tb);
+    if (t.nota) { const n = document.createElement("p"); n.className = "nota"; n.textContent = t.nota; caja.append(n); }
+    zona.append(caja);
+  });
+  alterna("btn-tablas","sin-tablas");
+} else document.getElementById("btn-tablas").style.display = "none";
+
+/* cierra el círculo: del episodio a las preguntas de sus propios temas */
+if (D.temas && D.temas.length){
+  const a = document.createElement("a");
+  a.href = "../../../examen/bachillerato.html?temas=" + D.temas.join(",");
+  const b = document.createElement("b"); b.textContent = "📝 Practicar este episodio";
+  const s2 = document.createElement("small");
+  s2.textContent = "Las preguntas de los " + D.temas.length + " temas que acabas de oír, con corrección al instante.";
+  a.append(b, s2);
+  document.getElementById("practicar").append(a);
+}
+
+/* velocidad: rota 1 → 1,25 → 1,5 → 2 → 0,8; se recuerda entre episodios */
+const VELOCIDADES = [1, 1.25, 1.5, 2, 0.8];
+const btnVel = document.getElementById("btn-vel");
+function ponerVelocidad(v){
+  audio.playbackRate = v;
+  if (sueltoActual) sueltoActual.playbackRate = v;
+  btnVel.textContent = String(v).replace(".", ",") + "×";
+  btnVel.classList.toggle("on", v !== 1);
+  document.getElementById("v-vel").textContent = btnVel.textContent;
+  try{ localStorage.setItem("vastoria_velocidad", String(v)); }catch(e){}
+}
+function rotarVelocidad(){
+  const i = VELOCIDADES.indexOf(audio.playbackRate);
+  ponerVelocidad(VELOCIDADES[(i + 1) % VELOCIDADES.length]);
+}
+btnVel.onclick = rotarVelocidad;
+document.getElementById("v-vel").onclick = rotarVelocidad;
+try{
+  const guardada = parseFloat(localStorage.getItem("vastoria_velocidad"));
+  if (VELOCIDADES.includes(guardada)) ponerVelocidad(guardada);
+}catch(e){}
+
+addEventListener("keydown", e => {
+  if (e.code === "Space"){ e.preventDefault(); play.click(); }
+  if (e.key === "ArrowRight") audio.currentTime += 5;
+  if (e.key === "ArrowLeft")  audio.currentTime -= 5;
+  if (e.key === "Escape") cerrarVideo();
+  if (e.key === "v" || e.key === "V"){
+    document.body.classList.contains("video") ? cerrarVideo() : abrirVideo();
+  }
+});
+</script>
+</body>
+</html>

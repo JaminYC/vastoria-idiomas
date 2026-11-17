@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English for the Exam · Inglés para el examen · Gerund or infinitive, and multiword verbs</title>
+<style>
+ :root{--bg:#f6f7f9;--panel:#fff;--texto:#1c2833;--suave:#5D6D7E;--borde:#e2e6ea;
+       --marca:#1A5276;--resalte:#fff3cd;
+       --azul:#1A5276;--verde:#1E8449;--naranja:#D35400;--morado:#6C3483;
+       --celeste:#2E86C1;--dorado:#B7950B;}
+ @media (prefers-color-scheme:dark){
+  :root{--bg:#14181d;--panel:#1c2229;--texto:#e8ecef;--suave:#9aa7b4;--borde:#2b333c;
+        --marca:#5dade2;--resalte:#3d3a1f;
+        --azul:#5dade2;--verde:#52be80;--naranja:#e59866;--morado:#bb8fce;
+        --celeste:#5dade2;--dorado:#d4ac0d;}}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--texto);
+      font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55}
+ header{position:sticky;top:0;z-index:20;background:var(--panel);
+        border-bottom:1px solid var(--borde);padding:.7rem 1rem;
+        box-shadow:0 1px 8px rgba(0,0,0,.06)}
+ .fila{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;
+       max-width:820px;margin:0 auto}
+ h1{font-size:1rem;margin:0;color:var(--marca);white-space:nowrap}
+ h1 small{color:var(--suave);font-weight:400}
+ button{border:1px solid var(--borde);background:var(--bg);color:var(--texto);
+        border-radius:8px;padding:.4rem .7rem;cursor:pointer;font:inherit;font-size:.85rem}
+ button:hover{border-color:var(--marca);color:var(--marca)}
+ button.on{background:var(--marca);color:#fff;border-color:var(--marca)}
+ #barra{flex:1 1 8rem;height:6px;background:var(--borde);border-radius:3px;
+        cursor:pointer;min-width:6rem;position:relative}
+ #progreso{height:100%;width:0;background:var(--marca);border-radius:3px}
+ #reloj{font-size:.8rem;color:var(--suave);font-variant-numeric:tabular-nums}
+ main{max-width:820px;margin:0 auto;padding:1rem}
+ .ficha{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:1rem;margin-bottom:1.2rem}
+ .ficha h2{margin:.2rem 0 .4rem;font-size:1.3rem;color:var(--marca)}
+ #practicar a{display:block;text-decoration:none;background:var(--panel);
+   border:1px solid var(--borde);border-left:4px solid var(--verde);border-radius:12px;
+   padding:.9rem 1.1rem;margin:1.4rem 0 .4rem;color:var(--texto)}
+ #practicar a:hover{border-color:var(--verde)}
+ #practicar b{color:var(--verde);display:block;font-size:1.05rem}
+ #practicar small{color:var(--suave)}
+ .ficha p{margin:.3rem 0;color:var(--suave);font-size:.9rem}
+ .seg{display:flex;gap:.7rem;padding:.55rem .7rem;border-radius:8px;cursor:pointer}
+ .seg:hover{background:rgba(127,127,127,.08)}
+ .seg.activo{background:var(--resalte)}
+ .quien{flex:0 0 5.5rem;font-size:.72rem;text-transform:uppercase;
+        letter-spacing:.03em;padding-top:.35rem;color:var(--suave)}
+ .cuerpo{flex:1;min-width:0}
+ .zh{font-size:1.25rem}
+ .py{font-size:.85rem;color:var(--naranja)}
+ .es{font-size:.88rem;color:var(--suave);font-style:italic}
+ .extra{font-size:.78rem;margin-top:.15rem}
+ .nuevo{color:var(--verde)}
+ .doc{color:var(--morado)}
+ body.sin-py .py{display:none}
+ body.sin-es .es{display:none}
+ body.sin-extra .extra{display:none}
+ body.sin-tablas #tablas{display:none}
+ /* ---------- chuletas ---------- */
+ #tablas{margin-bottom:1.2rem}
+ .tabla{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:.8rem 1rem;margin-bottom:.8rem;overflow-x:auto}
+ .tabla h3{margin:0 0 .5rem;font-size:1rem;color:var(--marca)}
+ .tabla table{border-collapse:collapse;width:100%;font-size:.9rem}
+ .tabla th,.tabla td{text-align:left;padding:.35rem .6rem;border-bottom:1px solid var(--borde);
+        vertical-align:top}
+ .tabla th{color:var(--suave);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+ .tabla td:first-child{font-weight:600;white-space:nowrap}
+ .tabla td .es{display:block;margin-top:.15rem}
+ .tabla tr:last-child td{border-bottom:none}
+ .tabla .nota{color:var(--suave);font-size:.82rem;margin:.5rem 0 0;font-style:italic}
+ /* ---------- modo vídeo ---------- */
+ #video{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;
+        flex-direction:column;padding:1.2rem clamp(1rem,4vw,3rem)}
+ body.video #video{display:flex}
+ body.video{overflow:hidden}
+ #v-cab{display:flex;align-items:center;gap:.8rem;color:var(--suave);font-size:.85rem}
+ #v-barra{flex:1;height:6px;background:var(--panel);border-radius:3px;cursor:pointer;overflow:hidden}
+ #v-prog{height:100%;width:0;background:var(--marca)}
+ #v-centro{flex:1;display:flex;flex-direction:column;justify-content:center;
+           align-items:center;gap:1rem;text-align:center;min-height:0;overflow-y:auto}
+ #v-quien{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+ #v-texto{font-size:clamp(1.5rem,3.6vw,2.9rem);line-height:1.3;font-weight:600;max-width:22ch}
+ #v-es{font-size:clamp(1rem,1.7vw,1.35rem);color:var(--suave);font-style:italic;max-width:30ch}
+ #v-tabla{width:100%;max-width:960px;margin-top:.4rem}
+ #v-tabla h3{margin:0 0 .4rem;font-size:.9rem;color:var(--marca)}
+ #v-tabla table{border-collapse:collapse;width:100%;font-size:clamp(.72rem,1.1vw,.95rem)}
+ #v-tabla th,#v-tabla td{padding:.3rem .5rem;border-bottom:1px solid var(--borde);
+        text-align:left;vertical-align:top;opacity:.42}
+ #v-tabla th{font-size:.72rem;text-transform:uppercase;color:var(--suave);opacity:.6}
+ #v-tabla tr.foco td{opacity:1;background:var(--resalte)}
+ #v-tabla td .es{display:block;font-size:.88em}
+ #v-pie{display:flex;align-items:center;justify-content:center;gap:.6rem;padding-top:.8rem}
+ #v-pie button{font-size:1rem;padding:.45rem .9rem}
+ #v-salir{margin-left:auto}
+ @media(max-width:700px){ #v-texto{max-width:100%} #v-tabla{display:none} }
+ footer{color:var(--suave);font-size:.8rem;text-align:center;padding:2rem 1rem}
+ kbd{background:var(--panel);border:1px solid var(--borde);border-radius:4px;padding:0 .3rem}
+</style>
+</head>
+<body>
+<header>
+ <div class="fila">
+  <h1>English for the Exam · Inglés para el examen <small>· ep. 11</small></h1>
+  <button id="play">▶ Escuchar</button>
+  <div id="barra"><div id="progreso"></div></div>
+  <span id="reloj">0:00</span>
+  <button id="btn-py">Romanización</button>
+  <button id="btn-es">Español</button>
+  <button id="btn-extra">Notas</button>
+  <button id="btn-tablas">📋 Tablas</button>
+  <button id="btn-video">🎬 Ver como vídeo</button>
+  <button id="btn-vel" title="Velocidad: 1× · 1,25× · 1,5× · 2× · 0,8×">1×</button>
+ </div>
+</header>
+
+<div id="video">
+ <div id="v-cab">
+  <b>ep. 11</b>
+  <span id="v-titulo">Gerundio o infinitivo, y los multiword verbs</span>
+  <div id="v-barra"><div id="v-prog"></div></div>
+  <span id="v-reloj">0:00</span>
+ </div>
+ <div id="v-centro">
+  <div id="v-quien"></div>
+  <div id="v-texto"></div>
+  <div id="v-es"></div>
+  <div id="v-tabla"></div>
+ </div>
+ <div id="v-pie">
+  <button id="v-atras" title="Atrás 5 s">⏪</button>
+  <button id="v-play">▶</button>
+  <button id="v-alante" title="Adelante 5 s">⏩</button>
+  <button id="v-vel" title="Velocidad">1×</button>
+  <button id="v-salir">✕ Salir</button>
+ </div>
+</div>
+<main>
+ <div class="ficha">
+  <h2>Gerund or infinitive, and multiword verbs · Gerundio o infinitivo, y los multiword verbs</h2>
+  <p>nivel B1-B2 · 69 frases · 5:53</p>
+  <p>Las cuatro reglas para saber si va -ing o to: verbos que piden gerundio, verbos que piden infinitivo, después de preposición siempre -ing, y los que cambian de significado (stop, remember, try). Luego los multiword verbs: transitivos e intransitivos, separables e inseparables, y dónde va el pronombre. Práctica con pausas. Cubre 'Use of gerunds and infinitives' y 'Multiword verbs: transitive and intransitive'.</p>
+  <p style="color:var(--morado)">Morado = frase que ya viene en tu documento de vocabulario ·
+     <span style="color:var(--verde)">verde = palabra nueva</span></p>
+ </div>
+ <div id="tablas"></div>
+ <div id="texto"></div>
+ <div id="practicar"></div>
+ <footer>
+  Clic en cualquier frase para oírla suelta · <kbd>espacio</kbd> reproduce o pausa · <kbd>←</kbd> <kbd>→</kbd> saltan 5 s · el botón de velocidad rota 1×, 1,25×, 1,5×, 2×, 0,8×<br>
+  VASTORIA — voces de Microsoft (edge-tts): en-US-AndrewMultilingual, en-US-Ava, es-PE-Camila
+ </footer>
+</main>
+<script>
+const D = {"segmentos": [{"voz": "profesor", "texto": "Inglés para el examen, episodio once: gerundio o infinitivo, y los multiword verbs.", "es": "", "archivo": "001.mp3"}, {"voz": "profesor", "texto": "Primera parte. Cuando un verbo va seguido de otro verbo, el segundo va con i n g o con to. Y eso lo decide el primer verbo, no el significado. Hay cuatro reglas.", "es": "", "archivo": "002.mp3"}, {"voz": "profesor", "texto": "Regla uno: hay verbos que piden i n g. Los principales: enjoy, like, love, hate, mind, finish, avoid, keep, suggest.", "es": "", "archivo": "003.mp3"}, {"voz": "ava", "texto": "I enjoy listening to music.", "es": "Disfruto escuchando música.", "archivo": "004.mp3"}, {"voz": "ava", "texto": "Would you mind opening the window?", "es": "¿Le importaría abrir la ventana?", "archivo": "005.mp3"}, {"voz": "ava", "texto": "He finished writing the report.", "es": "Terminó de escribir el informe.", "archivo": "006.mp3"}, {"voz": "profesor", "texto": "Regla dos: hay verbos que piden to. Want, need, decide, hope, plan, promise, agree, refuse, learn, would like.", "es": "", "archivo": "007.mp3"}, {"voz": "ava", "texto": "She wants to be a doctor.", "es": "Quiere ser doctora.", "archivo": "008.mp3"}, {"voz": "ava", "texto": "I decided to stay at home.", "es": "Decidí quedarme en casa.", "archivo": "009.mp3"}, {"voz": "ava", "texto": "They refused to pay.", "es": "Se negaron a pagar.", "archivo": "010.mp3"}, {"voz": "profesor", "texto": "Regla tres, la más fiable: después de una preposición, siempre i n g. In, at, of, for, about, before, after, without.", "es": "", "archivo": "011.mp3"}, {"voz": "ava", "texto": "I'm interested in studying history.", "es": "Me interesa estudiar historia.", "archivo": "012.mp3"}, {"voz": "ava", "texto": "Thanks for coming. She left without saying goodbye.", "es": "Gracias por venir. Se fue sin despedirse.", "archivo": "013.mp3"}, {"voz": "profesor", "texto": "Y cuidado con looking forward to: ese to es preposición, así que va con i n g.", "es": "", "archivo": "014.mp3"}, {"voz": "ava", "texto": "I'm looking forward to seeing you.", "es": "Tengo ganas de verte.", "archivo": "015.mp3"}, {"voz": "profesor", "texto": "Regla cuatro: como sujeto de la frase, i n g. Para expresar finalidad, para qué, to.", "es": "", "archivo": "016.mp3"}, {"voz": "ava", "texto": "Swimming is good for your health.", "es": "Nadar es bueno para la salud.", "archivo": "017.mp3"}, {"voz": "ava", "texto": "He went to the shop to buy bread.", "es": "Fue a la tienda a comprar pan.", "archivo": "018.mp3"}, {"voz": "profesor", "texto": "Y los verbos que cambian de significado. Aquí el examen se pone fino. Stop más i n g es dejar de hacer algo. Stop más to es parar para hacer otra cosa.", "es": "", "archivo": "019.mp3"}, {"voz": "ava", "texto": "I stopped smoking two years ago.", "es": "Dejé de fumar hace dos años.", "archivo": "020.mp3"}, {"voz": "ava", "texto": "I stopped to smoke a cigarette.", "es": "Paré para fumar un cigarro.", "archivo": "021.mp3"}, {"voz": "profesor", "texto": "Remember más i n g: recuerdas algo que hiciste. Remember más to: te acuerdas de hacer algo pendiente.", "es": "", "archivo": "022.mp3"}, {"voz": "ava", "texto": "I remember locking the door.", "es": "Recuerdo haber cerrado la puerta.", "archivo": "023.mp3"}, {"voz": "ava", "texto": "Remember to lock the door!", "es": "¡Acuérdate de cerrar la puerta!", "archivo": "024.mp3"}, {"voz": "profesor", "texto": "Try más i n g: probar a ver si funciona. Try más to: intentar algo difícil.", "es": "", "archivo": "025.mp3"}, {"voz": "ava", "texto": "Try restarting the computer.", "es": "Prueba a reiniciar la computadora.", "archivo": "026.mp3"}, {"voz": "ava", "texto": "I tried to open the door, but it was locked.", "es": "Intenté abrir la puerta, pero estaba cerrada con llave.", "archivo": "027.mp3"}, {"voz": "profesor", "texto": "Segunda parte: los multiword verbs, o phrasal verbs. Verbo más partícula, con un significado nuevo. El temario pide distinguir transitivos e intransitivos, y eso decide dónde va el objeto.", "es": "", "archivo": "028.mp3"}, {"voz": "profesor", "texto": "Intransitivos: no llevan objeto. No hay nada que colocar.", "es": "", "archivo": "029.mp3"}, {"voz": "ava", "texto": "The plane took off at six. She grew up in Lima. My car broke down.", "es": "El avión despegó a las seis. Ella creció en Lima. Mi carro se averió.", "archivo": "030.mp3"}, {"voz": "profesor", "texto": "Transitivos separables: el objeto puede ir en medio o después. Las dos formas valen.", "es": "", "archivo": "031.mp3"}, {"voz": "ava", "texto": "Turn off the lights. Turn the lights off.", "es": "Apaga las luces. (las dos valen)", "archivo": "032.mp3"}, {"voz": "profesor", "texto": "Pero si el objeto es un pronombre, it, them, him, solo puede ir en medio. Esta es la regla que cae.", "es": "", "archivo": "033.mp3"}, {"voz": "ava", "texto": "Turn them off.", "es": "Apágalas.", "archivo": "034.mp3"}, {"voz": "ava", "texto": "Turn off them.", "es": "✗ pronombre después de la partícula", "archivo": "035.mp3"}, {"voz": "profesor", "texto": "Turn off them, mal. Turn them off, bien. Put it on, pick it up, give it up.", "es": "", "archivo": "036.mp3"}, {"voz": "profesor", "texto": "Transitivos inseparables: el objeto siempre después, sea sustantivo o pronombre.", "es": "", "archivo": "037.mp3"}, {"voz": "ava", "texto": "I'm looking for my keys. I'm looking for them.", "es": "Busco mis llaves. Las busco.", "archivo": "038.mp3"}, {"voz": "ava", "texto": "She looks after the kids. Get on the bus. I ran into an old friend.", "es": "Cuida a los niños. Súbete al bus. Me encontré con un viejo amigo.", "archivo": "039.mp3"}, {"voz": "profesor", "texto": "Y los de tres partes, que también son inseparables: look forward to, put up with, run out of.", "es": "", "archivo": "040.mp3"}, {"voz": "ava", "texto": "I can't put up with this noise. We've run out of milk.", "es": "No aguanto este ruido. Se nos acabó la leche.", "archivo": "041.mp3"}, {"voz": "profesor", "texto": "Practica. Ava dice la frase con el verbo en infinitivo o con hueco. Tú decides en voz alta y luego oyes la solución.", "es": "", "archivo": "042.mp3"}, {"voz": "ava", "texto": "I enjoy… listen to music.", "es": "→ ¿-ing o to?", "pausa": 3, "archivo": "043.mp3"}, {"voz": "ava", "texto": "I enjoy listening to music.", "es": "Disfruto escuchando música.", "archivo": "044.mp3"}, {"voz": "profesor", "texto": "Enjoy: i n g.", "es": "", "archivo": "045.mp3"}, {"voz": "ava", "texto": "She wants… be a doctor.", "es": "→ ¿-ing o to?", "pausa": 3, "archivo": "046.mp3"}, {"voz": "ava", "texto": "She wants to be a doctor.", "es": "Quiere ser doctora.", "archivo": "047.mp3"}, {"voz": "profesor", "texto": "Want: to.", "es": "", "archivo": "048.mp3"}, {"voz": "ava", "texto": "I'm interested in… study history.", "es": "→ ¿-ing o to?", "pausa": 3, "archivo": "049.mp3"}, {"voz": "ava", "texto": "I'm interested in studying history.", "es": "Me interesa estudiar historia.", "archivo": "050.mp3"}, {"voz": "profesor", "texto": "Después de preposición: i n g.", "es": "", "archivo": "051.mp3"}, {"voz": "ava", "texto": "I stopped… smoke two years ago. It was bad for me.", "es": "→ ¿-ing o to?", "pausa": 3, "archivo": "052.mp3"}, {"voz": "ava", "texto": "I stopped smoking two years ago.", "es": "Dejé de fumar hace dos años.", "archivo": "053.mp3"}, {"voz": "profesor", "texto": "Dejar de hacer: i n g.", "es": "", "archivo": "054.mp3"}, {"voz": "ava", "texto": "He went to the shop… buy bread.", "es": "→ ¿-ing o to?", "pausa": 3, "archivo": "055.mp3"}, {"voz": "ava", "texto": "He went to the shop to buy bread.", "es": "Fue a la tienda a comprar pan.", "archivo": "056.mp3"}, {"voz": "profesor", "texto": "Finalidad: to.", "es": "", "archivo": "057.mp3"}, {"voz": "ava", "texto": "Please turn off the lights. Now with a pronoun: please turn… off.", "es": "→ ¿dónde va them?", "pausa": 3, "archivo": "058.mp3"}, {"voz": "ava", "texto": "Please turn them off.", "es": "Por favor, apágalas.", "archivo": "059.mp3"}, {"voz": "profesor", "texto": "Pronombre en medio: turn them off.", "es": "", "archivo": "060.mp3"}, {"voz": "ava", "texto": "I can't find my keys. Can you help me look… them?", "es": "→ ¿qué partícula, y dónde?", "pausa": 3, "archivo": "061.mp3"}, {"voz": "ava", "texto": "Can you help me look for them?", "es": "¿Me ayudas a buscarlas?", "archivo": "062.mp3"}, {"voz": "profesor", "texto": "Look for es inseparable: look for them.", "es": "", "archivo": "063.mp3"}, {"voz": "ava", "texto": "The plane… at six a.m. Despegó.", "es": "→ ¿qué multiword verb?", "pausa": 3, "archivo": "064.mp3"}, {"voz": "ava", "texto": "The plane took off at six a.m.", "es": "El avión despegó a las seis.", "archivo": "065.mp3"}, {"voz": "profesor", "texto": "Take off, intransitivo: sin objeto.", "es": "", "archivo": "066.mp3"}, {"voz": "profesor", "texto": "Resumen. Enjoy, mind, finish, avoid: i n g. Want, need, decide, hope, promise: to. Después de preposición, siempre i n g. Para qué: to. Stop, remember, try cambian de significado.", "es": "", "archivo": "067.mp3"}, {"voz": "profesor", "texto": "Multiword verbs: intransitivos sin objeto; separables con el pronombre en medio; inseparables con el objeto siempre después.", "es": "", "archivo": "068.mp3"}, {"voz": "profesor", "texto": "En el próximo episodio: sustantivos, artículos y cuantificadores. A, an, the, some, any, much, many, few, little. Nos vemos.", "es": "", "archivo": "069.mp3"}], "voces": {"profesor": {"nombre": "Profesor", "edge": "en-US-AndrewMultilingualNeural", "color": "azul", "edge_es": "en-US-AndrewMultilingualNeural"}, "ava": {"nombre": "Ava", "edge": "en-US-AvaNeural", "color": "verde", "edge_es": "es-PE-CamilaNeural"}}, "tiempos": [{"inicio": 0.0, "fin": 6.504}, {"inicio": 7.008, "fin": 18.672}, {"inicio": 19.176, "fin": 29.28}, {"inicio": 29.784, "fin": 31.824}, {"inicio": 32.328, "fin": 34.2}, {"inicio": 34.704, "fin": 36.96}, {"inicio": 37.464, "fin": 46.008}, {"inicio": 46.512, "fin": 48.312}, {"inicio": 48.816, "fin": 50.832}, {"inicio": 51.336, "fin": 53.208}, {"inicio": 53.712, "fin": 62.448}, {"inicio": 62.952, "fin": 65.328}, {"inicio": 65.832, "fin": 69.36}, {"inicio": 69.864, "fin": 75.72}, {"inicio": 76.224, "fin": 78.216}, {"inicio": 78.72, "fin": 86.136}, {"inicio": 86.64, "fin": 88.656}, {"inicio": 89.16, "fin": 91.248}, {"inicio": 91.752, "fin": 101.736}, {"inicio": 102.24, "fin": 104.448}, {"inicio": 104.952, "fin": 107.232}, {"inicio": 107.736, "fin": 115.056}, {"inicio": 115.56, "fin": 117.504}, {"inicio": 118.008, "fin": 119.952}, {"inicio": 120.456, "fin": 126.36}, {"inicio": 126.864, "fin": 128.856}, {"inicio": 129.36, "fin": 132.336}, {"inicio": 132.84, "fin": 146.088}, {"inicio": 146.592, "fin": 150.84}, {"inicio": 151.344, "fin": 156.456}, {"inicio": 156.96, "fin": 163.224}, {"inicio": 163.728, "fin": 166.68}, {"inicio": 167.184, "fin": 174.792}, {"inicio": 175.296, "fin": 177.168}, {"inicio": 177.672, "fin": 179.544}, {"inicio": 180.048, "fin": 184.704}, {"inicio": 185.208, "fin": 191.184}, {"inicio": 191.688, "fin": 195.024}, {"inicio": 195.528, "fin": 200.736}, {"inicio": 201.24, "fin": 209.136}, {"inicio": 209.64, "fin": 213.24}, {"inicio": 213.744, "fin": 221.688}, {"inicio": 222.192, "fin": 224.304}, {"inicio": 227.832, "fin": 229.872}, {"inicio": 230.376, "fin": 232.536}, {"inicio": 233.04, "fin": 235.2}, {"inicio": 238.728, "fin": 240.6}, {"inicio": 241.104, "fin": 241.944}, {"inicio": 242.448, "fin": 245.16}, {"inicio": 248.688, "fin": 251.064}, {"inicio": 251.568, "fin": 254.208}, {"inicio": 254.712, "fin": 258.648}, {"inicio": 262.176, "fin": 264.384}, {"inicio": 264.888, "fin": 267.096}, {"inicio": 267.6, "fin": 269.736}, {"inicio": 273.264, "fin": 275.352}, {"inicio": 275.856, "fin": 277.728}, {"inicio": 278.232, "fin": 283.296}, {"inicio": 286.824, "fin": 288.696}, {"inicio": 289.2, "fin": 292.056}, {"inicio": 292.56, "fin": 296.064}, {"inicio": 299.592, "fin": 301.464}, {"inicio": 301.968, "fin": 305.16}, {"inicio": 305.664, "fin": 308.472}, {"inicio": 312.0, "fin": 314.304}, {"inicio": 314.808, "fin": 318.384}, {"inicio": 318.888, "fin": 333.912}, {"inicio": 334.416, "fin": 343.128}, {"inicio": 343.632, "fin": 352.824}], "tablas": [{"titulo": "¿-ing o to? Las cuatro reglas", "cabecera": ["Regla", "Verbos / casos", "Ejemplo"], "filas": [["Verbo + -ing", "enjoy, like, love, hate, mind, finish, avoid, keep, suggest, practise, miss, can't stand", "I enjoy listening to music. · Would you mind opening the window?"], ["Verbo + to", "want, need, decide, hope, plan, promise, agree, refuse, learn, would like, manage, afford", "She wants to be a doctor. · I decided to stay."], ["Preposición + -ing", "interested in, good at, tired of, before, after, without, instead of, looking forward to", "I'm interested in studying history. · Thanks for coming."], ["Como sujeto: -ing", "al principio de la frase", "Swimming is good for your health."], ["Finalidad: to", "para hacer algo", "He went to the shop to buy bread."], ["Adjetivo + to", "happy to, easy to, difficult to", "It's easy to learn."]], "filas_es": [["", "disfrutar, gustar, encantar, odiar, importar, terminar, evitar, seguir, sugerir, practicar, echar de menos, no soportar", "Disfruto escuchando música. · ¿Le importaría abrir la ventana?"], ["", "querer, necesitar, decidir, esperar, planear, prometer, acceder, negarse, aprender, gustaría, lograr, permitirse", "Quiere ser médica. · Decidí quedarme."], ["", "interesado en, bueno en, harto de, antes de, después de, sin, en vez de, con ganas de", "Me interesa estudiar historia. · Gracias por venir."], ["", "", "Nadar es bueno para la salud."], ["", "", "Fue a la tienda a comprar pan."], ["", "contento de, fácil de, difícil de", "Es fácil de aprender."]]}, {"titulo": "Los que cambian de significado", "cabecera": ["Verbo", "+ -ing", "+ to"], "filas": [["stop", "dejar de hacer algo: I stopped smoking.", "parar para hacer otra cosa: I stopped to smoke."], ["remember", "recordar algo que hiciste: I remember locking the door.", "acordarse de hacer algo: Remember to lock the door."], ["forget", "olvidar algo que hiciste: I'll never forget meeting her.", "olvidarse de hacer: Don't forget to call."], ["try", "probar a ver si funciona: Try restarting the computer.", "intentar con esfuerzo: I tried to open the door, but it was locked."], ["like / love / hate", "gusto general: I like swimming.", "elección concreta (poca diferencia): I like to swim in the morning."]]}, {"titulo": "Multiword verbs: cuatro tipos", "cabecera": ["Tipo", "Regla", "Ejemplo"], "filas": [["Intransitivo (sin objeto)", "no lleva objeto; nada que separar", "The plane took off. · She grew up in Lima. · Get up!"], ["Transitivo separable", "el objeto puede ir en medio o después; el PRONOMBRE solo en medio", "Turn off the lights / Turn the lights off / Turn them off (nunca turn off them)"], ["Transitivo inseparable", "el objeto siempre después de la partícula", "Look for my keys · Look after the kids · Get on the bus · Run into an old friend"], ["Tres partes (inseparable)", "verbo + dos partículas + objeto", "Look forward to · Get on with · Put up with · Run out of"]]}, {"titulo": "Los multiword verbs que más salen", "cabecera": ["Verbo", "Significado", "Tipo"], "filas": [["turn on / off · put on · take off (ropa) · pick up · give up · look up · find out · fill in · throw away", "encender/apagar · ponerse · quitarse · recoger · dejar · buscar · averiguar · rellenar · tirar", "separables"], ["look for · look after · get on/off · get over · run into · deal with · come across", "buscar · cuidar · subir/bajar · superar · encontrarse · ocuparse de · toparse con", "inseparables"], ["take off (despegar) · grow up · get up · wake up · break down · show up · set off", "despegar · crecer · levantarse · despertarse · averiarse · aparecer · ponerse en marcha", "intransitivos"]]}], "temas": ["gerunds_infinitives", "multiword_verbs"], "focos": [null, null, {"t": 1, "f": 4}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 3}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 2}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 3, "f": 1}, {"t": 3, "f": 1}, {"t": 3, "f": 1}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}]};
+const audio = new Audio("ep11.mp3");
+const cont = document.getElementById("texto");
+let indice = -1, sueltoActual = null;
+
+D.segmentos.forEach((s, i) => {
+  const d = document.createElement("div");
+  d.className = "seg"; d.dataset.i = i;
+  const q = document.createElement("div");
+  q.className = "quien";
+  q.textContent = D.voces[s.voz] ? D.voces[s.voz].nombre : s.voz;
+  q.style.color = "var(--" + (D.voces[s.voz] ? D.voces[s.voz].color : "suave") + ")";
+  const c = document.createElement("div"); c.className = "cuerpo";
+  const zh = document.createElement("div"); zh.className = "zh"; zh.textContent = s.texto;
+  c.append(zh);
+  if (s.py) { const py = document.createElement("div"); py.className = "py"; py.textContent = s.py; c.append(py); }
+  const es = document.createElement("div"); es.className = "es"; es.textContent = s.es;
+  c.append(es);
+  if (s.nuevo) { const e = document.createElement("div"); e.className = "extra nuevo"; e.textContent = "◆ " + s.nuevo; c.append(e); }
+  if (s.doc)   { const e = document.createElement("div"); e.className = "extra doc";   e.textContent = "▪ en tu documento: " + s.doc; c.append(e); }
+  d.append(q, c);
+  d.onclick = () => reproducirSuelto(i);
+  cont.append(d);
+});
+
+function fmt(t){ t=Math.max(0,t|0); return (t/60|0)+":"+String(t%60).padStart(2,"0"); }
+
+function marcar(i){
+  if (i === indice) return;
+  document.querySelectorAll(".seg.activo").forEach(n=>n.classList.remove("activo"));
+  indice = i;
+  const n = cont.children[i];
+  if (n){ n.classList.add("activo");
+    const r = n.getBoundingClientRect();
+    if (r.top < 90 || r.bottom > innerHeight-40) n.scrollIntoView({block:"center",behavior:"smooth"});
+  }
+  pintarVideo(i);
+}
+
+audio.addEventListener("timeupdate", () => {
+  const t = audio.currentTime;
+  const pct = (100*t/(audio.duration||1))+"%";
+  document.getElementById("progreso").style.width = pct;
+  document.getElementById("reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  if (document.body.classList.contains("video")){
+    document.getElementById("v-prog").style.width = pct;
+    document.getElementById("v-reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  }
+  const i = D.tiempos.findIndex(s => t >= s.inicio && t < s.fin);
+  if (i >= 0) marcar(i);
+});
+
+/* ================= modo vídeo =================
+   La misma línea de tiempo, puesta en pantalla como un explicativo: la frase
+   grande, su traducción debajo y la tabla que se está explicando al lado, con
+   la fila encendida. El foco viene calculado desde historia.py (D.focos). */
+let vFoco = "";
+function pintarTablaFoco(foco){
+  const caja = document.getElementById("v-tabla");
+  const clave = foco ? foco.t + ":" + foco.f : "";
+  if (clave === vFoco) return;
+  vFoco = clave;
+  caja.innerHTML = "";
+  if (!foco) return;
+  const t = (D.tablas || [])[foco.t];
+  if (!t) return;
+  const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+  const tb = document.createElement("table");
+  if (t.cabecera && t.cabecera.length){
+    const tr = document.createElement("tr");
+    t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+    tb.append(tr);
+  }
+  (t.filas || []).forEach((f, iF) => {
+    const tr = document.createElement("tr");
+    if (iF === foco.f) tr.className = "foco";
+    const fes = (t.filas_es || [])[iF] || [];
+    f.forEach((c, iC) => {
+      const td = document.createElement("td");
+      td.append(document.createTextNode(c));
+      if (fes[iC]){
+        const s = document.createElement("span");
+        s.className = "es"; s.textContent = fes[iC];
+        td.append(s);
+      }
+      tr.append(td);
+    });
+    tb.append(tr);
+  });
+  caja.append(tb);
+}
+
+function pintarVideo(i){
+  if (!document.body.classList.contains("video")) return;
+  const s = D.segmentos[i];
+  if (!s) return;
+  const v = D.voces[s.voz];
+  const q = document.getElementById("v-quien");
+  q.textContent = v ? v.nombre : s.voz;
+  q.style.color = "var(--" + (v ? v.color : "suave") + ")";
+  document.getElementById("v-texto").textContent = s.texto;
+  document.getElementById("v-es").textContent = s.es || "";
+  pintarTablaFoco((D.focos || [])[i]);
+}
+
+function abrirVideo(){
+  document.body.classList.add("video");
+  vFoco = "__";                       // fuerza el repintado de la tabla
+  pintarVideo(Math.max(0, indice));
+  if (audio.paused) audio.play().catch(()=>{});
+  sincroBotones();
+}
+function cerrarVideo(){ document.body.classList.remove("video"); }
+function sincroBotones(){
+  const txt = audio.paused ? "▶" : "⏸";
+  document.getElementById("v-play").textContent = txt;
+}
+
+document.getElementById("btn-video").onclick = abrirVideo;
+document.getElementById("v-salir").onclick = cerrarVideo;
+document.getElementById("v-play").onclick = () => {
+  if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
+};
+document.getElementById("v-atras").onclick  = () => { audio.currentTime -= 5; };
+document.getElementById("v-alante").onclick = () => { audio.currentTime += 5; };
+document.getElementById("v-barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+audio.addEventListener("play", sincroBotones);
+audio.addEventListener("pause", sincroBotones);
+audio.addEventListener("ended", () => { play.textContent = "▶ Escuchar"; });
+
+const play = document.getElementById("play");
+play.onclick = () => {
+  if (audio.paused){ audio.play(); play.textContent = "⏸ Pausa"; }
+  else { audio.pause(); play.textContent = "▶ Escuchar"; }
+};
+document.getElementById("barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+
+function reproducirSuelto(i){
+  audio.pause(); play.textContent = "▶ Escuchar";
+  if (sueltoActual) sueltoActual.pause();
+  sueltoActual = new Audio("audio/" + D.segmentos[i].archivo);
+  sueltoActual.playbackRate = audio.playbackRate;
+  sueltoActual.play().catch(()=>{});
+  marcar(i);
+}
+
+function alterna(id, clase){
+  const b = document.getElementById(id);
+  b.classList.add("on");
+  b.onclick = () => { document.body.classList.toggle(clase); b.classList.toggle("on"); };
+}
+if (D.segmentos.some(s => s.py)) alterna("btn-py","sin-py");
+else document.getElementById("btn-py").style.display = "none";
+alterna("btn-es","sin-es"); alterna("btn-extra","sin-extra");
+
+/* chuletas: tablas del guion, encima de la transcripción */
+const tablas = D.tablas || [];
+if (tablas.length) {
+  const zona = document.getElementById("tablas");
+  tablas.forEach(t => {
+    const caja = document.createElement("div"); caja.className = "tabla";
+    const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+    const tb = document.createElement("table");
+    if (t.cabecera && t.cabecera.length) {
+      const tr = document.createElement("tr");
+      t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+      tb.append(tr);
+    }
+    /* filas_es: la traducción celda a celda, con la misma forma que filas.
+       Va con clase "es", así que el botón Español la enseña y la esconde
+       igual que las traducciones de la transcripción. */
+    (t.filas || []).forEach((f, iF) => {
+      const tr = document.createElement("tr");
+      const fes = (t.filas_es || [])[iF] || [];
+      f.forEach((c, iC) => {
+        const td = document.createElement("td");
+        td.append(document.createTextNode(c));
+        if (fes[iC]) {
+          td.append(document.createElement("br"));
+          const s = document.createElement("span");
+          s.className = "es"; s.textContent = fes[iC];
+          td.append(s);
+        }
+        tr.append(td);
+      });
+      tb.append(tr);
+    });
+    caja.append(tb);
+    if (t.nota) { const n = document.createElement("p"); n.className = "nota"; n.textContent = t.nota; caja.append(n); }
+    zona.append(caja);
+  });
+  alterna("btn-tablas","sin-tablas");
+} else document.getElementById("btn-tablas").style.display = "none";
+
+/* cierra el círculo: del episodio a las preguntas de sus propios temas */
+if (D.temas && D.temas.length){
+  const a = document.createElement("a");
+  a.href = "../../../examen/bachillerato.html?temas=" + D.temas.join(",");
+  const b = document.createElement("b"); b.textContent = "📝 Practicar este episodio";
+  const s2 = document.createElement("small");
+  s2.textContent = "Las preguntas de los " + D.temas.length + " temas que acabas de oír, con corrección al instante.";
+  a.append(b, s2);
+  document.getElementById("practicar").append(a);
+}
+
+/* velocidad: rota 1 → 1,25 → 1,5 → 2 → 0,8; se recuerda entre episodios */
+const VELOCIDADES = [1, 1.25, 1.5, 2, 0.8];
+const btnVel = document.getElementById("btn-vel");
+function ponerVelocidad(v){
+  audio.playbackRate = v;
+  if (sueltoActual) sueltoActual.playbackRate = v;
+  btnVel.textContent = String(v).replace(".", ",") + "×";
+  btnVel.classList.toggle("on", v !== 1);
+  document.getElementById("v-vel").textContent = btnVel.textContent;
+  try{ localStorage.setItem("vastoria_velocidad", String(v)); }catch(e){}
+}
+function rotarVelocidad(){
+  const i = VELOCIDADES.indexOf(audio.playbackRate);
+  ponerVelocidad(VELOCIDADES[(i + 1) % VELOCIDADES.length]);
+}
+btnVel.onclick = rotarVelocidad;
+document.getElementById("v-vel").onclick = rotarVelocidad;
+try{
+  const guardada = parseFloat(localStorage.getItem("vastoria_velocidad"));
+  if (VELOCIDADES.includes(guardada)) ponerVelocidad(guardada);
+}catch(e){}
+
+addEventListener("keydown", e => {
+  if (e.code === "Space"){ e.preventDefault(); play.click(); }
+  if (e.key === "ArrowRight") audio.currentTime += 5;
+  if (e.key === "ArrowLeft")  audio.currentTime -= 5;
+  if (e.key === "Escape") cerrarVideo();
+  if (e.key === "v" || e.key === "V"){
+    document.body.classList.contains("video") ? cerrarVideo() : abrirVideo();
+  }
+});
+</script>
+</body>
+</html>

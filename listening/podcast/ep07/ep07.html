@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English for the Exam · Inglés para el examen · The future: will, going to, time clauses and probability</title>
+<style>
+ :root{--bg:#f6f7f9;--panel:#fff;--texto:#1c2833;--suave:#5D6D7E;--borde:#e2e6ea;
+       --marca:#1A5276;--resalte:#fff3cd;
+       --azul:#1A5276;--verde:#1E8449;--naranja:#D35400;--morado:#6C3483;
+       --celeste:#2E86C1;--dorado:#B7950B;}
+ @media (prefers-color-scheme:dark){
+  :root{--bg:#14181d;--panel:#1c2229;--texto:#e8ecef;--suave:#9aa7b4;--borde:#2b333c;
+        --marca:#5dade2;--resalte:#3d3a1f;
+        --azul:#5dade2;--verde:#52be80;--naranja:#e59866;--morado:#bb8fce;
+        --celeste:#5dade2;--dorado:#d4ac0d;}}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--texto);
+      font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55}
+ header{position:sticky;top:0;z-index:20;background:var(--panel);
+        border-bottom:1px solid var(--borde);padding:.7rem 1rem;
+        box-shadow:0 1px 8px rgba(0,0,0,.06)}
+ .fila{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;
+       max-width:820px;margin:0 auto}
+ h1{font-size:1rem;margin:0;color:var(--marca);white-space:nowrap}
+ h1 small{color:var(--suave);font-weight:400}
+ button{border:1px solid var(--borde);background:var(--bg);color:var(--texto);
+        border-radius:8px;padding:.4rem .7rem;cursor:pointer;font:inherit;font-size:.85rem}
+ button:hover{border-color:var(--marca);color:var(--marca)}
+ button.on{background:var(--marca);color:#fff;border-color:var(--marca)}
+ #barra{flex:1 1 8rem;height:6px;background:var(--borde);border-radius:3px;
+        cursor:pointer;min-width:6rem;position:relative}
+ #progreso{height:100%;width:0;background:var(--marca);border-radius:3px}
+ #reloj{font-size:.8rem;color:var(--suave);font-variant-numeric:tabular-nums}
+ main{max-width:820px;margin:0 auto;padding:1rem}
+ .ficha{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:1rem;margin-bottom:1.2rem}
+ .ficha h2{margin:.2rem 0 .4rem;font-size:1.3rem;color:var(--marca)}
+ #practicar a{display:block;text-decoration:none;background:var(--panel);
+   border:1px solid var(--borde);border-left:4px solid var(--verde);border-radius:12px;
+   padding:.9rem 1.1rem;margin:1.4rem 0 .4rem;color:var(--texto)}
+ #practicar a:hover{border-color:var(--verde)}
+ #practicar b{color:var(--verde);display:block;font-size:1.05rem}
+ #practicar small{color:var(--suave)}
+ .ficha p{margin:.3rem 0;color:var(--suave);font-size:.9rem}
+ .seg{display:flex;gap:.7rem;padding:.55rem .7rem;border-radius:8px;cursor:pointer}
+ .seg:hover{background:rgba(127,127,127,.08)}
+ .seg.activo{background:var(--resalte)}
+ .quien{flex:0 0 5.5rem;font-size:.72rem;text-transform:uppercase;
+        letter-spacing:.03em;padding-top:.35rem;color:var(--suave)}
+ .cuerpo{flex:1;min-width:0}
+ .zh{font-size:1.25rem}
+ .py{font-size:.85rem;color:var(--naranja)}
+ .es{font-size:.88rem;color:var(--suave);font-style:italic}
+ .extra{font-size:.78rem;margin-top:.15rem}
+ .nuevo{color:var(--verde)}
+ .doc{color:var(--morado)}
+ body.sin-py .py{display:none}
+ body.sin-es .es{display:none}
+ body.sin-extra .extra{display:none}
+ body.sin-tablas #tablas{display:none}
+ /* ---------- chuletas ---------- */
+ #tablas{margin-bottom:1.2rem}
+ .tabla{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:.8rem 1rem;margin-bottom:.8rem;overflow-x:auto}
+ .tabla h3{margin:0 0 .5rem;font-size:1rem;color:var(--marca)}
+ .tabla table{border-collapse:collapse;width:100%;font-size:.9rem}
+ .tabla th,.tabla td{text-align:left;padding:.35rem .6rem;border-bottom:1px solid var(--borde);
+        vertical-align:top}
+ .tabla th{color:var(--suave);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+ .tabla td:first-child{font-weight:600;white-space:nowrap}
+ .tabla td .es{display:block;margin-top:.15rem}
+ .tabla tr:last-child td{border-bottom:none}
+ .tabla .nota{color:var(--suave);font-size:.82rem;margin:.5rem 0 0;font-style:italic}
+ /* ---------- modo vídeo ---------- */
+ #video{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;
+        flex-direction:column;padding:1.2rem clamp(1rem,4vw,3rem)}
+ body.video #video{display:flex}
+ body.video{overflow:hidden}
+ #v-cab{display:flex;align-items:center;gap:.8rem;color:var(--suave);font-size:.85rem}
+ #v-barra{flex:1;height:6px;background:var(--panel);border-radius:3px;cursor:pointer;overflow:hidden}
+ #v-prog{height:100%;width:0;background:var(--marca)}
+ #v-centro{flex:1;display:flex;flex-direction:column;justify-content:center;
+           align-items:center;gap:1rem;text-align:center;min-height:0;overflow-y:auto}
+ #v-quien{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+ #v-texto{font-size:clamp(1.5rem,3.6vw,2.9rem);line-height:1.3;font-weight:600;max-width:22ch}
+ #v-es{font-size:clamp(1rem,1.7vw,1.35rem);color:var(--suave);font-style:italic;max-width:30ch}
+ #v-tabla{width:100%;max-width:960px;margin-top:.4rem}
+ #v-tabla h3{margin:0 0 .4rem;font-size:.9rem;color:var(--marca)}
+ #v-tabla table{border-collapse:collapse;width:100%;font-size:clamp(.72rem,1.1vw,.95rem)}
+ #v-tabla th,#v-tabla td{padding:.3rem .5rem;border-bottom:1px solid var(--borde);
+        text-align:left;vertical-align:top;opacity:.42}
+ #v-tabla th{font-size:.72rem;text-transform:uppercase;color:var(--suave);opacity:.6}
+ #v-tabla tr.foco td{opacity:1;background:var(--resalte)}
+ #v-tabla td .es{display:block;font-size:.88em}
+ #v-pie{display:flex;align-items:center;justify-content:center;gap:.6rem;padding-top:.8rem}
+ #v-pie button{font-size:1rem;padding:.45rem .9rem}
+ #v-salir{margin-left:auto}
+ @media(max-width:700px){ #v-texto{max-width:100%} #v-tabla{display:none} }
+ footer{color:var(--suave);font-size:.8rem;text-align:center;padding:2rem 1rem}
+ kbd{background:var(--panel);border:1px solid var(--borde);border-radius:4px;padding:0 .3rem}
+</style>
+</head>
+<body>
+<header>
+ <div class="fila">
+  <h1>English for the Exam · Inglés para el examen <small>· ep. 7</small></h1>
+  <button id="play">▶ Escuchar</button>
+  <div id="barra"><div id="progreso"></div></div>
+  <span id="reloj">0:00</span>
+  <button id="btn-py">Romanización</button>
+  <button id="btn-es">Español</button>
+  <button id="btn-extra">Notas</button>
+  <button id="btn-tablas">📋 Tablas</button>
+  <button id="btn-video">🎬 Ver como vídeo</button>
+  <button id="btn-vel" title="Velocidad: 1× · 1,25× · 1,5× · 2× · 0,8×">1×</button>
+ </div>
+</header>
+
+<div id="video">
+ <div id="v-cab">
+  <b>ep. 7</b>
+  <span id="v-titulo">El futuro: will, going to, oraciones temporales y probabilidad</span>
+  <div id="v-barra"><div id="v-prog"></div></div>
+  <span id="v-reloj">0:00</span>
+ </div>
+ <div id="v-centro">
+  <div id="v-quien"></div>
+  <div id="v-texto"></div>
+  <div id="v-es"></div>
+  <div id="v-tabla"></div>
+ </div>
+ <div id="v-pie">
+  <button id="v-atras" title="Atrás 5 s">⏪</button>
+  <button id="v-play">▶</button>
+  <button id="v-alante" title="Adelante 5 s">⏩</button>
+  <button id="v-vel" title="Velocidad">1×</button>
+  <button id="v-salir">✕ Salir</button>
+ </div>
+</div>
+<main>
+ <div class="ficha">
+  <h2>The future: will, going to, time clauses and probability · El futuro: will, going to, oraciones temporales y probabilidad</h2>
+  <p>nivel B1-B2 · 73 frases · 6:10</p>
+  <p>Las tres formas de hablar del futuro y cuándo va cada una; la regla de when / unless / as soon as / until + presente; la escala de probabilidad (bound to, likely, probably, may, might, could, unlikely); future continuous y future perfect con sus señales. Práctica con pausas. Cubre 'going to', 'Future time clauses', 'Future probability' y 'Future Perfect and Future Continuous'.</p>
+  <p style="color:var(--morado)">Morado = frase que ya viene en tu documento de vocabulario ·
+     <span style="color:var(--verde)">verde = palabra nueva</span></p>
+ </div>
+ <div id="tablas"></div>
+ <div id="texto"></div>
+ <div id="practicar"></div>
+ <footer>
+  Clic en cualquier frase para oírla suelta · <kbd>espacio</kbd> reproduce o pausa · <kbd>←</kbd> <kbd>→</kbd> saltan 5 s · el botón de velocidad rota 1×, 1,25×, 1,5×, 2×, 0,8×<br>
+  VASTORIA — voces de Microsoft (edge-tts): en-US-AndrewMultilingual, en-US-Ava, es-PE-Camila
+ </footer>
+</main>
+<script>
+const D = {"segmentos": [{"voz": "profesor", "texto": "Inglés para el examen, episodio siete: el futuro.", "es": "", "archivo": "001.mp3"}, {"voz": "profesor", "texto": "El inglés tiene varias formas de hablar del futuro, y el examen te pide elegir la correcta. La buena noticia: cada una responde a una pregunta sencilla. ¿Lo decidiste ahora? ¿Ya lo tenías planeado? ¿Ya está organizado?", "es": "", "archivo": "002.mp3"}, {"voz": "profesor", "texto": "Will: decisión del momento, promesa, ofrecimiento, o predicción sin evidencia.", "es": "", "archivo": "003.mp3"}, {"voz": "ava", "texto": "I'll help you with that.", "es": "Te ayudo con eso. (lo decido ahora)", "archivo": "004.mp3"}, {"voz": "ava", "texto": "I'll call you tomorrow, I promise.", "es": "Te llamo mañana, lo prometo.", "archivo": "005.mp3"}, {"voz": "ava", "texto": "It will be cold in the mountains.", "es": "Hará frío en las montañas. (lo creo, sin pruebas)", "archivo": "006.mp3"}, {"voz": "profesor", "texto": "Going to: un plan que ya tenías, o una predicción con evidencia delante.", "es": "", "archivo": "007.mp3"}, {"voz": "ava", "texto": "We're going to visit my aunt this weekend.", "es": "Vamos a visitar a mi tía este fin de semana. (ya estaba planeado)", "archivo": "008.mp3"}, {"voz": "ava", "texto": "Look at those clouds! It's going to rain.", "es": "¡Mira esas nubes! Va a llover. (evidencia)", "archivo": "009.mp3"}, {"voz": "profesor", "texto": "Compara. Suena el teléfono: I'll get it, lo decido ahora. Pero si ya tenía pensado llamar: I'm going to call her tonight.", "es": "", "archivo": "010.mp3"}, {"voz": "profesor", "texto": "Presente continuo: una cita ya organizada, con hora o lugar.", "es": "", "archivo": "011.mp3"}, {"voz": "ava", "texto": "I'm meeting Ana at seven. We're flying to Cusco on Friday.", "es": "Quedé con Ana a las siete. Volamos a Cusco el viernes.", "archivo": "012.mp3"}, {"voz": "profesor", "texto": "Y presente simple para horarios fijos, como si fuera un calendario.", "es": "", "archivo": "013.mp3"}, {"voz": "ava", "texto": "The train leaves at eight. The exam starts at noon.", "es": "El tren sale a las ocho. El examen empieza a mediodía.", "archivo": "014.mp3"}, {"voz": "profesor", "texto": "Ahora la regla que más cae. Después de when, as soon as, until, before, after, if y unless, el futuro se expresa con presente. Will va solo en la otra parte.", "es": "", "archivo": "015.mp3"}, {"voz": "ava", "texto": "I'll call you as soon as I get home.", "es": "Te llamo en cuanto llegue a casa.", "archivo": "016.mp3"}, {"voz": "profesor", "texto": "En cuanto llegue. En español también es presente de subjuntivo, no futuro. El inglés hace lo mismo: get, no will get.", "es": "", "archivo": "017.mp3"}, {"voz": "ava", "texto": "When she arrives, we'll start the meeting.", "es": "Cuando llegue, empezaremos la reunión.", "archivo": "018.mp3"}, {"voz": "ava", "texto": "We'll wait here until the rain stops.", "es": "Esperaremos aquí hasta que pare la lluvia.", "archivo": "019.mp3"}, {"voz": "profesor", "texto": "Escucha el error, que es el distractor típico.", "es": "", "archivo": "020.mp3"}, {"voz": "ava", "texto": "I'll tell him when I will see him.", "es": "✗ will después de when", "archivo": "021.mp3"}, {"voz": "profesor", "texto": "Mal. Correcto:", "es": "", "archivo": "022.mp3"}, {"voz": "ava", "texto": "I'll tell him when I see him.", "es": "Se lo diré cuando lo vea.", "archivo": "023.mp3"}, {"voz": "profesor", "texto": "Y unless, que ya conoces: a menos que. Lleva el no dentro.", "es": "", "archivo": "024.mp3"}, {"voz": "ava", "texto": "You won't pass unless you study more.", "es": "No aprobarás a menos que estudies más.", "archivo": "025.mp3"}, {"voz": "profesor", "texto": "Probabilidad. Una escala de cinco peldaños, de seguro a imposible.", "es": "", "archivo": "026.mp3"}, {"voz": "profesor", "texto": "Seguro: be bound to.", "es": "", "archivo": "027.mp3"}, {"voz": "ava", "texto": "It's bound to rain tomorrow. Look at the forecast.", "es": "Seguro que llueve mañana. Mira el pronóstico.", "archivo": "028.mp3"}, {"voz": "profesor", "texto": "Muy probable: be likely to, it's likely that, o will probably.", "es": "", "archivo": "029.mp3"}, {"voz": "ava", "texto": "She is likely to win. He will probably be late; he always is.", "es": "Es probable que gane. Probablemente llegue tarde; siempre lo hace.", "archivo": "030.mp3"}, {"voz": "profesor", "texto": "Fíjate: probably va después de will. Will probably be. Y en negativo, antes: probably won't.", "es": "", "archivo": "031.mp3"}, {"voz": "profesor", "texto": "Posible: may, might, could.", "es": "", "archivo": "032.mp3"}, {"voz": "ava", "texto": "It might rain. There could be traffic, so leave early.", "es": "Puede que llueva. Podría haber tráfico, así que sal temprano.", "archivo": "033.mp3"}, {"voz": "profesor", "texto": "Poco probable: be unlikely to.", "es": "", "archivo": "034.mp3"}, {"voz": "ava", "texto": "They are unlikely to win: they've lost every match this year.", "es": "Es poco probable que ganen: han perdido todos los partidos este año.", "archivo": "035.mp3"}, {"voz": "profesor", "texto": "Y seguro que no: won't.", "es": "", "archivo": "036.mp3"}, {"voz": "ava", "texto": "It definitely won't snow in Lima.", "es": "Definitivamente no nevará en Lima.", "archivo": "037.mp3"}, {"voz": "profesor", "texto": "Dos tiempos más, que el temario pide por su nombre. Future continuous: will be más i n g. Algo en progreso en un momento futuro. Señal: this time tomorrow, at eight tonight.", "es": "", "archivo": "038.mp3"}, {"voz": "ava", "texto": "This time tomorrow I'll be flying to Madrid.", "es": "Mañana a esta hora estaré volando a Madrid.", "archivo": "039.mp3"}, {"voz": "ava", "texto": "Don't call at eight: I'll be teaching.", "es": "No llames a las ocho: estaré dando clase.", "archivo": "040.mp3"}, {"voz": "profesor", "texto": "Future perfect: will have más participio. Algo que estará terminado antes de un punto del futuro. Señal: by más una fecha, by the time.", "es": "", "archivo": "041.mp3"}, {"voz": "ava", "texto": "By 2030 they will have finished the bridge.", "es": "Para 2030 habrán terminado el puente.", "archivo": "042.mp3"}, {"voz": "ava", "texto": "By the time you arrive, I'll have cooked dinner.", "es": "Para cuando llegues, habré cocinado la cena.", "archivo": "043.mp3"}, {"voz": "profesor", "texto": "Y la versión continua, will have been más i n g, para la duración hasta ese punto.", "es": "", "archivo": "044.mp3"}, {"voz": "ava", "texto": "Next month I'll have been working here for ten years.", "es": "El mes que viene llevaré diez años trabajando aquí.", "archivo": "045.mp3"}, {"voz": "profesor", "texto": "Practica. Ava da la situación y la frase con hueco. Tú eliges la forma en voz alta, y luego oyes la solución.", "es": "", "archivo": "046.mp3"}, {"voz": "ava", "texto": "The phone is ringing. I… get it!", "es": "→ ¿will o going to?", "pausa": 3, "archivo": "047.mp3"}, {"voz": "ava", "texto": "I'll get it!", "es": "¡Yo contesto!", "archivo": "048.mp3"}, {"voz": "profesor", "texto": "Decisión en el momento: will.", "es": "", "archivo": "049.mp3"}, {"voz": "ava", "texto": "Look at those clouds! It… rain.", "es": "→ ¿will o going to?", "pausa": 3, "archivo": "050.mp3"}, {"voz": "ava", "texto": "It's going to rain.", "es": "Va a llover.", "archivo": "051.mp3"}, {"voz": "profesor", "texto": "Predicción con evidencia: going to.", "es": "", "archivo": "052.mp3"}, {"voz": "ava", "texto": "I'll call you as soon as I… get home.", "es": "→ ¿get o will get?", "pausa": 3, "archivo": "053.mp3"}, {"voz": "ava", "texto": "I'll call you as soon as I get home.", "es": "Te llamo en cuanto llegue a casa.", "archivo": "054.mp3"}, {"voz": "profesor", "texto": "Después de as soon as: presente.", "es": "", "archivo": "055.mp3"}, {"voz": "ava", "texto": "You won't pass… you study more. If not.", "es": "→ ¿qué conector?", "pausa": 3, "archivo": "056.mp3"}, {"voz": "ava", "texto": "You won't pass unless you study more.", "es": "No aprobarás a menos que estudies más.", "archivo": "057.mp3"}, {"voz": "profesor", "texto": "If not: unless.", "es": "", "archivo": "058.mp3"}, {"voz": "ava", "texto": "She is not sure yet. She… come to the party.", "es": "→ ¿must, might o will definitely?", "pausa": 3, "archivo": "059.mp3"}, {"voz": "ava", "texto": "She might come to the party.", "es": "Puede que venga a la fiesta.", "archivo": "060.mp3"}, {"voz": "profesor", "texto": "Posibilidad sin certeza: might.", "es": "", "archivo": "061.mp3"}, {"voz": "ava", "texto": "By 2030, scientists… find a cure.", "es": "→ ¿qué tiempo?", "pausa": 3, "archivo": "062.mp3"}, {"voz": "ava", "texto": "By 2030, scientists will have found a cure.", "es": "Para 2030 los científicos habrán encontrado una cura.", "archivo": "063.mp3"}, {"voz": "profesor", "texto": "By más fecha futura: future perfect.", "es": "", "archivo": "064.mp3"}, {"voz": "ava", "texto": "This time tomorrow I… lie on a beach.", "es": "→ ¿qué tiempo?", "pausa": 3, "archivo": "065.mp3"}, {"voz": "ava", "texto": "This time tomorrow I'll be lying on a beach.", "es": "Mañana a esta hora estaré tumbado en una playa.", "archivo": "066.mp3"}, {"voz": "profesor", "texto": "This time tomorrow: future continuous.", "es": "", "archivo": "067.mp3"}, {"voz": "ava", "texto": "He… be late. He always is. Probablemente.", "es": "→ ¿dónde va probably?", "pausa": 3, "archivo": "068.mp3"}, {"voz": "ava", "texto": "He will probably be late.", "es": "Probablemente llegue tarde.", "archivo": "069.mp3"}, {"voz": "profesor", "texto": "Will probably be: probably después de will.", "es": "", "archivo": "070.mp3"}, {"voz": "profesor", "texto": "Resumen. Will: ahora, promesa, predicción sin pruebas. Going to: plan previo o evidencia. Presente continuo: cita organizada. Después de when, until, as soon as, if y unless: presente, nunca will.", "es": "", "archivo": "071.mp3"}, {"voz": "profesor", "texto": "Bound to, likely, might, unlikely, won't: la escala de probabilidad. By más fecha: future perfect. This time tomorrow: future continuous.", "es": "", "archivo": "072.mp3"}, {"voz": "profesor", "texto": "En el próximo episodio: la voz pasiva en todos los tiempos, y las causativas: have something done. Nos vemos.", "es": "", "archivo": "073.mp3"}], "voces": {"profesor": {"nombre": "Profesor", "edge": "en-US-AndrewMultilingualNeural", "color": "azul", "edge_es": "en-US-AndrewMultilingualNeural"}, "ava": {"nombre": "Ava", "edge": "en-US-AvaNeural", "color": "verde", "edge_es": "es-PE-CamilaNeural"}}, "tiempos": [{"inicio": 0.0, "fin": 4.032}, {"inicio": 4.536, "fin": 18.216}, {"inicio": 18.72, "fin": 25.056}, {"inicio": 25.56, "fin": 27.432}, {"inicio": 27.936, "fin": 30.528}, {"inicio": 31.032, "fin": 33.072}, {"inicio": 33.576, "fin": 38.52}, {"inicio": 39.024, "fin": 41.328}, {"inicio": 41.832, "fin": 44.736}, {"inicio": 45.24, "fin": 54.0}, {"inicio": 54.504, "fin": 59.112}, {"inicio": 59.616, "fin": 63.96}, {"inicio": 64.464, "fin": 68.712}, {"inicio": 69.216, "fin": 72.768}, {"inicio": 73.272, "fin": 87.192}, {"inicio": 87.696, "fin": 90.168}, {"inicio": 90.672, "fin": 99.24}, {"inicio": 99.744, "fin": 102.624}, {"inicio": 103.128, "fin": 105.456}, {"inicio": 105.96, "fin": 108.984}, {"inicio": 109.488, "fin": 111.6}, {"inicio": 112.104, "fin": 113.976}, {"inicio": 114.48, "fin": 116.4}, {"inicio": 116.904, "fin": 121.752}, {"inicio": 122.256, "fin": 124.536}, {"inicio": 125.04, "fin": 130.008}, {"inicio": 130.512, "fin": 132.432}, {"inicio": 132.936, "fin": 136.296}, {"inicio": 136.8, "fin": 141.72}, {"inicio": 142.224, "fin": 147.0}, {"inicio": 147.504, "fin": 154.656}, {"inicio": 155.16, "fin": 157.032}, {"inicio": 157.536, "fin": 161.544}, {"inicio": 162.048, "fin": 164.832}, {"inicio": 165.336, "fin": 169.536}, {"inicio": 170.04, "fin": 172.008}, {"inicio": 172.512, "fin": 174.792}, {"inicio": 175.296, "fin": 188.136}, {"inicio": 188.64, "fin": 191.424}, {"inicio": 191.928, "fin": 194.472}, {"inicio": 194.976, "fin": 204.648}, {"inicio": 205.152, "fin": 208.08}, {"inicio": 208.584, "fin": 211.464}, {"inicio": 211.968, "fin": 218.04}, {"inicio": 218.544, "fin": 221.64}, {"inicio": 222.144, "fin": 229.728}, {"inicio": 230.232, "fin": 233.328}, {"inicio": 236.856, "fin": 238.728}, {"inicio": 239.232, "fin": 241.512}, {"inicio": 242.016, "fin": 244.896}, {"inicio": 248.424, "fin": 250.296}, {"inicio": 250.8, "fin": 253.656}, {"inicio": 254.16, "fin": 256.944}, {"inicio": 260.472, "fin": 262.944}, {"inicio": 263.448, "fin": 266.328}, {"inicio": 266.832, "fin": 270.288}, {"inicio": 273.816, "fin": 276.096}, {"inicio": 276.6, "fin": 278.592}, {"inicio": 279.096, "fin": 282.696}, {"inicio": 286.224, "fin": 288.096}, {"inicio": 288.6, "fin": 291.408}, {"inicio": 291.912, "fin": 295.176}, {"inicio": 298.704, "fin": 302.28}, {"inicio": 302.784, "fin": 305.856}, {"inicio": 306.36, "fin": 309.336}, {"inicio": 312.864, "fin": 315.672}, {"inicio": 316.176, "fin": 319.2}, {"inicio": 319.704, "fin": 323.808}, {"inicio": 327.336, "fin": 329.208}, {"inicio": 329.712, "fin": 332.856}, {"inicio": 333.36, "fin": 350.376}, {"inicio": 350.88, "fin": 361.848}, {"inicio": 362.352, "fin": 370.344}], "tablas": [{"titulo": "Tres formas de futuro: cuál va", "cabecera": ["Forma", "Cuándo", "Ejemplo"], "filas": [["will + verbo", "Decisión del momento · promesa · ofrecimiento · predicción sin evidencia", "I'll help you. · It will be cold tomorrow. · I'll call you, I promise."], ["be going to + verbo", "Plan o intención previa · predicción con evidencia", "We're going to visit my aunt. · Look at those clouds: it's going to rain."], ["presente continuo", "Cita ya organizada, con hora o lugar", "I'm meeting Ana at 7. · We're flying to Cusco on Friday."], ["presente simple", "Horarios y programas fijos", "The train leaves at 8. · The exam starts at noon."]], "filas_es": [["", "", "Te ayudo. · Mañana hará frío. · Te llamo, lo prometo."], ["", "", "Vamos a visitar a mi tía. · Mira esas nubes: va a llover."], ["", "", "He quedado con Ana a las 7. · Volamos a Cusco el viernes."], ["", "", "El tren sale a las 8. · El examen empieza a mediodía."]]}, {"titulo": "Oraciones temporales de futuro: presente después de…", "cabecera": ["Conector", "Significa", "Ejemplo"], "filas": [["when", "cuando", "When she arrives, we'll start."], ["as soon as", "en cuanto", "I'll call you as soon as I get home."], ["until", "hasta que", "We'll wait here until the rain stops."], ["before / after", "antes / después de que", "Finish it before you leave."], ["if", "si (condición)", "If you finish early, come and help."], ["unless", "a menos que (= if not)", "You won't pass unless you study."]], "nota": "will en la principal, presente en la temporal. Nunca: When I will arrive… / If it will rain…", "filas_es": [["", "", "Cuando llegue, empezamos."], ["", "", "Te llamo en cuanto llegue a casa."], ["", "", "Esperaremos aquí hasta que pare la lluvia."], ["", "", "Termínalo antes de irte."], ["", "", "Si terminas pronto, ven a ayudar."], ["", "", "No aprobarás a menos que estudies."]]}, {"titulo": "Probabilidad futura: de seguro a improbable", "cabecera": ["Grado", "Expresión", "Ejemplo"], "filas": [["Seguro", "will definitely · be bound to", "It's bound to rain tomorrow."], ["Muy probable", "be likely to · It's likely that · will probably", "She is likely to win. · He will probably be late."], ["Posible", "may · might · could", "It might rain. · There could be traffic."], ["Poco probable", "be unlikely to · probably won't", "They are unlikely to win."], ["Seguro que no", "won't · definitely won't", "It definitely won't snow in Lima."]], "nota": "probably va después de will y antes de won't: will probably be · probably won't be.", "filas_es": [["", "seguro que · es seguro que", "Seguro que mañana llueve."], ["", "es probable que · es probable que · probablemente", "Es probable que gane. · Probablemente llegue tarde."], ["", "puede que · puede que · podría", "Puede que llueva. · Podría haber tráfico."], ["", "es poco probable que · probablemente no", "Es poco probable que ganen."], ["", "no · seguro que no", "Seguro que no nieva en Lima."]]}, {"titulo": "Future continuous y future perfect", "cabecera": ["Forma", "Uso", "Señal", "Ejemplo"], "filas": [["will be + -ing", "Acción en progreso en un momento futuro", "this time tomorrow · at 8 tonight", "This time tomorrow I'll be flying to Madrid."], ["will have + participio", "Acción terminada antes de un punto futuro", "by + fecha · by the time…", "By 2030 they will have finished the bridge."], ["will have been + -ing", "Duración hasta un punto futuro", "for + tiempo, by + fecha", "Next month I'll have been working here for ten years."]], "filas_es": [["", "", "mañana a esta hora · a las 8 de esta noche", "Mañana a esta hora estaré volando a Madrid."], ["", "", "para + fecha · para cuando…", "Para 2030 habrán terminado el puente."], ["", "", "durante + tiempo, para + fecha", "El mes que viene llevaré diez años trabajando aquí."]]}], "temas": ["going_to", "future_time_clauses", "future_probability", "future_perfect_continuous"], "focos": [null, null, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 3}, {"t": 0, "f": 3}, {"t": 1, "f": 3}, {"t": 1, "f": 1}, {"t": 1, "f": 1}, {"t": 1, "f": 0}, {"t": 1, "f": 2}, {"t": 1, "f": 2}, {"t": 1, "f": 2}, {"t": 1, "f": 2}, {"t": 1, "f": 2}, {"t": 1, "f": 2}, {"t": 1, "f": 5}, {"t": 1, "f": 5}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 1}, {"t": 2, "f": 1}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 2, "f": 2}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 2, "f": 4}, {"t": 2, "f": 4}, {"t": 3, "f": 0}, {"t": 3, "f": 0}, {"t": 3, "f": 0}, {"t": 3, "f": 1}, {"t": 3, "f": 1}, {"t": 3, "f": 1}, {"t": 3, "f": 1}, {"t": 3, "f": 2}, {"t": 3, "f": 2}, {"t": 3, "f": 2}, {"t": 3, "f": 2}, {"t": 3, "f": 2}, {"t": 3, "f": 2}, {"t": 3, "f": 2}, {"t": 0, "f": 1}, {"t": 1, "f": 1}, {"t": 1, "f": 1}, {"t": 1, "f": 1}, {"t": 1, "f": 1}, {"t": 1, "f": 5}, {"t": 1, "f": 5}, {"t": 1, "f": 5}, {"t": 1, "f": 5}, {"t": 1, "f": 5}, {"t": 1, "f": 5}, {"t": 1, "f": 5}, {"t": 1, "f": 5}, {"t": 3, "f": 0}, {"t": 3, "f": 0}, {"t": 3, "f": 0}, {"t": 3, "f": 0}, {"t": 2, "f": 1}, {"t": 2, "f": 1}, {"t": 0, "f": 2}, {"t": 3, "f": 0}, {"t": 3, "f": 0}]};
+const audio = new Audio("ep07.mp3");
+const cont = document.getElementById("texto");
+let indice = -1, sueltoActual = null;
+
+D.segmentos.forEach((s, i) => {
+  const d = document.createElement("div");
+  d.className = "seg"; d.dataset.i = i;
+  const q = document.createElement("div");
+  q.className = "quien";
+  q.textContent = D.voces[s.voz] ? D.voces[s.voz].nombre : s.voz;
+  q.style.color = "var(--" + (D.voces[s.voz] ? D.voces[s.voz].color : "suave") + ")";
+  const c = document.createElement("div"); c.className = "cuerpo";
+  const zh = document.createElement("div"); zh.className = "zh"; zh.textContent = s.texto;
+  c.append(zh);
+  if (s.py) { const py = document.createElement("div"); py.className = "py"; py.textContent = s.py; c.append(py); }
+  const es = document.createElement("div"); es.className = "es"; es.textContent = s.es;
+  c.append(es);
+  if (s.nuevo) { const e = document.createElement("div"); e.className = "extra nuevo"; e.textContent = "◆ " + s.nuevo; c.append(e); }
+  if (s.doc)   { const e = document.createElement("div"); e.className = "extra doc";   e.textContent = "▪ en tu documento: " + s.doc; c.append(e); }
+  d.append(q, c);
+  d.onclick = () => reproducirSuelto(i);
+  cont.append(d);
+});
+
+function fmt(t){ t=Math.max(0,t|0); return (t/60|0)+":"+String(t%60).padStart(2,"0"); }
+
+function marcar(i){
+  if (i === indice) return;
+  document.querySelectorAll(".seg.activo").forEach(n=>n.classList.remove("activo"));
+  indice = i;
+  const n = cont.children[i];
+  if (n){ n.classList.add("activo");
+    const r = n.getBoundingClientRect();
+    if (r.top < 90 || r.bottom > innerHeight-40) n.scrollIntoView({block:"center",behavior:"smooth"});
+  }
+  pintarVideo(i);
+}
+
+audio.addEventListener("timeupdate", () => {
+  const t = audio.currentTime;
+  const pct = (100*t/(audio.duration||1))+"%";
+  document.getElementById("progreso").style.width = pct;
+  document.getElementById("reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  if (document.body.classList.contains("video")){
+    document.getElementById("v-prog").style.width = pct;
+    document.getElementById("v-reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  }
+  const i = D.tiempos.findIndex(s => t >= s.inicio && t < s.fin);
+  if (i >= 0) marcar(i);
+});
+
+/* ================= modo vídeo =================
+   La misma línea de tiempo, puesta en pantalla como un explicativo: la frase
+   grande, su traducción debajo y la tabla que se está explicando al lado, con
+   la fila encendida. El foco viene calculado desde historia.py (D.focos). */
+let vFoco = "";
+function pintarTablaFoco(foco){
+  const caja = document.getElementById("v-tabla");
+  const clave = foco ? foco.t + ":" + foco.f : "";
+  if (clave === vFoco) return;
+  vFoco = clave;
+  caja.innerHTML = "";
+  if (!foco) return;
+  const t = (D.tablas || [])[foco.t];
+  if (!t) return;
+  const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+  const tb = document.createElement("table");
+  if (t.cabecera && t.cabecera.length){
+    const tr = document.createElement("tr");
+    t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+    tb.append(tr);
+  }
+  (t.filas || []).forEach((f, iF) => {
+    const tr = document.createElement("tr");
+    if (iF === foco.f) tr.className = "foco";
+    const fes = (t.filas_es || [])[iF] || [];
+    f.forEach((c, iC) => {
+      const td = document.createElement("td");
+      td.append(document.createTextNode(c));
+      if (fes[iC]){
+        const s = document.createElement("span");
+        s.className = "es"; s.textContent = fes[iC];
+        td.append(s);
+      }
+      tr.append(td);
+    });
+    tb.append(tr);
+  });
+  caja.append(tb);
+}
+
+function pintarVideo(i){
+  if (!document.body.classList.contains("video")) return;
+  const s = D.segmentos[i];
+  if (!s) return;
+  const v = D.voces[s.voz];
+  const q = document.getElementById("v-quien");
+  q.textContent = v ? v.nombre : s.voz;
+  q.style.color = "var(--" + (v ? v.color : "suave") + ")";
+  document.getElementById("v-texto").textContent = s.texto;
+  document.getElementById("v-es").textContent = s.es || "";
+  pintarTablaFoco((D.focos || [])[i]);
+}
+
+function abrirVideo(){
+  document.body.classList.add("video");
+  vFoco = "__";                       // fuerza el repintado de la tabla
+  pintarVideo(Math.max(0, indice));
+  if (audio.paused) audio.play().catch(()=>{});
+  sincroBotones();
+}
+function cerrarVideo(){ document.body.classList.remove("video"); }
+function sincroBotones(){
+  const txt = audio.paused ? "▶" : "⏸";
+  document.getElementById("v-play").textContent = txt;
+}
+
+document.getElementById("btn-video").onclick = abrirVideo;
+document.getElementById("v-salir").onclick = cerrarVideo;
+document.getElementById("v-play").onclick = () => {
+  if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
+};
+document.getElementById("v-atras").onclick  = () => { audio.currentTime -= 5; };
+document.getElementById("v-alante").onclick = () => { audio.currentTime += 5; };
+document.getElementById("v-barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+audio.addEventListener("play", sincroBotones);
+audio.addEventListener("pause", sincroBotones);
+audio.addEventListener("ended", () => { play.textContent = "▶ Escuchar"; });
+
+const play = document.getElementById("play");
+play.onclick = () => {
+  if (audio.paused){ audio.play(); play.textContent = "⏸ Pausa"; }
+  else { audio.pause(); play.textContent = "▶ Escuchar"; }
+};
+document.getElementById("barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+
+function reproducirSuelto(i){
+  audio.pause(); play.textContent = "▶ Escuchar";
+  if (sueltoActual) sueltoActual.pause();
+  sueltoActual = new Audio("audio/" + D.segmentos[i].archivo);
+  sueltoActual.playbackRate = audio.playbackRate;
+  sueltoActual.play().catch(()=>{});
+  marcar(i);
+}
+
+function alterna(id, clase){
+  const b = document.getElementById(id);
+  b.classList.add("on");
+  b.onclick = () => { document.body.classList.toggle(clase); b.classList.toggle("on"); };
+}
+if (D.segmentos.some(s => s.py)) alterna("btn-py","sin-py");
+else document.getElementById("btn-py").style.display = "none";
+alterna("btn-es","sin-es"); alterna("btn-extra","sin-extra");
+
+/* chuletas: tablas del guion, encima de la transcripción */
+const tablas = D.tablas || [];
+if (tablas.length) {
+  const zona = document.getElementById("tablas");
+  tablas.forEach(t => {
+    const caja = document.createElement("div"); caja.className = "tabla";
+    const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+    const tb = document.createElement("table");
+    if (t.cabecera && t.cabecera.length) {
+      const tr = document.createElement("tr");
+      t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+      tb.append(tr);
+    }
+    /* filas_es: la traducción celda a celda, con la misma forma que filas.
+       Va con clase "es", así que el botón Español la enseña y la esconde
+       igual que las traducciones de la transcripción. */
+    (t.filas || []).forEach((f, iF) => {
+      const tr = document.createElement("tr");
+      const fes = (t.filas_es || [])[iF] || [];
+      f.forEach((c, iC) => {
+        const td = document.createElement("td");
+        td.append(document.createTextNode(c));
+        if (fes[iC]) {
+          td.append(document.createElement("br"));
+          const s = document.createElement("span");
+          s.className = "es"; s.textContent = fes[iC];
+          td.append(s);
+        }
+        tr.append(td);
+      });
+      tb.append(tr);
+    });
+    caja.append(tb);
+    if (t.nota) { const n = document.createElement("p"); n.className = "nota"; n.textContent = t.nota; caja.append(n); }
+    zona.append(caja);
+  });
+  alterna("btn-tablas","sin-tablas");
+} else document.getElementById("btn-tablas").style.display = "none";
+
+/* cierra el círculo: del episodio a las preguntas de sus propios temas */
+if (D.temas && D.temas.length){
+  const a = document.createElement("a");
+  a.href = "../../../examen/bachillerato.html?temas=" + D.temas.join(",");
+  const b = document.createElement("b"); b.textContent = "📝 Practicar este episodio";
+  const s2 = document.createElement("small");
+  s2.textContent = "Las preguntas de los " + D.temas.length + " temas que acabas de oír, con corrección al instante.";
+  a.append(b, s2);
+  document.getElementById("practicar").append(a);
+}
+
+/* velocidad: rota 1 → 1,25 → 1,5 → 2 → 0,8; se recuerda entre episodios */
+const VELOCIDADES = [1, 1.25, 1.5, 2, 0.8];
+const btnVel = document.getElementById("btn-vel");
+function ponerVelocidad(v){
+  audio.playbackRate = v;
+  if (sueltoActual) sueltoActual.playbackRate = v;
+  btnVel.textContent = String(v).replace(".", ",") + "×";
+  btnVel.classList.toggle("on", v !== 1);
+  document.getElementById("v-vel").textContent = btnVel.textContent;
+  try{ localStorage.setItem("vastoria_velocidad", String(v)); }catch(e){}
+}
+function rotarVelocidad(){
+  const i = VELOCIDADES.indexOf(audio.playbackRate);
+  ponerVelocidad(VELOCIDADES[(i + 1) % VELOCIDADES.length]);
+}
+btnVel.onclick = rotarVelocidad;
+document.getElementById("v-vel").onclick = rotarVelocidad;
+try{
+  const guardada = parseFloat(localStorage.getItem("vastoria_velocidad"));
+  if (VELOCIDADES.includes(guardada)) ponerVelocidad(guardada);
+}catch(e){}
+
+addEventListener("keydown", e => {
+  if (e.code === "Space"){ e.preventDefault(); play.click(); }
+  if (e.key === "ArrowRight") audio.currentTime += 5;
+  if (e.key === "ArrowLeft")  audio.currentTime -= 5;
+  if (e.key === "Escape") cerrarVideo();
+  if (e.key === "v" || e.key === "V"){
+    document.body.classList.contains("video") ? cerrarVideo() : abrirVideo();
+  }
+});
+</script>
+</body>
+</html>

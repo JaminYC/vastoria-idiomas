@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English for the Exam · Inglés para el examen · Present perfect in depth</title>
+<style>
+ :root{--bg:#f6f7f9;--panel:#fff;--texto:#1c2833;--suave:#5D6D7E;--borde:#e2e6ea;
+       --marca:#1A5276;--resalte:#fff3cd;
+       --azul:#1A5276;--verde:#1E8449;--naranja:#D35400;--morado:#6C3483;
+       --celeste:#2E86C1;--dorado:#B7950B;}
+ @media (prefers-color-scheme:dark){
+  :root{--bg:#14181d;--panel:#1c2229;--texto:#e8ecef;--suave:#9aa7b4;--borde:#2b333c;
+        --marca:#5dade2;--resalte:#3d3a1f;
+        --azul:#5dade2;--verde:#52be80;--naranja:#e59866;--morado:#bb8fce;
+        --celeste:#5dade2;--dorado:#d4ac0d;}}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--texto);
+      font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55}
+ header{position:sticky;top:0;z-index:20;background:var(--panel);
+        border-bottom:1px solid var(--borde);padding:.7rem 1rem;
+        box-shadow:0 1px 8px rgba(0,0,0,.06)}
+ .fila{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;
+       max-width:820px;margin:0 auto}
+ h1{font-size:1rem;margin:0;color:var(--marca);white-space:nowrap}
+ h1 small{color:var(--suave);font-weight:400}
+ button{border:1px solid var(--borde);background:var(--bg);color:var(--texto);
+        border-radius:8px;padding:.4rem .7rem;cursor:pointer;font:inherit;font-size:.85rem}
+ button:hover{border-color:var(--marca);color:var(--marca)}
+ button.on{background:var(--marca);color:#fff;border-color:var(--marca)}
+ #barra{flex:1 1 8rem;height:6px;background:var(--borde);border-radius:3px;
+        cursor:pointer;min-width:6rem;position:relative}
+ #progreso{height:100%;width:0;background:var(--marca);border-radius:3px}
+ #reloj{font-size:.8rem;color:var(--suave);font-variant-numeric:tabular-nums}
+ main{max-width:820px;margin:0 auto;padding:1rem}
+ .ficha{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:1rem;margin-bottom:1.2rem}
+ .ficha h2{margin:.2rem 0 .4rem;font-size:1.3rem;color:var(--marca)}
+ #practicar a{display:block;text-decoration:none;background:var(--panel);
+   border:1px solid var(--borde);border-left:4px solid var(--verde);border-radius:12px;
+   padding:.9rem 1.1rem;margin:1.4rem 0 .4rem;color:var(--texto)}
+ #practicar a:hover{border-color:var(--verde)}
+ #practicar b{color:var(--verde);display:block;font-size:1.05rem}
+ #practicar small{color:var(--suave)}
+ .ficha p{margin:.3rem 0;color:var(--suave);font-size:.9rem}
+ .seg{display:flex;gap:.7rem;padding:.55rem .7rem;border-radius:8px;cursor:pointer}
+ .seg:hover{background:rgba(127,127,127,.08)}
+ .seg.activo{background:var(--resalte)}
+ .quien{flex:0 0 5.5rem;font-size:.72rem;text-transform:uppercase;
+        letter-spacing:.03em;padding-top:.35rem;color:var(--suave)}
+ .cuerpo{flex:1;min-width:0}
+ .zh{font-size:1.25rem}
+ .py{font-size:.85rem;color:var(--naranja)}
+ .es{font-size:.88rem;color:var(--suave);font-style:italic}
+ .extra{font-size:.78rem;margin-top:.15rem}
+ .nuevo{color:var(--verde)}
+ .doc{color:var(--morado)}
+ body.sin-py .py{display:none}
+ body.sin-es .es{display:none}
+ body.sin-extra .extra{display:none}
+ body.sin-tablas #tablas{display:none}
+ /* ---------- chuletas ---------- */
+ #tablas{margin-bottom:1.2rem}
+ .tabla{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:.8rem 1rem;margin-bottom:.8rem;overflow-x:auto}
+ .tabla h3{margin:0 0 .5rem;font-size:1rem;color:var(--marca)}
+ .tabla table{border-collapse:collapse;width:100%;font-size:.9rem}
+ .tabla th,.tabla td{text-align:left;padding:.35rem .6rem;border-bottom:1px solid var(--borde);
+        vertical-align:top}
+ .tabla th{color:var(--suave);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+ .tabla td:first-child{font-weight:600;white-space:nowrap}
+ .tabla td .es{display:block;margin-top:.15rem}
+ .tabla tr:last-child td{border-bottom:none}
+ .tabla .nota{color:var(--suave);font-size:.82rem;margin:.5rem 0 0;font-style:italic}
+ /* ---------- modo vídeo ---------- */
+ #video{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;
+        flex-direction:column;padding:1.2rem clamp(1rem,4vw,3rem)}
+ body.video #video{display:flex}
+ body.video{overflow:hidden}
+ #v-cab{display:flex;align-items:center;gap:.8rem;color:var(--suave);font-size:.85rem}
+ #v-barra{flex:1;height:6px;background:var(--panel);border-radius:3px;cursor:pointer;overflow:hidden}
+ #v-prog{height:100%;width:0;background:var(--marca)}
+ #v-centro{flex:1;display:flex;flex-direction:column;justify-content:center;
+           align-items:center;gap:1rem;text-align:center;min-height:0;overflow-y:auto}
+ #v-quien{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+ #v-texto{font-size:clamp(1.5rem,3.6vw,2.9rem);line-height:1.3;font-weight:600;max-width:22ch}
+ #v-es{font-size:clamp(1rem,1.7vw,1.35rem);color:var(--suave);font-style:italic;max-width:30ch}
+ #v-tabla{width:100%;max-width:960px;margin-top:.4rem}
+ #v-tabla h3{margin:0 0 .4rem;font-size:.9rem;color:var(--marca)}
+ #v-tabla table{border-collapse:collapse;width:100%;font-size:clamp(.72rem,1.1vw,.95rem)}
+ #v-tabla th,#v-tabla td{padding:.3rem .5rem;border-bottom:1px solid var(--borde);
+        text-align:left;vertical-align:top;opacity:.42}
+ #v-tabla th{font-size:.72rem;text-transform:uppercase;color:var(--suave);opacity:.6}
+ #v-tabla tr.foco td{opacity:1;background:var(--resalte)}
+ #v-tabla td .es{display:block;font-size:.88em}
+ #v-pie{display:flex;align-items:center;justify-content:center;gap:.6rem;padding-top:.8rem}
+ #v-pie button{font-size:1rem;padding:.45rem .9rem}
+ #v-salir{margin-left:auto}
+ @media(max-width:700px){ #v-texto{max-width:100%} #v-tabla{display:none} }
+ footer{color:var(--suave);font-size:.8rem;text-align:center;padding:2rem 1rem}
+ kbd{background:var(--panel);border:1px solid var(--borde);border-radius:4px;padding:0 .3rem}
+</style>
+</head>
+<body>
+<header>
+ <div class="fila">
+  <h1>English for the Exam · Inglés para el examen <small>· ep. 6</small></h1>
+  <button id="play">▶ Escuchar</button>
+  <div id="barra"><div id="progreso"></div></div>
+  <span id="reloj">0:00</span>
+  <button id="btn-py">Romanización</button>
+  <button id="btn-es">Español</button>
+  <button id="btn-extra">Notas</button>
+  <button id="btn-tablas">📋 Tablas</button>
+  <button id="btn-video">🎬 Ver como vídeo</button>
+  <button id="btn-vel" title="Velocidad: 1× · 1,25× · 1,5× · 2× · 0,8×">1×</button>
+ </div>
+</header>
+
+<div id="video">
+ <div id="v-cab">
+  <b>ep. 6</b>
+  <span id="v-titulo">El present perfect a fondo</span>
+  <div id="v-barra"><div id="v-prog"></div></div>
+  <span id="v-reloj">0:00</span>
+ </div>
+ <div id="v-centro">
+  <div id="v-quien"></div>
+  <div id="v-texto"></div>
+  <div id="v-es"></div>
+  <div id="v-tabla"></div>
+ </div>
+ <div id="v-pie">
+  <button id="v-atras" title="Atrás 5 s">⏪</button>
+  <button id="v-play">▶</button>
+  <button id="v-alante" title="Adelante 5 s">⏩</button>
+  <button id="v-vel" title="Velocidad">1×</button>
+  <button id="v-salir">✕ Salir</button>
+ </div>
+</div>
+<main>
+ <div class="ficha">
+  <h2>Present perfect in depth · El present perfect a fondo</h2>
+  <p>nivel B1-B2 · 81 frases · 7:22</p>
+  <p>El tiempo que más falla el hispanohablante. Sus tres usos, los adverbios just / already / yet / for / since y dónde van, been vs. gone, el contraste con el past simple y con el present perfect continuous, y los participios irregulares que más salen. Práctica con pausas. Cubre 'Present Perfect', 'Present perfect with just, already, yet, for and since', 'PP simple vs. continuous' y 'PP vs. past simple'.</p>
+  <p style="color:var(--morado)">Morado = frase que ya viene en tu documento de vocabulario ·
+     <span style="color:var(--verde)">verde = palabra nueva</span></p>
+ </div>
+ <div id="tablas"></div>
+ <div id="texto"></div>
+ <div id="practicar"></div>
+ <footer>
+  Clic en cualquier frase para oírla suelta · <kbd>espacio</kbd> reproduce o pausa · <kbd>←</kbd> <kbd>→</kbd> saltan 5 s · el botón de velocidad rota 1×, 1,25×, 1,5×, 2×, 0,8×<br>
+  VASTORIA — voces de Microsoft (edge-tts): en-US-AndrewMultilingual, en-US-Ava, es-PE-Camila
+ </footer>
+</main>
+<script>
+const D = {"segmentos": [{"voz": "profesor", "texto": "Inglés para el examen, episodio seis: el present perfect a fondo.", "es": "", "archivo": "001.mp3"}, {"voz": "profesor", "texto": "Es el tiempo que más falla el hispanohablante, y por una razón concreta: en español el pretérito perfecto y el pasado simple se reparten por regiones y por costumbre. En inglés se reparten por una regla. Hoy vas a tenerla clara.", "es": "", "archivo": "002.mp3"}, {"voz": "profesor", "texto": "La forma: have o has más participio. Con los verbos regulares el participio es igual al pasado, con ed. Con los irregulares hay que saberlo.", "es": "", "archivo": "003.mp3"}, {"voz": "ava", "texto": "Go, went, gone. See, saw, seen. Eat, ate, eaten. Write, wrote, written. Take, took, taken. Do, did, done. Be, was, been.", "es": "Los participios que más salen: gone, seen, eaten, written, taken, done, been.", "archivo": "004.mp3"}, {"voz": "profesor", "texto": "Y el error número uno: usar el pasado en lugar del participio.", "es": "", "archivo": "005.mp3"}, {"voz": "ava", "texto": "I have saw him.", "es": "✗ saw es pasado, no participio", "archivo": "006.mp3"}, {"voz": "profesor", "texto": "Mal. Correcto:", "es": "", "archivo": "007.mp3"}, {"voz": "ava", "texto": "I have seen him.", "es": "Lo he visto.", "archivo": "008.mp3"}, {"voz": "profesor", "texto": "Tres usos. Uso uno: experiencias de la vida, cuando no importa cuándo. Las señales son ever y never.", "es": "", "archivo": "009.mp3"}, {"voz": "ava", "texto": "Have you ever been to Cusco?", "es": "¿Has estado alguna vez en Cusco?", "archivo": "010.mp3"}, {"voz": "ava", "texto": "I have never eaten sushi.", "es": "Nunca he comido sushi.", "archivo": "011.mp3"}, {"voz": "profesor", "texto": "Uso dos: algo que empezó en el pasado y sigue ahora. Señales: since, for, how long.", "es": "", "archivo": "012.mp3"}, {"voz": "ava", "texto": "She has lived here since 2015.", "es": "Vive aquí desde 2015.", "archivo": "013.mp3"}, {"voz": "ava", "texto": "I have known him for ten years.", "es": "Lo conozco desde hace diez años.", "archivo": "014.mp3"}, {"voz": "profesor", "texto": "Fíjate: en español decimos vive, lo conozco, en presente. El inglés usa present perfect porque la acción tiene un pasado y un presente a la vez.", "es": "", "archivo": "015.mp3"}, {"voz": "profesor", "texto": "Uso tres: algo reciente con efecto ahora. Señales: just, already, yet.", "es": "", "archivo": "016.mp3"}, {"voz": "ava", "texto": "I have lost my keys. I can't open the door.", "es": "He perdido las llaves. No puedo abrir la puerta.", "archivo": "017.mp3"}, {"voz": "profesor", "texto": "La pérdida fue antes, pero el problema es ahora. Eso es lo que expresa el present perfect: el pasado que todavía pesa.", "es": "", "archivo": "018.mp3"}, {"voz": "profesor", "texto": "Los adverbios y su sitio. Just, hace un momento, y already, ya: van entre have y el participio.", "es": "", "archivo": "019.mp3"}, {"voz": "ava", "texto": "I have just finished. I have already seen that film.", "es": "Acabo de terminar. Ya he visto esa película.", "archivo": "020.mp3"}, {"voz": "profesor", "texto": "Yet va al final, y solo en preguntas y negativas.", "es": "", "archivo": "021.mp3"}, {"voz": "ava", "texto": "Have you finished yet? No, I haven't finished yet.", "es": "¿Ya terminaste? No, todavía no he terminado.", "archivo": "022.mp3"}, {"voz": "profesor", "texto": "For más un periodo: durante. Since más un punto: desde.", "es": "", "archivo": "023.mp3"}, {"voz": "ava", "texto": "For five years. For a long time. Since 2015. Since Monday. Since I was a child.", "es": "durante cinco años · durante mucho tiempo · desde 2015 · desde el lunes · desde que era niño", "archivo": "024.mp3"}, {"voz": "profesor", "texto": "Truco: si puedes poner un número de tiempo, es for. Si es una fecha o un momento, es since.", "es": "", "archivo": "025.mp3"}, {"voz": "profesor", "texto": "Been y gone. Los dos son participios de ir, pero no significan lo mismo.", "es": "", "archivo": "026.mp3"}, {"voz": "ava", "texto": "She has gone to Cusco.", "es": "Se ha ido a Cusco (y sigue allí).", "archivo": "027.mp3"}, {"voz": "profesor", "texto": "Has gone: se fue y sigue allí. No está aquí.", "es": "", "archivo": "028.mp3"}, {"voz": "ava", "texto": "She has been to Cusco twice.", "es": "Ha estado en Cusco dos veces (y volvió).", "archivo": "029.mp3"}, {"voz": "profesor", "texto": "Has been: fue y volvió. Es la que usas para experiencias.", "es": "", "archivo": "030.mp3"}, {"voz": "profesor", "texto": "Ahora el contraste que decide el examen: present perfect o past simple. La pregunta es una sola: ¿el tiempo está cerrado?", "es": "", "archivo": "031.mp3"}, {"voz": "profesor", "texto": "Si hay una fecha, un yesterday, un last week, un ago: tiempo cerrado, past simple.", "es": "", "archivo": "032.mp3"}, {"voz": "ava", "texto": "I went to Arequipa in 2019. We tried that restaurant last Friday.", "es": "Fui a Arequipa en 2019. Probamos ese restaurante el viernes pasado.", "archivo": "033.mp3"}, {"voz": "profesor", "texto": "Si el tiempo sigue abierto, como today o this week, o no se dice cuándo: present perfect.", "es": "", "archivo": "034.mp3"}, {"voz": "ava", "texto": "Have you seen the news today? I have visited Arequipa three times.", "es": "¿Has visto las noticias hoy? He visitado Arequipa tres veces.", "archivo": "035.mp3"}, {"voz": "profesor", "texto": "Tres trampas clásicas. Una: una persona que murió vive en un tiempo cerrado.", "es": "", "archivo": "036.mp3"}, {"voz": "ava", "texto": "Shakespeare wrote many plays.", "es": "Shakespeare escribió muchas obras. Nunca has written.", "archivo": "037.mp3"}, {"voz": "profesor", "texto": "Dos: la pregunta general va en present perfect, pero al dar la fecha se cambia a past simple.", "es": "", "archivo": "038.mp3"}, {"voz": "ava", "texto": "Have you ever been to Spain? Yes, I went there in 2022.", "es": "¿Has estado en España? Sí, fui en 2022.", "archivo": "039.mp3"}, {"voz": "profesor", "texto": "Tres: when siempre pide past simple, porque pregunta por un momento concreto.", "es": "", "archivo": "040.mp3"}, {"voz": "ava", "texto": "When did you arrive?", "es": "¿Cuándo llegaste? Nunca when have you arrived.", "archivo": "041.mp3"}, {"voz": "profesor", "texto": "Último contraste: simple o continuo. El simple mira el resultado o una cantidad terminada.", "es": "", "archivo": "042.mp3"}, {"voz": "ava", "texto": "I have read this book. She has written three emails this morning.", "es": "He leído este libro. Ha escrito tres correos esta mañana.", "archivo": "043.mp3"}, {"voz": "profesor", "texto": "El continuo, have been más i n g, mira la duración, o una actividad reciente que dejó huella.", "es": "", "archivo": "044.mp3"}, {"voz": "ava", "texto": "I have been reading for two hours. You're sweating! Have you been running?", "es": "Llevo dos horas leyendo. ¡Estás sudando! ¿Has estado corriendo?", "archivo": "045.mp3"}, {"voz": "profesor", "texto": "Y los verbos de estado, know, like, want, have de posesión, nunca van en continuo.", "es": "", "archivo": "046.mp3"}, {"voz": "ava", "texto": "I have known him for years.", "es": "Lo conozco desde hace años. Nunca have been knowing.", "archivo": "047.mp3"}, {"voz": "profesor", "texto": "Practica. Ava dice la frase con el verbo en infinitivo. Tú eliges present perfect o past simple, y luego oyes la solución.", "es": "", "archivo": "048.mp3"}, {"voz": "ava", "texto": "I… go to Arequipa in 2019.", "es": "→ ¿present perfect o past simple?", "pausa": 3, "archivo": "049.mp3"}, {"voz": "ava", "texto": "I went to Arequipa in 2019.", "es": "Fui a Arequipa en 2019.", "archivo": "050.mp3"}, {"voz": "profesor", "texto": "Fecha concreta: past simple.", "es": "", "archivo": "051.mp3"}, {"voz": "ava", "texto": "I… lose my keys. I can't open the door.", "es": "→ ¿present perfect o past simple?", "pausa": 3, "archivo": "052.mp3"}, {"voz": "ava", "texto": "I have lost my keys. I can't open the door.", "es": "He perdido las llaves. No puedo abrir la puerta.", "archivo": "053.mp3"}, {"voz": "profesor", "texto": "Consecuencia presente: present perfect.", "es": "", "archivo": "054.mp3"}, {"voz": "ava", "texto": "She… live in Lima since 2015.", "es": "→ ¿present perfect o past simple?", "pausa": 3, "archivo": "055.mp3"}, {"voz": "ava", "texto": "She has lived in Lima since 2015.", "es": "Vive en Lima desde 2015.", "archivo": "056.mp3"}, {"voz": "profesor", "texto": "Since y sigue viviendo: present perfect.", "es": "", "archivo": "057.mp3"}, {"voz": "ava", "texto": "Shakespeare… write many plays.", "es": "→ ¿present perfect o past simple?", "pausa": 3, "archivo": "058.mp3"}, {"voz": "ava", "texto": "Shakespeare wrote many plays.", "es": "Shakespeare escribió muchas obras.", "archivo": "059.mp3"}, {"voz": "profesor", "texto": "Persona muerta, tiempo cerrado: past simple.", "es": "", "archivo": "060.mp3"}, {"voz": "ava", "texto": "… you ever… eat sushi?", "es": "→ ¿present perfect o past simple?", "pausa": 3, "archivo": "061.mp3"}, {"voz": "ava", "texto": "Have you ever eaten sushi?", "es": "¿Alguna vez has comido sushi?", "archivo": "062.mp3"}, {"voz": "profesor", "texto": "Ever, experiencia: present perfect con participio eaten.", "es": "", "archivo": "063.mp3"}, {"voz": "ava", "texto": "When… you… arrive?", "es": "→ ¿present perfect o past simple?", "pausa": 3, "archivo": "064.mp3"}, {"voz": "ava", "texto": "When did you arrive?", "es": "¿Cuándo llegaste?", "archivo": "065.mp3"}, {"voz": "profesor", "texto": "When pregunta por un momento: past simple.", "es": "", "archivo": "066.mp3"}, {"voz": "ava", "texto": "I have… finish. Give me a second. Hace un momento.", "es": "→ ¿just, already o yet?", "pausa": 3, "archivo": "067.mp3"}, {"voz": "ava", "texto": "I have just finished. Give me a second.", "es": "Acabo de terminar. Dame un segundo.", "archivo": "068.mp3"}, {"voz": "profesor", "texto": "Hace un momento: just, entre have y el participio.", "es": "", "archivo": "069.mp3"}, {"voz": "ava", "texto": "Have you done your homework…? Ya, todavía.", "es": "→ ¿just, already o yet?", "pausa": 3, "archivo": "070.mp3"}, {"voz": "ava", "texto": "Have you done your homework yet?", "es": "¿Ya hiciste la tarea?", "archivo": "071.mp3"}, {"voz": "profesor", "texto": "Pregunta: yet, al final.", "es": "", "archivo": "072.mp3"}, {"voz": "ava", "texto": "We have known each other… 2010.", "es": "→ ¿for o since?", "pausa": 3, "archivo": "073.mp3"}, {"voz": "ava", "texto": "We have known each other since 2010.", "es": "Nos conocemos desde 2010.", "archivo": "074.mp3"}, {"voz": "profesor", "texto": "Un punto en el tiempo: since.", "es": "", "archivo": "075.mp3"}, {"voz": "ava", "texto": "You're sweating! Have you… run?", "es": "→ ¿simple o continuo?", "pausa": 3, "archivo": "076.mp3"}, {"voz": "ava", "texto": "You're sweating! Have you been running?", "es": "¡Estás sudando! ¿Has estado corriendo?", "archivo": "077.mp3"}, {"voz": "profesor", "texto": "Actividad reciente con evidencia: continuo.", "es": "", "archivo": "078.mp3"}, {"voz": "profesor", "texto": "Resumen. Present perfect: experiencia, algo que sigue, o algo reciente que pesa ahora. Past simple: tiempo cerrado, fecha, when, personas que ya no están.", "es": "", "archivo": "079.mp3"}, {"voz": "profesor", "texto": "Just y already en medio; yet al final. For duración, since punto. Been volvió, gone no. Y el participio, nunca el pasado.", "es": "", "archivo": "080.mp3"}, {"voz": "profesor", "texto": "En el próximo episodio: el futuro. Will, going to, el presente continuo como futuro, y las oraciones con when, unless y as soon as. Nos vemos.", "es": "", "archivo": "081.mp3"}], "voces": {"profesor": {"nombre": "Profesor", "edge": "en-US-AndrewMultilingualNeural", "color": "azul", "edge_es": "en-US-AndrewMultilingualNeural"}, "ava": {"nombre": "Ava", "edge": "en-US-AvaNeural", "color": "verde", "edge_es": "es-PE-CamilaNeural"}}, "tiempos": [{"inicio": 0.0, "fin": 4.896}, {"inicio": 5.4, "fin": 19.44}, {"inicio": 19.944, "fin": 29.664}, {"inicio": 30.168, "fin": 42.36}, {"inicio": 42.864, "fin": 47.016}, {"inicio": 47.52, "fin": 49.392}, {"inicio": 49.896, "fin": 51.768}, {"inicio": 52.272, "fin": 54.144}, {"inicio": 54.648, "fin": 62.376}, {"inicio": 62.88, "fin": 64.752}, {"inicio": 65.256, "fin": 67.32}, {"inicio": 67.824, "fin": 74.16}, {"inicio": 74.664, "fin": 77.592}, {"inicio": 78.096, "fin": 80.328}, {"inicio": 80.832, "fin": 91.464}, {"inicio": 91.968, "fin": 97.392}, {"inicio": 97.896, "fin": 101.424}, {"inicio": 101.928, "fin": 109.56}, {"inicio": 110.064, "fin": 117.768}, {"inicio": 118.272, "fin": 122.016}, {"inicio": 122.52, "fin": 126.192}, {"inicio": 126.696, "fin": 130.272}, {"inicio": 130.776, "fin": 135.624}, {"inicio": 136.128, "fin": 144.144}, {"inicio": 144.648, "fin": 151.248}, {"inicio": 151.752, "fin": 157.008}, {"inicio": 157.512, "fin": 159.384}, {"inicio": 159.888, "fin": 163.584}, {"inicio": 164.088, "fin": 166.152}, {"inicio": 166.656, "fin": 171.048}, {"inicio": 171.552, "fin": 179.208}, {"inicio": 179.712, "fin": 186.432}, {"inicio": 186.936, "fin": 192.384}, {"inicio": 192.888, "fin": 199.152}, {"inicio": 199.656, "fin": 203.784}, {"inicio": 204.288, "fin": 210.048}, {"inicio": 210.552, "fin": 212.832}, {"inicio": 213.336, "fin": 219.672}, {"inicio": 220.176, "fin": 224.184}, {"inicio": 224.688, "fin": 229.896}, {"inicio": 230.4, "fin": 232.272}, {"inicio": 232.776, "fin": 239.064}, {"inicio": 239.568, "fin": 243.576}, {"inicio": 244.08, "fin": 251.28}, {"inicio": 251.784, "fin": 256.32}, {"inicio": 256.824, "fin": 263.64}, {"inicio": 264.144, "fin": 266.184}, {"inicio": 266.688, "fin": 275.136}, {"inicio": 275.64, "fin": 279.384}, {"inicio": 282.912, "fin": 286.08}, {"inicio": 286.584, "fin": 289.296}, {"inicio": 289.8, "fin": 293.328}, {"inicio": 296.856, "fin": 300.384}, {"inicio": 300.888, "fin": 303.888}, {"inicio": 304.392, "fin": 307.296}, {"inicio": 310.824, "fin": 313.944}, {"inicio": 314.448, "fin": 317.64}, {"inicio": 318.144, "fin": 320.592}, {"inicio": 324.12, "fin": 326.4}, {"inicio": 326.904, "fin": 330.552}, {"inicio": 331.056, "fin": 332.928}, {"inicio": 336.456, "fin": 338.328}, {"inicio": 338.832, "fin": 343.2}, {"inicio": 343.704, "fin": 345.672}, {"inicio": 349.2, "fin": 351.072}, {"inicio": 351.576, "fin": 354.384}, {"inicio": 354.888, "fin": 359.472}, {"inicio": 363.0, "fin": 366.024}, {"inicio": 366.528, "fin": 370.368}, {"inicio": 370.872, "fin": 374.112}, {"inicio": 377.64, "fin": 379.512}, {"inicio": 380.016, "fin": 382.68}, {"inicio": 383.184, "fin": 386.064}, {"inicio": 389.592, "fin": 392.232}, {"inicio": 392.736, "fin": 395.112}, {"inicio": 395.616, "fin": 397.968}, {"inicio": 401.496, "fin": 403.92}, {"inicio": 404.424, "fin": 407.544}, {"inicio": 408.048, "fin": 420.48}, {"inicio": 420.984, "fin": 430.272}, {"inicio": 430.776, "fin": 442.176}], "tablas": [{"titulo": "Los tres usos del present perfect (have / has + participio)", "cabecera": ["Uso", "Señales", "Ejemplo"], "filas": [["Experiencia de vida (cuándo no importa)", "ever · never · before · twice", "Have you ever been to Cusco? · I have never eaten sushi."], ["Empezó en el pasado y sigue", "since + punto · for + duración · how long", "She has lived here since 2015. · I have known him for years."], ["Pasado reciente con efecto ahora", "just · already · yet · recently", "I have just finished. · I have lost my keys (y no las tengo)."]]}, {"titulo": "Los adverbios y dónde van", "cabecera": ["Adverbio", "Significa", "Posición", "Ejemplo"], "filas": [["just", "hace un momento", "entre have y el participio", "I have just finished."], ["already", "ya (afirmativa)", "entre have y el participio", "I have already seen it."], ["yet", "ya / todavía (pregunta y negativa)", "al final", "Have you finished yet? · I haven't finished yet."], ["for", "durante (un periodo)", "for five years · for a long time", "She has lived here for five years."], ["since", "desde (un punto)", "since 2015 · since Monday · since I was a child", "She has lived here since 2015."], ["ever / never", "alguna vez / nunca", "ever en preguntas; never entre have y pp", "Have you ever…? · I have never…"]]}, {"titulo": "Present perfect vs. past simple", "cabecera": ["Present perfect", "Past simple"], "filas": [["Tiempo abierto o sin decir cuándo", "Tiempo cerrado o fecha concreta"], ["today · this week · ever · since · for · just · yet", "yesterday · last week · …ago · in 2019 · when I was…"], ["I have lost my keys (y sigo sin ellas).", "I lost my keys yesterday (y quizá ya las encontré)."], ["Have you seen the news today?", "Did you see the news yesterday?"], ["Personas vivas: Ana has written three books.", "Personas muertas: Shakespeare wrote many plays."], ["Pregunta general: Have you ever been to Spain?", "Al dar la fecha se cambia: Yes, I went there in 2022."], ["—", "Con when siempre: When did you arrive?"]]}, {"titulo": "Simple vs. continuo · been vs. gone · participios que más salen", "cabecera": ["Contraste", "Ejemplo"], "filas": [["Simple = resultado / cantidad terminada", "I have read this book. · She has written three emails."], ["Continuo (have been + -ing) = duración / actividad reciente con evidencia", "I have been reading for two hours. · You're sweating: have you been running?"], ["Verbos de estado: nunca continuo", "I have known him for years (no have been knowing)."], ["has gone to = se fue y sigue allí", "She has gone to Cusco (no está aquí)."], ["has been to = fue y volvió", "She has been to Cusco twice."], ["Participios irregulares", "go–went–gone · see–saw–seen · eat–ate–eaten · write–wrote–written · take–took–taken · do–did–done · be–was–been · have–had–had · give–gave–given · know–knew–known"]]}], "temas": ["present_perfect", "present_perfect_adverbs", "pp_simple_vs_continuous", "present_perfect_vs_past"], "focos": [null, null, null, {"t": 3, "f": 5}, {"t": 3, "f": 5}, {"t": 3, "f": 5}, {"t": 3, "f": 5}, {"t": 3, "f": 5}, {"t": 3, "f": 5}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 1, "f": 0}, {"t": 0, "f": 2}, {"t": 1, "f": 2}, {"t": 1, "f": 2}, {"t": 1, "f": 2}, {"t": 1, "f": 4}, {"t": 1, "f": 4}, {"t": 1, "f": 4}, {"t": 1, "f": 4}, {"t": 1, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 2, "f": 1}, {"t": 2, "f": 1}, {"t": 2, "f": 1}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 1, "f": 5}, {"t": 1, "f": 5}, {"t": 1, "f": 5}, {"t": 1, "f": 5}, {"t": 3, "f": 0}, {"t": 3, "f": 0}, {"t": 3, "f": 1}, {"t": 3, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 1, "f": 4}, {"t": 1, "f": 4}, {"t": 1, "f": 4}, {"t": 1, "f": 4}, {"t": 1, "f": 4}, {"t": 1, "f": 4}, {"t": 1, "f": 4}, {"t": 1, "f": 5}, {"t": 1, "f": 5}, {"t": 1, "f": 5}, {"t": 1, "f": 5}, {"t": 1, "f": 5}, {"t": 1, "f": 0}, {"t": 0, "f": 2}, {"t": 1, "f": 0}, {"t": 1, "f": 0}, {"t": 1, "f": 0}, {"t": 1, "f": 2}, {"t": 1, "f": 2}, {"t": 1, "f": 2}, {"t": 1, "f": 2}, {"t": 1, "f": 2}, {"t": 3, "f": 1}, {"t": 3, "f": 1}, {"t": 3, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}]};
+const audio = new Audio("ep06.mp3");
+const cont = document.getElementById("texto");
+let indice = -1, sueltoActual = null;
+
+D.segmentos.forEach((s, i) => {
+  const d = document.createElement("div");
+  d.className = "seg"; d.dataset.i = i;
+  const q = document.createElement("div");
+  q.className = "quien";
+  q.textContent = D.voces[s.voz] ? D.voces[s.voz].nombre : s.voz;
+  q.style.color = "var(--" + (D.voces[s.voz] ? D.voces[s.voz].color : "suave") + ")";
+  const c = document.createElement("div"); c.className = "cuerpo";
+  const zh = document.createElement("div"); zh.className = "zh"; zh.textContent = s.texto;
+  c.append(zh);
+  if (s.py) { const py = document.createElement("div"); py.className = "py"; py.textContent = s.py; c.append(py); }
+  const es = document.createElement("div"); es.className = "es"; es.textContent = s.es;
+  c.append(es);
+  if (s.nuevo) { const e = document.createElement("div"); e.className = "extra nuevo"; e.textContent = "◆ " + s.nuevo; c.append(e); }
+  if (s.doc)   { const e = document.createElement("div"); e.className = "extra doc";   e.textContent = "▪ en tu documento: " + s.doc; c.append(e); }
+  d.append(q, c);
+  d.onclick = () => reproducirSuelto(i);
+  cont.append(d);
+});
+
+function fmt(t){ t=Math.max(0,t|0); return (t/60|0)+":"+String(t%60).padStart(2,"0"); }
+
+function marcar(i){
+  if (i === indice) return;
+  document.querySelectorAll(".seg.activo").forEach(n=>n.classList.remove("activo"));
+  indice = i;
+  const n = cont.children[i];
+  if (n){ n.classList.add("activo");
+    const r = n.getBoundingClientRect();
+    if (r.top < 90 || r.bottom > innerHeight-40) n.scrollIntoView({block:"center",behavior:"smooth"});
+  }
+  pintarVideo(i);
+}
+
+audio.addEventListener("timeupdate", () => {
+  const t = audio.currentTime;
+  const pct = (100*t/(audio.duration||1))+"%";
+  document.getElementById("progreso").style.width = pct;
+  document.getElementById("reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  if (document.body.classList.contains("video")){
+    document.getElementById("v-prog").style.width = pct;
+    document.getElementById("v-reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  }
+  const i = D.tiempos.findIndex(s => t >= s.inicio && t < s.fin);
+  if (i >= 0) marcar(i);
+});
+
+/* ================= modo vídeo =================
+   La misma línea de tiempo, puesta en pantalla como un explicativo: la frase
+   grande, su traducción debajo y la tabla que se está explicando al lado, con
+   la fila encendida. El foco viene calculado desde historia.py (D.focos). */
+let vFoco = "";
+function pintarTablaFoco(foco){
+  const caja = document.getElementById("v-tabla");
+  const clave = foco ? foco.t + ":" + foco.f : "";
+  if (clave === vFoco) return;
+  vFoco = clave;
+  caja.innerHTML = "";
+  if (!foco) return;
+  const t = (D.tablas || [])[foco.t];
+  if (!t) return;
+  const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+  const tb = document.createElement("table");
+  if (t.cabecera && t.cabecera.length){
+    const tr = document.createElement("tr");
+    t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+    tb.append(tr);
+  }
+  (t.filas || []).forEach((f, iF) => {
+    const tr = document.createElement("tr");
+    if (iF === foco.f) tr.className = "foco";
+    const fes = (t.filas_es || [])[iF] || [];
+    f.forEach((c, iC) => {
+      const td = document.createElement("td");
+      td.append(document.createTextNode(c));
+      if (fes[iC]){
+        const s = document.createElement("span");
+        s.className = "es"; s.textContent = fes[iC];
+        td.append(s);
+      }
+      tr.append(td);
+    });
+    tb.append(tr);
+  });
+  caja.append(tb);
+}
+
+function pintarVideo(i){
+  if (!document.body.classList.contains("video")) return;
+  const s = D.segmentos[i];
+  if (!s) return;
+  const v = D.voces[s.voz];
+  const q = document.getElementById("v-quien");
+  q.textContent = v ? v.nombre : s.voz;
+  q.style.color = "var(--" + (v ? v.color : "suave") + ")";
+  document.getElementById("v-texto").textContent = s.texto;
+  document.getElementById("v-es").textContent = s.es || "";
+  pintarTablaFoco((D.focos || [])[i]);
+}
+
+function abrirVideo(){
+  document.body.classList.add("video");
+  vFoco = "__";                       // fuerza el repintado de la tabla
+  pintarVideo(Math.max(0, indice));
+  if (audio.paused) audio.play().catch(()=>{});
+  sincroBotones();
+}
+function cerrarVideo(){ document.body.classList.remove("video"); }
+function sincroBotones(){
+  const txt = audio.paused ? "▶" : "⏸";
+  document.getElementById("v-play").textContent = txt;
+}
+
+document.getElementById("btn-video").onclick = abrirVideo;
+document.getElementById("v-salir").onclick = cerrarVideo;
+document.getElementById("v-play").onclick = () => {
+  if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
+};
+document.getElementById("v-atras").onclick  = () => { audio.currentTime -= 5; };
+document.getElementById("v-alante").onclick = () => { audio.currentTime += 5; };
+document.getElementById("v-barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+audio.addEventListener("play", sincroBotones);
+audio.addEventListener("pause", sincroBotones);
+audio.addEventListener("ended", () => { play.textContent = "▶ Escuchar"; });
+
+const play = document.getElementById("play");
+play.onclick = () => {
+  if (audio.paused){ audio.play(); play.textContent = "⏸ Pausa"; }
+  else { audio.pause(); play.textContent = "▶ Escuchar"; }
+};
+document.getElementById("barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+
+function reproducirSuelto(i){
+  audio.pause(); play.textContent = "▶ Escuchar";
+  if (sueltoActual) sueltoActual.pause();
+  sueltoActual = new Audio("audio/" + D.segmentos[i].archivo);
+  sueltoActual.playbackRate = audio.playbackRate;
+  sueltoActual.play().catch(()=>{});
+  marcar(i);
+}
+
+function alterna(id, clase){
+  const b = document.getElementById(id);
+  b.classList.add("on");
+  b.onclick = () => { document.body.classList.toggle(clase); b.classList.toggle("on"); };
+}
+if (D.segmentos.some(s => s.py)) alterna("btn-py","sin-py");
+else document.getElementById("btn-py").style.display = "none";
+alterna("btn-es","sin-es"); alterna("btn-extra","sin-extra");
+
+/* chuletas: tablas del guion, encima de la transcripción */
+const tablas = D.tablas || [];
+if (tablas.length) {
+  const zona = document.getElementById("tablas");
+  tablas.forEach(t => {
+    const caja = document.createElement("div"); caja.className = "tabla";
+    const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+    const tb = document.createElement("table");
+    if (t.cabecera && t.cabecera.length) {
+      const tr = document.createElement("tr");
+      t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+      tb.append(tr);
+    }
+    /* filas_es: la traducción celda a celda, con la misma forma que filas.
+       Va con clase "es", así que el botón Español la enseña y la esconde
+       igual que las traducciones de la transcripción. */
+    (t.filas || []).forEach((f, iF) => {
+      const tr = document.createElement("tr");
+      const fes = (t.filas_es || [])[iF] || [];
+      f.forEach((c, iC) => {
+        const td = document.createElement("td");
+        td.append(document.createTextNode(c));
+        if (fes[iC]) {
+          td.append(document.createElement("br"));
+          const s = document.createElement("span");
+          s.className = "es"; s.textContent = fes[iC];
+          td.append(s);
+        }
+        tr.append(td);
+      });
+      tb.append(tr);
+    });
+    caja.append(tb);
+    if (t.nota) { const n = document.createElement("p"); n.className = "nota"; n.textContent = t.nota; caja.append(n); }
+    zona.append(caja);
+  });
+  alterna("btn-tablas","sin-tablas");
+} else document.getElementById("btn-tablas").style.display = "none";
+
+/* cierra el círculo: del episodio a las preguntas de sus propios temas */
+if (D.temas && D.temas.length){
+  const a = document.createElement("a");
+  a.href = "../../../examen/bachillerato.html?temas=" + D.temas.join(",");
+  const b = document.createElement("b"); b.textContent = "📝 Practicar este episodio";
+  const s2 = document.createElement("small");
+  s2.textContent = "Las preguntas de los " + D.temas.length + " temas que acabas de oír, con corrección al instante.";
+  a.append(b, s2);
+  document.getElementById("practicar").append(a);
+}
+
+/* velocidad: rota 1 → 1,25 → 1,5 → 2 → 0,8; se recuerda entre episodios */
+const VELOCIDADES = [1, 1.25, 1.5, 2, 0.8];
+const btnVel = document.getElementById("btn-vel");
+function ponerVelocidad(v){
+  audio.playbackRate = v;
+  if (sueltoActual) sueltoActual.playbackRate = v;
+  btnVel.textContent = String(v).replace(".", ",") + "×";
+  btnVel.classList.toggle("on", v !== 1);
+  document.getElementById("v-vel").textContent = btnVel.textContent;
+  try{ localStorage.setItem("vastoria_velocidad", String(v)); }catch(e){}
+}
+function rotarVelocidad(){
+  const i = VELOCIDADES.indexOf(audio.playbackRate);
+  ponerVelocidad(VELOCIDADES[(i + 1) % VELOCIDADES.length]);
+}
+btnVel.onclick = rotarVelocidad;
+document.getElementById("v-vel").onclick = rotarVelocidad;
+try{
+  const guardada = parseFloat(localStorage.getItem("vastoria_velocidad"));
+  if (VELOCIDADES.includes(guardada)) ponerVelocidad(guardada);
+}catch(e){}
+
+addEventListener("keydown", e => {
+  if (e.code === "Space"){ e.preventDefault(); play.click(); }
+  if (e.key === "ArrowRight") audio.currentTime += 5;
+  if (e.key === "ArrowLeft")  audio.currentTime -= 5;
+  if (e.key === "Escape") cerrarVideo();
+  if (e.key === "v" || e.key === "V"){
+    document.body.classList.contains("video") ? cerrarVideo() : abrirVideo();
+  }
+});
+</script>
+</body>
+</html>

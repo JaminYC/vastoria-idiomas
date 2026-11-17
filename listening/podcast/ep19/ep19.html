@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English for the Exam · Inglés para el examen · Functions I: real situations — greetings, invitations, phone, restaurant, hotel, shopping, directions, health</title>
+<style>
+ :root{--bg:#f6f7f9;--panel:#fff;--texto:#1c2833;--suave:#5D6D7E;--borde:#e2e6ea;
+       --marca:#1A5276;--resalte:#fff3cd;
+       --azul:#1A5276;--verde:#1E8449;--naranja:#D35400;--morado:#6C3483;
+       --celeste:#2E86C1;--dorado:#B7950B;}
+ @media (prefers-color-scheme:dark){
+  :root{--bg:#14181d;--panel:#1c2229;--texto:#e8ecef;--suave:#9aa7b4;--borde:#2b333c;
+        --marca:#5dade2;--resalte:#3d3a1f;
+        --azul:#5dade2;--verde:#52be80;--naranja:#e59866;--morado:#bb8fce;
+        --celeste:#5dade2;--dorado:#d4ac0d;}}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--texto);
+      font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55}
+ header{position:sticky;top:0;z-index:20;background:var(--panel);
+        border-bottom:1px solid var(--borde);padding:.7rem 1rem;
+        box-shadow:0 1px 8px rgba(0,0,0,.06)}
+ .fila{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;
+       max-width:820px;margin:0 auto}
+ h1{font-size:1rem;margin:0;color:var(--marca);white-space:nowrap}
+ h1 small{color:var(--suave);font-weight:400}
+ button{border:1px solid var(--borde);background:var(--bg);color:var(--texto);
+        border-radius:8px;padding:.4rem .7rem;cursor:pointer;font:inherit;font-size:.85rem}
+ button:hover{border-color:var(--marca);color:var(--marca)}
+ button.on{background:var(--marca);color:#fff;border-color:var(--marca)}
+ #barra{flex:1 1 8rem;height:6px;background:var(--borde);border-radius:3px;
+        cursor:pointer;min-width:6rem;position:relative}
+ #progreso{height:100%;width:0;background:var(--marca);border-radius:3px}
+ #reloj{font-size:.8rem;color:var(--suave);font-variant-numeric:tabular-nums}
+ main{max-width:820px;margin:0 auto;padding:1rem}
+ .ficha{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:1rem;margin-bottom:1.2rem}
+ .ficha h2{margin:.2rem 0 .4rem;font-size:1.3rem;color:var(--marca)}
+ #practicar a{display:block;text-decoration:none;background:var(--panel);
+   border:1px solid var(--borde);border-left:4px solid var(--verde);border-radius:12px;
+   padding:.9rem 1.1rem;margin:1.4rem 0 .4rem;color:var(--texto)}
+ #practicar a:hover{border-color:var(--verde)}
+ #practicar b{color:var(--verde);display:block;font-size:1.05rem}
+ #practicar small{color:var(--suave)}
+ .ficha p{margin:.3rem 0;color:var(--suave);font-size:.9rem}
+ .seg{display:flex;gap:.7rem;padding:.55rem .7rem;border-radius:8px;cursor:pointer}
+ .seg:hover{background:rgba(127,127,127,.08)}
+ .seg.activo{background:var(--resalte)}
+ .quien{flex:0 0 5.5rem;font-size:.72rem;text-transform:uppercase;
+        letter-spacing:.03em;padding-top:.35rem;color:var(--suave)}
+ .cuerpo{flex:1;min-width:0}
+ .zh{font-size:1.25rem}
+ .py{font-size:.85rem;color:var(--naranja)}
+ .es{font-size:.88rem;color:var(--suave);font-style:italic}
+ .extra{font-size:.78rem;margin-top:.15rem}
+ .nuevo{color:var(--verde)}
+ .doc{color:var(--morado)}
+ body.sin-py .py{display:none}
+ body.sin-es .es{display:none}
+ body.sin-extra .extra{display:none}
+ body.sin-tablas #tablas{display:none}
+ /* ---------- chuletas ---------- */
+ #tablas{margin-bottom:1.2rem}
+ .tabla{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:.8rem 1rem;margin-bottom:.8rem;overflow-x:auto}
+ .tabla h3{margin:0 0 .5rem;font-size:1rem;color:var(--marca)}
+ .tabla table{border-collapse:collapse;width:100%;font-size:.9rem}
+ .tabla th,.tabla td{text-align:left;padding:.35rem .6rem;border-bottom:1px solid var(--borde);
+        vertical-align:top}
+ .tabla th{color:var(--suave);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+ .tabla td:first-child{font-weight:600;white-space:nowrap}
+ .tabla td .es{display:block;margin-top:.15rem}
+ .tabla tr:last-child td{border-bottom:none}
+ .tabla .nota{color:var(--suave);font-size:.82rem;margin:.5rem 0 0;font-style:italic}
+ /* ---------- modo vídeo ---------- */
+ #video{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;
+        flex-direction:column;padding:1.2rem clamp(1rem,4vw,3rem)}
+ body.video #video{display:flex}
+ body.video{overflow:hidden}
+ #v-cab{display:flex;align-items:center;gap:.8rem;color:var(--suave);font-size:.85rem}
+ #v-barra{flex:1;height:6px;background:var(--panel);border-radius:3px;cursor:pointer;overflow:hidden}
+ #v-prog{height:100%;width:0;background:var(--marca)}
+ #v-centro{flex:1;display:flex;flex-direction:column;justify-content:center;
+           align-items:center;gap:1rem;text-align:center;min-height:0;overflow-y:auto}
+ #v-quien{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+ #v-texto{font-size:clamp(1.5rem,3.6vw,2.9rem);line-height:1.3;font-weight:600;max-width:22ch}
+ #v-es{font-size:clamp(1rem,1.7vw,1.35rem);color:var(--suave);font-style:italic;max-width:30ch}
+ #v-tabla{width:100%;max-width:960px;margin-top:.4rem}
+ #v-tabla h3{margin:0 0 .4rem;font-size:.9rem;color:var(--marca)}
+ #v-tabla table{border-collapse:collapse;width:100%;font-size:clamp(.72rem,1.1vw,.95rem)}
+ #v-tabla th,#v-tabla td{padding:.3rem .5rem;border-bottom:1px solid var(--borde);
+        text-align:left;vertical-align:top;opacity:.42}
+ #v-tabla th{font-size:.72rem;text-transform:uppercase;color:var(--suave);opacity:.6}
+ #v-tabla tr.foco td{opacity:1;background:var(--resalte)}
+ #v-tabla td .es{display:block;font-size:.88em}
+ #v-pie{display:flex;align-items:center;justify-content:center;gap:.6rem;padding-top:.8rem}
+ #v-pie button{font-size:1rem;padding:.45rem .9rem}
+ #v-salir{margin-left:auto}
+ @media(max-width:700px){ #v-texto{max-width:100%} #v-tabla{display:none} }
+ footer{color:var(--suave);font-size:.8rem;text-align:center;padding:2rem 1rem}
+ kbd{background:var(--panel);border:1px solid var(--borde);border-radius:4px;padding:0 .3rem}
+</style>
+</head>
+<body>
+<header>
+ <div class="fila">
+  <h1>English for the Exam · Inglés para el examen <small>· ep. 19</small></h1>
+  <button id="play">▶ Escuchar</button>
+  <div id="barra"><div id="progreso"></div></div>
+  <span id="reloj">0:00</span>
+  <button id="btn-py">Romanización</button>
+  <button id="btn-es">Español</button>
+  <button id="btn-extra">Notas</button>
+  <button id="btn-tablas">📋 Tablas</button>
+  <button id="btn-video">🎬 Ver como vídeo</button>
+  <button id="btn-vel" title="Velocidad: 1× · 1,25× · 1,5× · 2× · 0,8×">1×</button>
+ </div>
+</header>
+
+<div id="video">
+ <div id="v-cab">
+  <b>ep. 19</b>
+  <span id="v-titulo">Funciones I: situaciones reales — saludos, invitaciones, teléfono, restaurante, hotel, compras, direcciones, salud</span>
+  <div id="v-barra"><div id="v-prog"></div></div>
+  <span id="v-reloj">0:00</span>
+ </div>
+ <div id="v-centro">
+  <div id="v-quien"></div>
+  <div id="v-texto"></div>
+  <div id="v-es"></div>
+  <div id="v-tabla"></div>
+ </div>
+ <div id="v-pie">
+  <button id="v-atras" title="Atrás 5 s">⏪</button>
+  <button id="v-play">▶</button>
+  <button id="v-alante" title="Adelante 5 s">⏩</button>
+  <button id="v-vel" title="Velocidad">1×</button>
+  <button id="v-salir">✕ Salir</button>
+ </div>
+</div>
+<main>
+ <div class="ficha">
+  <h2>Functions I: real situations — greetings, invitations, phone, restaurant, hotel, shopping, directions, health · Funciones I: situaciones reales — saludos, invitaciones, teléfono, restaurante, hotel, compras, direcciones, salud</h2>
+  <p>nivel B1 · 70 frases · 6:45</p>
+  <p>Ocho situaciones en diálogo entre Ava y Tom, con el profesor señalando la frase clave y el error típico de cada una. En el examen estas funciones aparecen como diálogos de opción múltiple: 'What do you say when…?'. Práctica final con pausas. Cubre 'Language used to greet and meet people, make / accept / decline invitations, have a telephone conversation, leave a message, order food, check in a hotel, do shopping, choose clothes, ask for directions, talk about health, ask for and give personal information'.</p>
+  <p style="color:var(--morado)">Morado = frase que ya viene en tu documento de vocabulario ·
+     <span style="color:var(--verde)">verde = palabra nueva</span></p>
+ </div>
+ <div id="tablas"></div>
+ <div id="texto"></div>
+ <div id="practicar"></div>
+ <footer>
+  Clic en cualquier frase para oírla suelta · <kbd>espacio</kbd> reproduce o pausa · <kbd>←</kbd> <kbd>→</kbd> saltan 5 s · el botón de velocidad rota 1×, 1,25×, 1,5×, 2×, 0,8×<br>
+  VASTORIA — voces de Microsoft (edge-tts): en-US-AndrewMultilingual, en-US-Ava, en-US-Brian, es-MX-Jorge, es-PE-Camila
+ </footer>
+</main>
+<script>
+const D = {"segmentos": [{"voz": "profesor", "texto": "Inglés para el examen, episodio diecinueve. Funciones uno: situaciones reales. Hoy hay tres voces: Ava y Tom conversan, y yo señalo la frase que cae en el examen.", "es": "", "archivo": "001.mp3"}, {"voz": "profesor", "texto": "En el examen, estas funciones son preguntas tipo: ¿qué dices cuando…? Y las opciones incorrectas son traducciones literales del español. Escucha cómo suena lo natural.", "es": "", "archivo": "002.mp3"}, {"voz": "profesor", "texto": "Situación uno: conocer a alguien.", "es": "", "archivo": "003.mp3"}, {"voz": "tom", "texto": "Ana, this is Carla. She works with me.", "es": "Ana, te presento a Carla. Trabaja conmigo.", "archivo": "004.mp3"}, {"voz": "ava", "texto": "Nice to meet you, Carla.", "es": "Encantada, Carla.", "archivo": "005.mp3"}, {"voz": "tom", "texto": "Nice to meet you too. Where are you from?", "es": "Igualmente. ¿De dónde eres?", "archivo": "006.mp3"}, {"voz": "ava", "texto": "I'm from Arequipa. And you?", "es": "Soy de Arequipa. ¿Y tú?", "archivo": "007.mp3"}, {"voz": "profesor", "texto": "This is Carla para presentar. Nice to meet you la primera vez; nice to see you si ya se conocían. Y el formal how do you do se responde con otro how do you do: no es una pregunta.", "es": "", "archivo": "008.mp3"}, {"voz": "profesor", "texto": "Situación dos: invitar, aceptar y rechazar.", "es": "", "archivo": "009.mp3"}, {"voz": "tom", "texto": "Would you like to come to dinner on Friday?", "es": "¿Te gustaría venir a cenar el viernes?", "archivo": "010.mp3"}, {"voz": "ava", "texto": "I'd love to, but I'm afraid I can't. I'm working late on Friday.", "es": "Me encantaría, pero me temo que no puedo. Trabajo hasta tarde el viernes.", "archivo": "011.mp3"}, {"voz": "tom", "texto": "How about Saturday, then?", "es": "¿Y el sábado, entonces?", "archivo": "012.mp3"}, {"voz": "ava", "texto": "That sounds great! What time?", "es": "¡Suena genial! ¿A qué hora?", "archivo": "013.mp3"}, {"voz": "profesor", "texto": "Would you like to, no do you like to: do you like pregunta por gustos en general. Para rechazar: I'd love to, but más excusa. Y para aceptar: that sounds great, o sure, why not.", "es": "", "archivo": "014.mp3"}, {"voz": "profesor", "texto": "Situación tres: el teléfono.", "es": "", "archivo": "015.mp3"}, {"voz": "ava", "texto": "Good morning, ABC Limited. How can I help you?", "es": "Buenos días, ABC. ¿En qué puedo ayudarle?", "archivo": "016.mp3"}, {"voz": "tom", "texto": "Hello. Could I speak to Mr. Díaz, please?", "es": "Hola. ¿Podría hablar con el señor Díaz, por favor?", "archivo": "017.mp3"}, {"voz": "ava", "texto": "I'm afraid he's not here right now. Can I take a message?", "es": "Me temo que no está en este momento. ¿Quiere dejarle un mensaje?", "archivo": "018.mp3"}, {"voz": "tom", "texto": "Yes, please. Could you ask him to call me back? My name is Tom Reyes.", "es": "Sí, por favor. ¿Podría pedirle que me devuelva la llamada? Soy Tom Reyes.", "archivo": "019.mp3"}, {"voz": "profesor", "texto": "Could I speak to, para pedir por alguien. Take a message es tomar el mensaje; leave a message, dejarlo. Call back, devolver la llamada. Put you through, pasar la llamada.", "es": "", "archivo": "020.mp3"}, {"voz": "profesor", "texto": "Situación cuatro: el restaurante.", "es": "", "archivo": "021.mp3"}, {"voz": "ava", "texto": "Are you ready to order?", "es": "¿Están listos para pedir?", "archivo": "022.mp3"}, {"voz": "tom", "texto": "Yes. I'll have the chicken, please.", "es": "Sí. El pollo, por favor.", "archivo": "023.mp3"}, {"voz": "ava", "texto": "Anything to drink?", "es": "¿Algo de beber?", "archivo": "024.mp3"}, {"voz": "tom", "texto": "Just water, thanks. And later, could we have the bill, please?", "es": "Solo agua, gracias. Y luego, ¿nos trae la cuenta, por favor?", "archivo": "025.mp3"}, {"voz": "profesor", "texto": "I'll have o I'd like para pedir, no I want. Y la cuenta es the bill, o the check en Estados Unidos. Nunca the account, que es una cuenta bancaria.", "es": "", "archivo": "026.mp3"}, {"voz": "profesor", "texto": "Situación cinco: el hotel.", "es": "", "archivo": "027.mp3"}, {"voz": "tom", "texto": "Hello, I have a reservation under the name of Reyes.", "es": "Hola, tengo una reserva a nombre de Reyes.", "archivo": "028.mp3"}, {"voz": "ava", "texto": "Welcome. Could I see your passport, please? And could you fill in this form?", "es": "Bienvenido. ¿Me permite su pasaporte? ¿Y podría rellenar este formulario?", "archivo": "029.mp3"}, {"voz": "tom", "texto": "Sure. Is breakfast included? And what time is check-out?", "es": "Claro. ¿Está incluido el desayuno? ¿Y a qué hora es la salida?", "archivo": "030.mp3"}, {"voz": "ava", "texto": "Yes, from seven to ten. Check-out is at noon. Here's your key: room 305, third floor.", "es": "Sí, de siete a diez. La salida es a mediodía. Aquí tiene su llave: habitación 305, tercer piso.", "archivo": "031.mp3"}, {"voz": "profesor", "texto": "A reservation o a booking, nunca a reserve. Under the name of, a nombre de. Fill in a form, rellenar. Check-in es la entrada, check-out la salida.", "es": "", "archivo": "032.mp3"}, {"voz": "profesor", "texto": "Situación seis: compras y ropa.", "es": "", "archivo": "033.mp3"}, {"voz": "ava", "texto": "Can I help you?", "es": "¿Le ayudo?", "archivo": "034.mp3"}, {"voz": "tom", "texto": "I'm just looking, thanks. Actually, can I try this shirt on?", "es": "Solo estoy mirando, gracias. Bueno, ¿puedo probarme esta camisa?", "archivo": "035.mp3"}, {"voz": "ava", "texto": "Of course. The fitting rooms are over there.", "es": "Claro. Los probadores están allí.", "archivo": "036.mp3"}, {"voz": "tom", "texto": "It's a bit small. Do you have it in a bigger size? And how much is it?", "es": "Me queda un poco pequeña. ¿La tiene en una talla más grande? ¿Y cuánto cuesta?", "archivo": "037.mp3"}, {"voz": "ava", "texto": "Yes, here's a large. It's eighty soles. Would you like to pay by card or in cash?", "es": "Sí, aquí tiene una talla grande. Son ochenta soles. ¿Paga con tarjeta o en efectivo?", "archivo": "038.mp3"}, {"voz": "profesor", "texto": "Try on es probarse ropa. Prove es demostrar: nunca can I prove this. Size es talla. How much is it, no how much costs. Pay by card, in cash.", "es": "", "archivo": "039.mp3"}, {"voz": "profesor", "texto": "Situación siete: direcciones.", "es": "", "archivo": "040.mp3"}, {"voz": "tom", "texto": "Excuse me, how do I get to the train station?", "es": "Disculpe, ¿cómo llego a la estación de tren?", "archivo": "041.mp3"}, {"voz": "ava", "texto": "Go straight on, take the second left, and it's opposite the bank, next to the chemist's. It's about a ten-minute walk.", "es": "Siga recto, tome la segunda a la izquierda, y está frente al banco, al lado de la farmacia. Son unos diez minutos a pie.", "archivo": "042.mp3"}, {"voz": "tom", "texto": "Second left, opposite the bank. Thanks a lot!", "es": "Segunda a la izquierda, frente al banco. ¡Muchas gracias!", "archivo": "043.mp3"}, {"voz": "profesor", "texto": "How do I get to, o could you tell me the way to. Go straight on, take the first, second left. Opposite, enfrente; next to, al lado; between, entre. Y una buena costumbre: repetir lo que te dijeron para confirmar.", "es": "", "archivo": "044.mp3"}, {"voz": "profesor", "texto": "Situación ocho: la salud.", "es": "", "archivo": "045.mp3"}, {"voz": "ava", "texto": "You don't look well. What's the matter?", "es": "No tienes buena cara. ¿Qué te pasa?", "archivo": "046.mp3"}, {"voz": "tom", "texto": "I've got a sore throat and a terrible headache. I think I have a temperature.", "es": "Tengo la garganta irritada y un dolor de cabeza terrible. Creo que tengo fiebre.", "archivo": "047.mp3"}, {"voz": "ava", "texto": "You should see a doctor. And stay in bed: take these tablets twice a day.", "es": "Deberías ver a un médico. Y quédate en cama: toma estas pastillas dos veces al día.", "archivo": "048.mp3"}, {"voz": "profesor", "texto": "What's the matter, qué te pasa. I've got a más síntoma. You should para el consejo. Take tablets, take medicine: tomar, con take.", "es": "", "archivo": "049.mp3"}, {"voz": "profesor", "texto": "Practica. Ava describe la situación. Tú dices la frase en voz alta, y luego la oyes.", "es": "", "archivo": "050.mp3"}, {"voz": "ava", "texto": "You meet someone for the first time. They say their name. You say…", "es": "→ ¿qué dices?", "pausa": 3, "archivo": "051.mp3"}, {"voz": "tom", "texto": "Nice to meet you.", "es": "Encantado.", "archivo": "052.mp3"}, {"voz": "ava", "texto": "You want to invite a friend to dinner on Friday.", "es": "→ ¿qué dices?", "pausa": 3, "archivo": "053.mp3"}, {"voz": "tom", "texto": "Would you like to come to dinner on Friday?", "es": "¿Te gustaría venir a cenar el viernes?", "archivo": "054.mp3"}, {"voz": "ava", "texto": "You can't accept the invitation, politely.", "es": "→ ¿qué dices?", "pausa": 3, "archivo": "055.mp3"}, {"voz": "tom", "texto": "I'd love to, but I'm afraid I can't.", "es": "Me encantaría, pero me temo que no puedo.", "archivo": "056.mp3"}, {"voz": "ava", "texto": "On the phone, you want to talk to Mr. Díaz.", "es": "→ ¿qué dices?", "pausa": 3, "archivo": "057.mp3"}, {"voz": "tom", "texto": "Could I speak to Mr. Díaz, please?", "es": "¿Podría hablar con el señor Díaz, por favor?", "archivo": "058.mp3"}, {"voz": "ava", "texto": "In a restaurant, you've finished eating and want to pay.", "es": "→ ¿qué dices?", "pausa": 3, "archivo": "059.mp3"}, {"voz": "tom", "texto": "Could we have the bill, please?", "es": "¿Nos trae la cuenta, por favor?", "archivo": "060.mp3"}, {"voz": "ava", "texto": "At the hotel reception, you booked a room.", "es": "→ ¿qué dices?", "pausa": 3, "archivo": "061.mp3"}, {"voz": "tom", "texto": "I have a reservation under the name of Reyes.", "es": "Tengo una reserva a nombre de Reyes.", "archivo": "062.mp3"}, {"voz": "ava", "texto": "In a shop, you want to see if a shirt fits you.", "es": "→ ¿qué dices?", "pausa": 3, "archivo": "063.mp3"}, {"voz": "tom", "texto": "Can I try this on?", "es": "¿Puedo probármela?", "archivo": "064.mp3"}, {"voz": "ava", "texto": "You are lost and need the station.", "es": "→ ¿qué dices?", "pausa": 3, "archivo": "065.mp3"}, {"voz": "tom", "texto": "Excuse me, how do I get to the station?", "es": "Disculpe, ¿cómo llego a la estación?", "archivo": "066.mp3"}, {"voz": "ava", "texto": "A friend looks ill. You ask what's wrong.", "es": "→ ¿qué dices?", "pausa": 3, "archivo": "067.mp3"}, {"voz": "tom", "texto": "What's the matter? You don't look well.", "es": "¿Qué te pasa? No tienes buena cara.", "archivo": "068.mp3"}, {"voz": "profesor", "texto": "Resumen. Nice to meet you. Would you like to. I'd love to, but. Could I speak to. I'll have the chicken; the bill, please. A reservation under the name of. Try on, size, how much is it. How do I get to; go straight on, opposite, next to. What's the matter; I've got a; you should.", "es": "", "archivo": "069.mp3"}, {"voz": "profesor", "texto": "En el próximo episodio, funciones dos: opinar, discrepar con tacto, quejarse, disculparse, agradecer, interrumpir y dar noticias. Nos vemos.", "es": "", "archivo": "070.mp3"}], "voces": {"profesor": {"nombre": "Profesor", "edge": "en-US-AndrewMultilingualNeural", "color": "azul", "edge_es": "en-US-AndrewMultilingualNeural"}, "ava": {"nombre": "Ava", "edge": "en-US-AvaNeural", "color": "verde", "edge_es": "es-PE-CamilaNeural"}, "tom": {"nombre": "Tom", "edge": "en-US-BrianNeural", "color": "naranja", "edge_es": "es-MX-JorgeNeural"}}, "tiempos": [{"inicio": 0.0, "fin": 12.024}, {"inicio": 12.528, "fin": 23.568}, {"inicio": 24.072, "fin": 26.64}, {"inicio": 27.144, "fin": 30.192}, {"inicio": 30.696, "fin": 32.568}, {"inicio": 33.072, "fin": 35.952}, {"inicio": 36.456, "fin": 39.144}, {"inicio": 39.648, "fin": 52.152}, {"inicio": 52.656, "fin": 56.568}, {"inicio": 57.072, "fin": 59.688}, {"inicio": 60.192, "fin": 65.4}, {"inicio": 65.904, "fin": 67.872}, {"inicio": 68.376, "fin": 71.04}, {"inicio": 71.544, "fin": 85.032}, {"inicio": 85.536, "fin": 87.912}, {"inicio": 88.416, "fin": 92.208}, {"inicio": 92.712, "fin": 95.88}, {"inicio": 96.384, "fin": 100.272}, {"inicio": 100.776, "fin": 106.032}, {"inicio": 106.536, "fin": 118.944}, {"inicio": 119.448, "fin": 122.136}, {"inicio": 122.64, "fin": 124.512}, {"inicio": 125.016, "fin": 127.536}, {"inicio": 128.04, "fin": 129.912}, {"inicio": 130.416, "fin": 134.448}, {"inicio": 134.952, "fin": 144.144}, {"inicio": 144.648, "fin": 146.952}, {"inicio": 147.456, "fin": 151.272}, {"inicio": 151.776, "fin": 156.816}, {"inicio": 157.32, "fin": 161.736}, {"inicio": 162.24, "fin": 169.68}, {"inicio": 170.184, "fin": 181.08}, {"inicio": 181.584, "fin": 184.344}, {"inicio": 184.848, "fin": 186.72}, {"inicio": 187.224, "fin": 191.16}, {"inicio": 191.664, "fin": 194.784}, {"inicio": 195.288, "fin": 200.232}, {"inicio": 200.736, "fin": 206.616}, {"inicio": 207.12, "fin": 218.28}, {"inicio": 218.784, "fin": 221.376}, {"inicio": 221.88, "fin": 225.288}, {"inicio": 225.792, "fin": 233.232}, {"inicio": 233.736, "fin": 237.84}, {"inicio": 238.344, "fin": 253.344}, {"inicio": 253.848, "fin": 256.128}, {"inicio": 256.632, "fin": 259.2}, {"inicio": 259.704, "fin": 264.336}, {"inicio": 264.84, "fin": 269.88}, {"inicio": 270.384, "fin": 279.912}, {"inicio": 280.416, "fin": 286.752}, {"inicio": 287.256, "fin": 291.84}, {"inicio": 295.368, "fin": 297.24}, {"inicio": 297.744, "fin": 300.336}, {"inicio": 303.864, "fin": 306.48}, {"inicio": 306.984, "fin": 309.6}, {"inicio": 313.128, "fin": 316.056}, {"inicio": 316.56, "fin": 319.344}, {"inicio": 322.872, "fin": 325.296}, {"inicio": 325.8, "fin": 329.52}, {"inicio": 333.048, "fin": 334.944}, {"inicio": 335.448, "fin": 338.352}, {"inicio": 341.88, "fin": 344.904}, {"inicio": 345.408, "fin": 348.288}, {"inicio": 351.816, "fin": 353.688}, {"inicio": 354.192, "fin": 356.64}, {"inicio": 360.168, "fin": 363.36}, {"inicio": 363.864, "fin": 367.056}, {"inicio": 370.584, "fin": 373.248}, {"inicio": 373.752, "fin": 392.784}, {"inicio": 393.288, "fin": 405.072}], "tablas": [{"titulo": "Frases clave por situación", "cabecera": ["Situación", "Dices…", "Responden…"], "filas": [["Conocer a alguien", "Nice to meet you. · This is Ana, she works with me.", "Nice to meet you too. · How do you do? → How do you do?"], ["Invitar", "Would you like to come to dinner on Friday? · How about going to the cinema?", "That sounds great! What time? · I'd love to, but I'm afraid I can't. I'm busy on Friday."], ["Teléfono", "Could I speak to Mr. Díaz, please? · Can I leave a message? · Could you ask him to call me back?", "Hold on, I'll put you through. · I'm afraid he's not here right now. · Can I take a message?"], ["Restaurante", "Could we have the menu? · I'll have the chicken, please. · Could we have the bill, please?", "Are you ready to order? · Anything to drink? · Would you like a dessert?"], ["Hotel", "I have a reservation under the name of García. · What time is check-out? · Is breakfast included?", "Could I see your passport? · Could you fill in this form? · Here's your key."], ["Compras", "I'm just looking, thanks. · Can I try this on? · Do you have it in a bigger size? · How much is this? · Can I pay by card?", "Can I help you? · The fitting rooms are over there. · That's 80 soles."], ["Direcciones", "Excuse me, how do I get to the station? · Is it far?", "Go straight on, take the second left, it's opposite the bank, next to the chemist's. · It's a ten-minute walk."], ["Salud", "I've got a sore throat and a headache. · I don't feel well.", "What's the matter? · You should stay in bed and take these tablets twice a day."]], "filas_es": [["", "Encantado de conocerte. · Esta es Ana, trabaja conmigo.", "Igualmente. · ¿Cómo está usted? → ¿Cómo está usted?"], ["", "¿Te gustaría venir a cenar el viernes? · ¿Qué tal si vamos al cine?", "¡Suena genial! ¿A qué hora? · Me encantaría, pero me temo que no puedo. El viernes estoy ocupado."], ["", "¿Podría hablar con el señor Díaz? · ¿Puedo dejar un mensaje? · ¿Podría decirle que me llame?", "Un momento, le paso. · Me temo que ahora no está. · ¿Quiere dejar un mensaje?"], ["", "¿Nos trae la carta? · Yo tomaré el pollo, por favor. · ¿Nos trae la cuenta, por favor?", "¿Han decidido ya? · ¿Algo de beber? · ¿Desean postre?"], ["", "Tengo una reserva a nombre de García. · ¿A qué hora hay que dejar la habitación? · ¿El desayuno está incluido?", "¿Me permite su pasaporte? · ¿Podría rellenar este formulario? · Aquí tiene su llave."], ["", "Solo estoy mirando, gracias. · ¿Me lo puedo probar? · ¿Lo tiene en una talla más grande? · ¿Cuánto cuesta esto? · ¿Puedo pagar con tarjeta?", "¿Le puedo ayudar? · Los probadores están allí. · Son 80 soles."], ["", "Perdone, ¿cómo llego a la estación? · ¿Está lejos?", "Siga recto, tome la segunda a la izquierda, está enfrente del banco, al lado de la farmacia. · Está a diez minutos a pie."], ["", "Tengo dolor de garganta y de cabeza. · No me encuentro bien.", "¿Qué le pasa? · Debería quedarse en cama y tomar estas pastillas dos veces al día."]]}, {"titulo": "Errores típicos en estas situaciones", "cabecera": ["✗", "✓", "Por qué"], "filas": [["Do you like to come to dinner?", "Would you like to come to dinner?", "Do you like = gustos en general"], ["Can I prove this shirt?", "Can I try this shirt on?", "prove = demostrar"], ["The account, please.", "The bill, please. (US: the check)", "account = cuenta bancaria"], ["I have a reserve.", "I have a reservation / a booking.", ""], ["How much costs this?", "How much is this? / How much does it cost?", "orden de pregunta"], ["I'm agree.", "I agree.", "agree es verbo"], ["Excuse me, where is it the station?", "Excuse me, where is the station?", "sin pronombre extra"], ["I have 25 years.", "I'm 25 (years old).", "edad con be"]], "filas_es": [["", "¿Te gustaría venir a cenar?", ""], ["", "¿Me puedo probar esta camisa?", ""], ["", "La cuenta, por favor.", ""], ["", "Tengo una reserva.", ""], ["", "¿Cuánto cuesta esto?", ""], ["", "Estoy de acuerdo.", ""], ["", "Perdone, ¿dónde está la estación?", ""], ["", "Tengo 25 años.", ""]]}], "temas": ["fn_greet_introduce", "fn_invitations", "fn_telephone", "fn_restaurant", "fn_hotel", "fn_shopping_clothes", "fn_directions", "fn_health", "fn_personal_info"], "focos": [null, null, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 5}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 3}, {"t": 0, "f": 3}, {"t": 0, "f": 3}, {"t": 0, "f": 3}, {"t": 0, "f": 3}, {"t": 0, "f": 3}, {"t": 0, "f": 3}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 5}, {"t": 0, "f": 5}, {"t": 0, "f": 5}, {"t": 0, "f": 5}, {"t": 0, "f": 5}, {"t": 0, "f": 5}, {"t": 0, "f": 5}, {"t": 0, "f": 5}, {"t": 0, "f": 5}, {"t": 0, "f": 5}, {"t": 0, "f": 5}, {"t": 0, "f": 5}, {"t": 0, "f": 7}, {"t": 0, "f": 7}, {"t": 0, "f": 7}, {"t": 0, "f": 7}, {"t": 0, "f": 7}, {"t": 0, "f": 7}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 3}, {"t": 0, "f": 3}, {"t": 0, "f": 3}, {"t": 0, "f": 3}, {"t": 0, "f": 5}, {"t": 0, "f": 5}, {"t": 0, "f": 6}, {"t": 0, "f": 6}, {"t": 0, "f": 7}, {"t": 0, "f": 7}, {"t": 0, "f": 7}]};
+const audio = new Audio("ep19.mp3");
+const cont = document.getElementById("texto");
+let indice = -1, sueltoActual = null;
+
+D.segmentos.forEach((s, i) => {
+  const d = document.createElement("div");
+  d.className = "seg"; d.dataset.i = i;
+  const q = document.createElement("div");
+  q.className = "quien";
+  q.textContent = D.voces[s.voz] ? D.voces[s.voz].nombre : s.voz;
+  q.style.color = "var(--" + (D.voces[s.voz] ? D.voces[s.voz].color : "suave") + ")";
+  const c = document.createElement("div"); c.className = "cuerpo";
+  const zh = document.createElement("div"); zh.className = "zh"; zh.textContent = s.texto;
+  c.append(zh);
+  if (s.py) { const py = document.createElement("div"); py.className = "py"; py.textContent = s.py; c.append(py); }
+  const es = document.createElement("div"); es.className = "es"; es.textContent = s.es;
+  c.append(es);
+  if (s.nuevo) { const e = document.createElement("div"); e.className = "extra nuevo"; e.textContent = "◆ " + s.nuevo; c.append(e); }
+  if (s.doc)   { const e = document.createElement("div"); e.className = "extra doc";   e.textContent = "▪ en tu documento: " + s.doc; c.append(e); }
+  d.append(q, c);
+  d.onclick = () => reproducirSuelto(i);
+  cont.append(d);
+});
+
+function fmt(t){ t=Math.max(0,t|0); return (t/60|0)+":"+String(t%60).padStart(2,"0"); }
+
+function marcar(i){
+  if (i === indice) return;
+  document.querySelectorAll(".seg.activo").forEach(n=>n.classList.remove("activo"));
+  indice = i;
+  const n = cont.children[i];
+  if (n){ n.classList.add("activo");
+    const r = n.getBoundingClientRect();
+    if (r.top < 90 || r.bottom > innerHeight-40) n.scrollIntoView({block:"center",behavior:"smooth"});
+  }
+  pintarVideo(i);
+}
+
+audio.addEventListener("timeupdate", () => {
+  const t = audio.currentTime;
+  const pct = (100*t/(audio.duration||1))+"%";
+  document.getElementById("progreso").style.width = pct;
+  document.getElementById("reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  if (document.body.classList.contains("video")){
+    document.getElementById("v-prog").style.width = pct;
+    document.getElementById("v-reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  }
+  const i = D.tiempos.findIndex(s => t >= s.inicio && t < s.fin);
+  if (i >= 0) marcar(i);
+});
+
+/* ================= modo vídeo =================
+   La misma línea de tiempo, puesta en pantalla como un explicativo: la frase
+   grande, su traducción debajo y la tabla que se está explicando al lado, con
+   la fila encendida. El foco viene calculado desde historia.py (D.focos). */
+let vFoco = "";
+function pintarTablaFoco(foco){
+  const caja = document.getElementById("v-tabla");
+  const clave = foco ? foco.t + ":" + foco.f : "";
+  if (clave === vFoco) return;
+  vFoco = clave;
+  caja.innerHTML = "";
+  if (!foco) return;
+  const t = (D.tablas || [])[foco.t];
+  if (!t) return;
+  const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+  const tb = document.createElement("table");
+  if (t.cabecera && t.cabecera.length){
+    const tr = document.createElement("tr");
+    t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+    tb.append(tr);
+  }
+  (t.filas || []).forEach((f, iF) => {
+    const tr = document.createElement("tr");
+    if (iF === foco.f) tr.className = "foco";
+    const fes = (t.filas_es || [])[iF] || [];
+    f.forEach((c, iC) => {
+      const td = document.createElement("td");
+      td.append(document.createTextNode(c));
+      if (fes[iC]){
+        const s = document.createElement("span");
+        s.className = "es"; s.textContent = fes[iC];
+        td.append(s);
+      }
+      tr.append(td);
+    });
+    tb.append(tr);
+  });
+  caja.append(tb);
+}
+
+function pintarVideo(i){
+  if (!document.body.classList.contains("video")) return;
+  const s = D.segmentos[i];
+  if (!s) return;
+  const v = D.voces[s.voz];
+  const q = document.getElementById("v-quien");
+  q.textContent = v ? v.nombre : s.voz;
+  q.style.color = "var(--" + (v ? v.color : "suave") + ")";
+  document.getElementById("v-texto").textContent = s.texto;
+  document.getElementById("v-es").textContent = s.es || "";
+  pintarTablaFoco((D.focos || [])[i]);
+}
+
+function abrirVideo(){
+  document.body.classList.add("video");
+  vFoco = "__";                       // fuerza el repintado de la tabla
+  pintarVideo(Math.max(0, indice));
+  if (audio.paused) audio.play().catch(()=>{});
+  sincroBotones();
+}
+function cerrarVideo(){ document.body.classList.remove("video"); }
+function sincroBotones(){
+  const txt = audio.paused ? "▶" : "⏸";
+  document.getElementById("v-play").textContent = txt;
+}
+
+document.getElementById("btn-video").onclick = abrirVideo;
+document.getElementById("v-salir").onclick = cerrarVideo;
+document.getElementById("v-play").onclick = () => {
+  if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
+};
+document.getElementById("v-atras").onclick  = () => { audio.currentTime -= 5; };
+document.getElementById("v-alante").onclick = () => { audio.currentTime += 5; };
+document.getElementById("v-barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+audio.addEventListener("play", sincroBotones);
+audio.addEventListener("pause", sincroBotones);
+audio.addEventListener("ended", () => { play.textContent = "▶ Escuchar"; });
+
+const play = document.getElementById("play");
+play.onclick = () => {
+  if (audio.paused){ audio.play(); play.textContent = "⏸ Pausa"; }
+  else { audio.pause(); play.textContent = "▶ Escuchar"; }
+};
+document.getElementById("barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+
+function reproducirSuelto(i){
+  audio.pause(); play.textContent = "▶ Escuchar";
+  if (sueltoActual) sueltoActual.pause();
+  sueltoActual = new Audio("audio/" + D.segmentos[i].archivo);
+  sueltoActual.playbackRate = audio.playbackRate;
+  sueltoActual.play().catch(()=>{});
+  marcar(i);
+}
+
+function alterna(id, clase){
+  const b = document.getElementById(id);
+  b.classList.add("on");
+  b.onclick = () => { document.body.classList.toggle(clase); b.classList.toggle("on"); };
+}
+if (D.segmentos.some(s => s.py)) alterna("btn-py","sin-py");
+else document.getElementById("btn-py").style.display = "none";
+alterna("btn-es","sin-es"); alterna("btn-extra","sin-extra");
+
+/* chuletas: tablas del guion, encima de la transcripción */
+const tablas = D.tablas || [];
+if (tablas.length) {
+  const zona = document.getElementById("tablas");
+  tablas.forEach(t => {
+    const caja = document.createElement("div"); caja.className = "tabla";
+    const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+    const tb = document.createElement("table");
+    if (t.cabecera && t.cabecera.length) {
+      const tr = document.createElement("tr");
+      t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+      tb.append(tr);
+    }
+    /* filas_es: la traducción celda a celda, con la misma forma que filas.
+       Va con clase "es", así que el botón Español la enseña y la esconde
+       igual que las traducciones de la transcripción. */
+    (t.filas || []).forEach((f, iF) => {
+      const tr = document.createElement("tr");
+      const fes = (t.filas_es || [])[iF] || [];
+      f.forEach((c, iC) => {
+        const td = document.createElement("td");
+        td.append(document.createTextNode(c));
+        if (fes[iC]) {
+          td.append(document.createElement("br"));
+          const s = document.createElement("span");
+          s.className = "es"; s.textContent = fes[iC];
+          td.append(s);
+        }
+        tr.append(td);
+      });
+      tb.append(tr);
+    });
+    caja.append(tb);
+    if (t.nota) { const n = document.createElement("p"); n.className = "nota"; n.textContent = t.nota; caja.append(n); }
+    zona.append(caja);
+  });
+  alterna("btn-tablas","sin-tablas");
+} else document.getElementById("btn-tablas").style.display = "none";
+
+/* cierra el círculo: del episodio a las preguntas de sus propios temas */
+if (D.temas && D.temas.length){
+  const a = document.createElement("a");
+  a.href = "../../../examen/bachillerato.html?temas=" + D.temas.join(",");
+  const b = document.createElement("b"); b.textContent = "📝 Practicar este episodio";
+  const s2 = document.createElement("small");
+  s2.textContent = "Las preguntas de los " + D.temas.length + " temas que acabas de oír, con corrección al instante.";
+  a.append(b, s2);
+  document.getElementById("practicar").append(a);
+}
+
+/* velocidad: rota 1 → 1,25 → 1,5 → 2 → 0,8; se recuerda entre episodios */
+const VELOCIDADES = [1, 1.25, 1.5, 2, 0.8];
+const btnVel = document.getElementById("btn-vel");
+function ponerVelocidad(v){
+  audio.playbackRate = v;
+  if (sueltoActual) sueltoActual.playbackRate = v;
+  btnVel.textContent = String(v).replace(".", ",") + "×";
+  btnVel.classList.toggle("on", v !== 1);
+  document.getElementById("v-vel").textContent = btnVel.textContent;
+  try{ localStorage.setItem("vastoria_velocidad", String(v)); }catch(e){}
+}
+function rotarVelocidad(){
+  const i = VELOCIDADES.indexOf(audio.playbackRate);
+  ponerVelocidad(VELOCIDADES[(i + 1) % VELOCIDADES.length]);
+}
+btnVel.onclick = rotarVelocidad;
+document.getElementById("v-vel").onclick = rotarVelocidad;
+try{
+  const guardada = parseFloat(localStorage.getItem("vastoria_velocidad"));
+  if (VELOCIDADES.includes(guardada)) ponerVelocidad(guardada);
+}catch(e){}
+
+addEventListener("keydown", e => {
+  if (e.code === "Space"){ e.preventDefault(); play.click(); }
+  if (e.key === "ArrowRight") audio.currentTime += 5;
+  if (e.key === "ArrowLeft")  audio.currentTime -= 5;
+  if (e.key === "Escape") cerrarVideo();
+  if (e.key === "v" || e.key === "V"){
+    document.body.classList.contains("video") ? cerrarVideo() : abrirVideo();
+  }
+});
+</script>
+</body>
+</html>

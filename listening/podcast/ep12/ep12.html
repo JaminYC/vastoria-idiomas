@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English for the Exam · Inglés para el examen · Nouns, articles, quantifiers and intensifiers</title>
+<style>
+ :root{--bg:#f6f7f9;--panel:#fff;--texto:#1c2833;--suave:#5D6D7E;--borde:#e2e6ea;
+       --marca:#1A5276;--resalte:#fff3cd;
+       --azul:#1A5276;--verde:#1E8449;--naranja:#D35400;--morado:#6C3483;
+       --celeste:#2E86C1;--dorado:#B7950B;}
+ @media (prefers-color-scheme:dark){
+  :root{--bg:#14181d;--panel:#1c2229;--texto:#e8ecef;--suave:#9aa7b4;--borde:#2b333c;
+        --marca:#5dade2;--resalte:#3d3a1f;
+        --azul:#5dade2;--verde:#52be80;--naranja:#e59866;--morado:#bb8fce;
+        --celeste:#5dade2;--dorado:#d4ac0d;}}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--texto);
+      font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55}
+ header{position:sticky;top:0;z-index:20;background:var(--panel);
+        border-bottom:1px solid var(--borde);padding:.7rem 1rem;
+        box-shadow:0 1px 8px rgba(0,0,0,.06)}
+ .fila{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;
+       max-width:820px;margin:0 auto}
+ h1{font-size:1rem;margin:0;color:var(--marca);white-space:nowrap}
+ h1 small{color:var(--suave);font-weight:400}
+ button{border:1px solid var(--borde);background:var(--bg);color:var(--texto);
+        border-radius:8px;padding:.4rem .7rem;cursor:pointer;font:inherit;font-size:.85rem}
+ button:hover{border-color:var(--marca);color:var(--marca)}
+ button.on{background:var(--marca);color:#fff;border-color:var(--marca)}
+ #barra{flex:1 1 8rem;height:6px;background:var(--borde);border-radius:3px;
+        cursor:pointer;min-width:6rem;position:relative}
+ #progreso{height:100%;width:0;background:var(--marca);border-radius:3px}
+ #reloj{font-size:.8rem;color:var(--suave);font-variant-numeric:tabular-nums}
+ main{max-width:820px;margin:0 auto;padding:1rem}
+ .ficha{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:1rem;margin-bottom:1.2rem}
+ .ficha h2{margin:.2rem 0 .4rem;font-size:1.3rem;color:var(--marca)}
+ #practicar a{display:block;text-decoration:none;background:var(--panel);
+   border:1px solid var(--borde);border-left:4px solid var(--verde);border-radius:12px;
+   padding:.9rem 1.1rem;margin:1.4rem 0 .4rem;color:var(--texto)}
+ #practicar a:hover{border-color:var(--verde)}
+ #practicar b{color:var(--verde);display:block;font-size:1.05rem}
+ #practicar small{color:var(--suave)}
+ .ficha p{margin:.3rem 0;color:var(--suave);font-size:.9rem}
+ .seg{display:flex;gap:.7rem;padding:.55rem .7rem;border-radius:8px;cursor:pointer}
+ .seg:hover{background:rgba(127,127,127,.08)}
+ .seg.activo{background:var(--resalte)}
+ .quien{flex:0 0 5.5rem;font-size:.72rem;text-transform:uppercase;
+        letter-spacing:.03em;padding-top:.35rem;color:var(--suave)}
+ .cuerpo{flex:1;min-width:0}
+ .zh{font-size:1.25rem}
+ .py{font-size:.85rem;color:var(--naranja)}
+ .es{font-size:.88rem;color:var(--suave);font-style:italic}
+ .extra{font-size:.78rem;margin-top:.15rem}
+ .nuevo{color:var(--verde)}
+ .doc{color:var(--morado)}
+ body.sin-py .py{display:none}
+ body.sin-es .es{display:none}
+ body.sin-extra .extra{display:none}
+ body.sin-tablas #tablas{display:none}
+ /* ---------- chuletas ---------- */
+ #tablas{margin-bottom:1.2rem}
+ .tabla{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:.8rem 1rem;margin-bottom:.8rem;overflow-x:auto}
+ .tabla h3{margin:0 0 .5rem;font-size:1rem;color:var(--marca)}
+ .tabla table{border-collapse:collapse;width:100%;font-size:.9rem}
+ .tabla th,.tabla td{text-align:left;padding:.35rem .6rem;border-bottom:1px solid var(--borde);
+        vertical-align:top}
+ .tabla th{color:var(--suave);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+ .tabla td:first-child{font-weight:600;white-space:nowrap}
+ .tabla td .es{display:block;margin-top:.15rem}
+ .tabla tr:last-child td{border-bottom:none}
+ .tabla .nota{color:var(--suave);font-size:.82rem;margin:.5rem 0 0;font-style:italic}
+ /* ---------- modo vídeo ---------- */
+ #video{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;
+        flex-direction:column;padding:1.2rem clamp(1rem,4vw,3rem)}
+ body.video #video{display:flex}
+ body.video{overflow:hidden}
+ #v-cab{display:flex;align-items:center;gap:.8rem;color:var(--suave);font-size:.85rem}
+ #v-barra{flex:1;height:6px;background:var(--panel);border-radius:3px;cursor:pointer;overflow:hidden}
+ #v-prog{height:100%;width:0;background:var(--marca)}
+ #v-centro{flex:1;display:flex;flex-direction:column;justify-content:center;
+           align-items:center;gap:1rem;text-align:center;min-height:0;overflow-y:auto}
+ #v-quien{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+ #v-texto{font-size:clamp(1.5rem,3.6vw,2.9rem);line-height:1.3;font-weight:600;max-width:22ch}
+ #v-es{font-size:clamp(1rem,1.7vw,1.35rem);color:var(--suave);font-style:italic;max-width:30ch}
+ #v-tabla{width:100%;max-width:960px;margin-top:.4rem}
+ #v-tabla h3{margin:0 0 .4rem;font-size:.9rem;color:var(--marca)}
+ #v-tabla table{border-collapse:collapse;width:100%;font-size:clamp(.72rem,1.1vw,.95rem)}
+ #v-tabla th,#v-tabla td{padding:.3rem .5rem;border-bottom:1px solid var(--borde);
+        text-align:left;vertical-align:top;opacity:.42}
+ #v-tabla th{font-size:.72rem;text-transform:uppercase;color:var(--suave);opacity:.6}
+ #v-tabla tr.foco td{opacity:1;background:var(--resalte)}
+ #v-tabla td .es{display:block;font-size:.88em}
+ #v-pie{display:flex;align-items:center;justify-content:center;gap:.6rem;padding-top:.8rem}
+ #v-pie button{font-size:1rem;padding:.45rem .9rem}
+ #v-salir{margin-left:auto}
+ @media(max-width:700px){ #v-texto{max-width:100%} #v-tabla{display:none} }
+ footer{color:var(--suave);font-size:.8rem;text-align:center;padding:2rem 1rem}
+ kbd{background:var(--panel);border:1px solid var(--borde);border-radius:4px;padding:0 .3rem}
+</style>
+</head>
+<body>
+<header>
+ <div class="fila">
+  <h1>English for the Exam · Inglés para el examen <small>· ep. 12</small></h1>
+  <button id="play">▶ Escuchar</button>
+  <div id="barra"><div id="progreso"></div></div>
+  <span id="reloj">0:00</span>
+  <button id="btn-py">Romanización</button>
+  <button id="btn-es">Español</button>
+  <button id="btn-extra">Notas</button>
+  <button id="btn-tablas">📋 Tablas</button>
+  <button id="btn-video">🎬 Ver como vídeo</button>
+  <button id="btn-vel" title="Velocidad: 1× · 1,25× · 1,5× · 2× · 0,8×">1×</button>
+ </div>
+</header>
+
+<div id="video">
+ <div id="v-cab">
+  <b>ep. 12</b>
+  <span id="v-titulo">Sustantivos, artículos, cuantificadores e intensificadores</span>
+  <div id="v-barra"><div id="v-prog"></div></div>
+  <span id="v-reloj">0:00</span>
+ </div>
+ <div id="v-centro">
+  <div id="v-quien"></div>
+  <div id="v-texto"></div>
+  <div id="v-es"></div>
+  <div id="v-tabla"></div>
+ </div>
+ <div id="v-pie">
+  <button id="v-atras" title="Atrás 5 s">⏪</button>
+  <button id="v-play">▶</button>
+  <button id="v-alante" title="Adelante 5 s">⏩</button>
+  <button id="v-vel" title="Velocidad">1×</button>
+  <button id="v-salir">✕ Salir</button>
+ </div>
+</div>
+<main>
+ <div class="ficha">
+  <h2>Nouns, articles, quantifiers and intensifiers · Sustantivos, artículos, cuantificadores e intensificadores</h2>
+  <p>nivel B1-B2 · 72 frases · 6:59</p>
+  <p>Contables e incontables (y los incontables que engañan al hispanohablante), plurales irregulares, el posesivo con 's, los artículos a / an / the / sin artículo, los cuantificadores some / any / much / many / a lot of / few / a few / little / a little, y los intensificadores too / enough / so / such. Práctica con pausas. Cubre 'Nouns', 'Articles', 'Quantifiers' e 'Intensifiers' del temario.</p>
+  <p style="color:var(--morado)">Morado = frase que ya viene en tu documento de vocabulario ·
+     <span style="color:var(--verde)">verde = palabra nueva</span></p>
+ </div>
+ <div id="tablas"></div>
+ <div id="texto"></div>
+ <div id="practicar"></div>
+ <footer>
+  Clic en cualquier frase para oírla suelta · <kbd>espacio</kbd> reproduce o pausa · <kbd>←</kbd> <kbd>→</kbd> saltan 5 s · el botón de velocidad rota 1×, 1,25×, 1,5×, 2×, 0,8×<br>
+  VASTORIA — voces de Microsoft (edge-tts): en-US-AndrewMultilingual, en-US-Ava, es-PE-Camila
+ </footer>
+</main>
+<script>
+const D = {"segmentos": [{"voz": "profesor", "texto": "Inglés para el examen, episodio doce: sustantivos, artículos, cuantificadores e intensificadores.", "es": "", "archivo": "001.mp3"}, {"voz": "profesor", "texto": "Parece un cajón de sastre, pero todo gira alrededor de una sola pregunta: ¿este sustantivo se puede contar o no? De eso depende el artículo, el cuantificador y hasta el verbo.", "es": "", "archivo": "002.mp3"}, {"voz": "profesor", "texto": "Contables: uno, dos, tres. Tienen plural. Incontables: no se cuentan, no tienen plural, y no llevan a ni an. Water, money, time.", "es": "", "archivo": "003.mp3"}, {"voz": "profesor", "texto": "El problema son los incontables que en español sí se cuentan. Information, advice, furniture, news, hair, homework, luggage.", "es": "", "archivo": "004.mp3"}, {"voz": "ava", "texto": "I need some information. Can I give you some advice?", "es": "Necesito información. ¿Puedo darte un consejo?", "archivo": "005.mp3"}, {"voz": "profesor", "texto": "Nunca informations, nunca an advice. Si quieres contar, a piece of advice, a piece of news.", "es": "", "archivo": "006.mp3"}, {"voz": "ava", "texto": "The news is good. My hair is long.", "es": "Las noticias son buenas. Mi pelo es largo. (singular en inglés)", "archivo": "007.mp3"}, {"voz": "profesor", "texto": "Plurales irregulares: child, children. Man, men. Woman, women. Person, people. Foot, feet. Tooth, teeth.", "es": "", "archivo": "008.mp3"}, {"voz": "ava", "texto": "Two children, three men, many people.", "es": "dos niños, tres hombres, mucha gente", "archivo": "009.mp3"}, {"voz": "profesor", "texto": "Y el posesivo: apóstrofo ese. Maria's car. Con plural en ese, solo el apóstrofo: my parents' house. Con plural irregular, otra vez apóstrofo ese: the children's toys.", "es": "", "archivo": "010.mp3"}, {"voz": "ava", "texto": "Maria's car. My parents' house. The children's toys.", "es": "el carro de María · la casa de mis padres · los juguetes de los niños", "archivo": "011.mp3"}, {"voz": "profesor", "texto": "Artículos. A o an para la primera mención, para uno cualquiera, y para profesiones. The para lo ya mencionado o lo único.", "es": "", "archivo": "012.mp3"}, {"voz": "ava", "texto": "I saw a man in the street. The man was wearing a hat.", "es": "Vi a un hombre en la calle. El hombre llevaba sombrero.", "archivo": "013.mp3"}, {"voz": "ava", "texto": "She is an engineer. The sun rises in the east.", "es": "Es ingeniera. El sol sale por el este.", "archivo": "014.mp3"}, {"voz": "profesor", "texto": "A o an depende del sonido, no de la letra. A university, porque suena yu. An hour, porque la h es muda.", "es": "", "archivo": "015.mp3"}, {"voz": "ava", "texto": "A university. An hour. A European country. An honest man.", "es": "una universidad · una hora · un país europeo · un hombre honesto", "archivo": "016.mp3"}, {"voz": "profesor", "texto": "Y la diferencia grande con el español: para hablar en general, sin artículo.", "es": "", "archivo": "017.mp3"}, {"voz": "ava", "texto": "I love music. Cats are independent. Life is short.", "es": "Me encanta la música. Los gatos son independientes. La vida es corta.", "archivo": "018.mp3"}, {"voz": "profesor", "texto": "En español decimos la música, los gatos, la vida. En inglés, nada. Y tampoco con school, work, bed, home, hospital, cuando se usan para su función.", "es": "", "archivo": "019.mp3"}, {"voz": "ava", "texto": "He goes to school by bus. I'm at work. She's in bed. Let's go home.", "es": "Va al colegio en bus. Estoy en el trabajo. Está en la cama. Vamos a casa.", "archivo": "020.mp3"}, {"voz": "profesor", "texto": "Cuantificadores. Some en afirmativa, any en negativa y pregunta. Con una excepción: si ofreces o pides algo, some, aunque sea pregunta.", "es": "", "archivo": "021.mp3"}, {"voz": "ava", "texto": "There is some milk. There isn't any milk. Is there any milk?", "es": "Hay leche. No hay leche. ¿Hay leche?", "archivo": "022.mp3"}, {"voz": "ava", "texto": "Would you like some tea?", "es": "¿Quieres té? (ofrecimiento: some)", "archivo": "023.mp3"}, {"voz": "profesor", "texto": "Much con incontables, many con contables. A lot of con los dos, sobre todo en afirmativa.", "es": "", "archivo": "024.mp3"}, {"voz": "ava", "texto": "How much money do you have? How many students are there? I have a lot of friends.", "es": "¿Cuánto dinero tienes? ¿Cuántos estudiantes hay? Tengo muchos amigos.", "archivo": "025.mp3"}, {"voz": "profesor", "texto": "Y el par que más cae: few y a few, little y a little. Con a es positivo: algo, suficiente. Sin a es negativo: casi nada.", "es": "", "archivo": "026.mp3"}, {"voz": "ava", "texto": "I have a few friends in Lima, so I'm never alone.", "es": "Tengo algunos amigos en Lima, así que nunca estoy solo. (positivo)", "archivo": "027.mp3"}, {"voz": "ava", "texto": "Few people came to the meeting, so we cancelled it.", "es": "Vino poca gente a la reunión, así que la cancelamos. (negativo)", "archivo": "028.mp3"}, {"voz": "ava", "texto": "There's a little milk left, enough for one coffee.", "es": "Queda un poco de leche, suficiente para un café.", "archivo": "029.mp3"}, {"voz": "ava", "texto": "There is little hope of finding survivors.", "es": "Hay poca esperanza de encontrar supervivientes.", "archivo": "030.mp3"}, {"voz": "profesor", "texto": "A few, a little: vaso medio lleno. Few, little: vaso casi vacío. Y few con contables, little con incontables.", "es": "", "archivo": "031.mp3"}, {"voz": "profesor", "texto": "Intensificadores. Too es demasiado, y va delante del adjetivo, solo.", "es": "", "archivo": "032.mp3"}, {"voz": "ava", "texto": "The soup is too hot to eat.", "es": "La sopa está demasiado caliente para comerla.", "archivo": "033.mp3"}, {"voz": "ava", "texto": "It's too much expensive.", "es": "✗ too much + adjetivo", "archivo": "034.mp3"}, {"voz": "profesor", "texto": "Mal. Too expensive. Too much solo va con sustantivos incontables: too much sugar. Too many con contables: too many people.", "es": "", "archivo": "035.mp3"}, {"voz": "profesor", "texto": "Enough es suficiente. Detrás del adjetivo, delante del sustantivo.", "es": "", "archivo": "036.mp3"}, {"voz": "ava", "texto": "He isn't old enough to drive. We don't have enough time.", "es": "No tiene edad suficiente para conducir. No tenemos suficiente tiempo.", "archivo": "037.mp3"}, {"voz": "profesor", "texto": "So y such: tan. So con adjetivo solo; such cuando hay sustantivo.", "es": "", "archivo": "038.mp3"}, {"voz": "ava", "texto": "The exam was so difficult that nobody passed.", "es": "El examen fue tan difícil que nadie aprobó.", "archivo": "039.mp3"}, {"voz": "ava", "texto": "It was such a good film that I saw it twice.", "es": "Fue una película tan buena que la vi dos veces.", "archivo": "040.mp3"}, {"voz": "profesor", "texto": "So difficult: adjetivo. Such a good film: adjetivo más sustantivo. Si ves un sustantivo, such.", "es": "", "archivo": "041.mp3"}, {"voz": "profesor", "texto": "Practica. Ava dice la frase con hueco. Tú eliges en voz alta y luego oyes la solución.", "es": "", "archivo": "042.mp3"}, {"voz": "ava", "texto": "Can I give you… advice?", "es": "→ ¿an, some o nada?", "pausa": 3, "archivo": "043.mp3"}, {"voz": "ava", "texto": "Can I give you some advice?", "es": "¿Puedo darte un consejo?", "archivo": "044.mp3"}, {"voz": "profesor", "texto": "Advice es incontable: some, nunca an.", "es": "", "archivo": "045.mp3"}, {"voz": "ava", "texto": "She is… engineer.", "es": "→ ¿a, an o the?", "pausa": 3, "archivo": "046.mp3"}, {"voz": "ava", "texto": "She is an engineer.", "es": "Es ingeniera.", "archivo": "047.mp3"}, {"voz": "profesor", "texto": "Profesión, sonido vocálico: an.", "es": "", "archivo": "048.mp3"}, {"voz": "ava", "texto": "I love… music.", "es": "→ ¿the o nada?", "pausa": 3, "archivo": "049.mp3"}, {"voz": "ava", "texto": "I love music.", "es": "Me encanta la música.", "archivo": "050.mp3"}, {"voz": "profesor", "texto": "En general: sin artículo.", "es": "", "archivo": "051.mp3"}, {"voz": "ava", "texto": "There isn't… milk in the fridge.", "es": "→ ¿some o any?", "pausa": 3, "archivo": "052.mp3"}, {"voz": "ava", "texto": "There isn't any milk in the fridge.", "es": "No hay leche en la nevera.", "archivo": "053.mp3"}, {"voz": "profesor", "texto": "Negativa: any.", "es": "", "archivo": "054.mp3"}, {"voz": "ava", "texto": "How… money do you have?", "es": "→ ¿much o many?", "pausa": 3, "archivo": "055.mp3"}, {"voz": "ava", "texto": "How much money do you have?", "es": "¿Cuánto dinero tienes?", "archivo": "056.mp3"}, {"voz": "profesor", "texto": "Money es incontable: much.", "es": "", "archivo": "057.mp3"}, {"voz": "ava", "texto": "… people came to the meeting, so we cancelled it.", "es": "→ ¿few o a few?", "pausa": 3, "archivo": "058.mp3"}, {"voz": "ava", "texto": "Few people came to the meeting, so we cancelled it.", "es": "Vino poca gente, así que la cancelamos.", "archivo": "059.mp3"}, {"voz": "profesor", "texto": "Sentido negativo, casi nadie: few.", "es": "", "archivo": "060.mp3"}, {"voz": "ava", "texto": "The soup is… hot to eat.", "es": "→ ¿too, enough, so o such?", "pausa": 3, "archivo": "061.mp3"}, {"voz": "ava", "texto": "The soup is too hot to eat.", "es": "La sopa está demasiado caliente para comerla.", "archivo": "062.mp3"}, {"voz": "profesor", "texto": "Demasiado para: too.", "es": "", "archivo": "063.mp3"}, {"voz": "ava", "texto": "It was… a good film that I saw it twice.", "es": "→ ¿so o such?", "pausa": 3, "archivo": "064.mp3"}, {"voz": "ava", "texto": "It was such a good film that I saw it twice.", "es": "Fue una película tan buena que la vi dos veces.", "archivo": "065.mp3"}, {"voz": "profesor", "texto": "Hay sustantivo, film: such.", "es": "", "archivo": "066.mp3"}, {"voz": "ava", "texto": "He isn't old… to drive.", "es": "→ ¿too o enough, y dónde?", "pausa": 3, "archivo": "067.mp3"}, {"voz": "ava", "texto": "He isn't old enough to drive.", "es": "No tiene edad suficiente para conducir.", "archivo": "068.mp3"}, {"voz": "profesor", "texto": "Enough detrás del adjetivo.", "es": "", "archivo": "069.mp3"}, {"voz": "profesor", "texto": "Resumen. ¿Se puede contar? Si no: sin plural, sin a, con much y little. Artículo a para uno cualquiera, the para lo conocido, nada para lo general. Some afirmativa, any negativa. A few y a little positivos; few y little negativos.", "es": "", "archivo": "070.mp3"}, {"voz": "profesor", "texto": "Too delante del adjetivo, enough detrás; so con adjetivo, such con sustantivo.", "es": "", "archivo": "071.mp3"}, {"voz": "profesor", "texto": "En el próximo episodio: adjetivos, adverbios y pronombres. Comparativos, superlativos, y los pequeños que confunden: its, their, mine. Nos vemos.", "es": "", "archivo": "072.mp3"}], "voces": {"profesor": {"nombre": "Profesor", "edge": "en-US-AndrewMultilingualNeural", "color": "azul", "edge_es": "en-US-AndrewMultilingualNeural"}, "ava": {"nombre": "Ava", "edge": "en-US-AvaNeural", "color": "verde", "edge_es": "es-PE-CamilaNeural"}}, "tiempos": [{"inicio": 0.0, "fin": 7.824}, {"inicio": 8.328, "fin": 19.512}, {"inicio": 20.016, "fin": 30.912}, {"inicio": 31.416, "fin": 40.944}, {"inicio": 41.448, "fin": 44.88}, {"inicio": 45.384, "fin": 52.368}, {"inicio": 52.872, "fin": 55.728}, {"inicio": 56.232, "fin": 65.328}, {"inicio": 65.832, "fin": 68.976}, {"inicio": 69.48, "fin": 84.096}, {"inicio": 84.6, "fin": 89.136}, {"inicio": 89.64, "fin": 98.16}, {"inicio": 98.664, "fin": 102.36}, {"inicio": 102.864, "fin": 106.392}, {"inicio": 106.896, "fin": 115.152}, {"inicio": 115.656, "fin": 121.392}, {"inicio": 121.896, "fin": 126.768}, {"inicio": 127.272, "fin": 131.856}, {"inicio": 132.36, "fin": 145.176}, {"inicio": 145.68, "fin": 151.248}, {"inicio": 151.752, "fin": 162.096}, {"inicio": 162.6, "fin": 166.8}, {"inicio": 167.304, "fin": 169.176}, {"inicio": 169.68, "fin": 175.944}, {"inicio": 176.448, "fin": 181.632}, {"inicio": 182.136, "fin": 192.048}, {"inicio": 192.552, "fin": 195.936}, {"inicio": 196.44, "fin": 199.416}, {"inicio": 199.92, "fin": 203.016}, {"inicio": 203.52, "fin": 206.208}, {"inicio": 206.712, "fin": 215.688}, {"inicio": 216.192, "fin": 221.904}, {"inicio": 222.408, "fin": 224.4}, {"inicio": 224.904, "fin": 226.824}, {"inicio": 227.328, "fin": 236.808}, {"inicio": 237.312, "fin": 242.424}, {"inicio": 242.928, "fin": 246.552}, {"inicio": 247.056, "fin": 252.12}, {"inicio": 252.624, "fin": 256.032}, {"inicio": 256.536, "fin": 259.224}, {"inicio": 259.728, "fin": 269.208}, {"inicio": 269.712, "fin": 276.024}, {"inicio": 276.528, "fin": 278.4}, {"inicio": 281.928, "fin": 283.8}, {"inicio": 284.304, "fin": 288.312}, {"inicio": 288.816, "fin": 290.832}, {"inicio": 294.36, "fin": 296.232}, {"inicio": 296.736, "fin": 300.192}, {"inicio": 300.696, "fin": 302.688}, {"inicio": 306.216, "fin": 308.088}, {"inicio": 308.592, "fin": 310.896}, {"inicio": 311.4, "fin": 313.848}, {"inicio": 317.376, "fin": 319.752}, {"inicio": 320.256, "fin": 322.2}, {"inicio": 322.704, "fin": 324.576}, {"inicio": 328.104, "fin": 329.976}, {"inicio": 330.48, "fin": 333.072}, {"inicio": 333.576, "fin": 336.24}, {"inicio": 339.768, "fin": 342.744}, {"inicio": 343.248, "fin": 346.512}, {"inicio": 347.016, "fin": 349.056}, {"inicio": 352.584, "fin": 354.576}, {"inicio": 355.08, "fin": 357.048}, {"inicio": 357.552, "fin": 360.504}, {"inicio": 364.032, "fin": 366.72}, {"inicio": 367.224, "fin": 369.816}, {"inicio": 370.32, "fin": 372.6}, {"inicio": 376.128, "fin": 378.24}, {"inicio": 378.744, "fin": 380.712}, {"inicio": 381.216, "fin": 399.624}, {"inicio": 400.128, "fin": 406.032}, {"inicio": 406.536, "fin": 418.992}], "tablas": [{"titulo": "Sustantivos: lo que engaña", "cabecera": ["Tema", "Regla", "Ejemplos"], "filas": [["Incontables que en español son contables", "sin plural, sin a/an; se cuentan con a piece of, some", "information, advice, furniture, news, hair, money, homework, luggage, bread, research"], ["Plurales irregulares", "hay que saberlos", "child → children · man → men · woman → women · person → people · foot → feet · tooth → teeth · mouse → mice"], ["Plural en -es", "tras -s, -x, -sh, -ch, -o", "boxes, buses, dishes, watches, tomatoes"], ["Consonante + y", "-ies", "city → cities · baby → babies"], ["Posesivo", "'s singular; s' plural en -s; 's plural irregular", "Maria's car · my parents' house · the children's toys"]], "filas_es": [["", "", "información, consejo, muebles, noticias, pelo, dinero, deberes, equipaje, pan, investigación"], ["", "", "niño → niños · hombre → hombres · mujer → mujeres · persona → gente · pie → pies · diente → dientes · ratón → ratones"], ["", "", "cajas, autobuses, platos, relojes, tomates"], ["", "", "ciudad → ciudades · bebé → bebés"], ["", "", "el coche de María · la casa de mis padres · los juguetes de los niños"]]}, {"titulo": "Artículos: a / an / the / nada", "cabecera": ["Uso", "Ejemplo"], "filas": [["a / an: primera mención, uno cualquiera, profesiones", "I saw a man. · She is an engineer. · a university (sonido /ju/) · an hour (h muda)"], ["the: ya mencionado, único, superlativos, instrumentos, ríos, mares", "The man was tall. · the sun · the best · the guitar · the Amazon"], ["sin artículo: incontables y plurales en general", "I love music. · Cats are independent. · Life is short."], ["sin artículo: school, work, bed, home, hospital, church (en su función)", "go to school · at work · in bed · go home"], ["sin artículo: comidas, idiomas, países, calles", "have breakfast · speak English · in Peru · on Main Street"]]}, {"titulo": "Cuantificadores", "cabecera": ["", "Contable plural", "Incontable"], "filas": [["Afirmativa", "some · a lot of · many · a few", "some · a lot of · much · a little"], ["Negativa", "any · many", "any · much"], ["Pregunta", "any · many · How many…?", "any · much · How much…?"], ["Ofrecer / pedir (pregunta)", "some: Would you like some chips?", "some: Can I have some water?"], ["Sentido positivo (algo, suficiente)", "a few: I have a few friends here.", "a little: There's a little milk left."], ["Sentido negativo (casi nada)", "few: Few people came.", "little: There is little hope."]], "filas_es": [["", "algo de · mucho · muchos · unos cuantos", "algo de · mucho · mucho · un poco"], ["", "ningún · muchos", "nada de · mucho"], ["", "algún · muchos · ¿cuántos…?", "algo de · mucho · ¿cuánto…?"], ["", "¿Te apetecen unas patatas?", "¿Me pones un poco de agua?"], ["", "Tengo unos cuantos amigos aquí.", "Queda un poco de leche."], ["", "Vino poca gente.", "Hay pocas esperanzas."]]}, {"titulo": "Intensificadores", "cabecera": ["Palabra", "Estructura", "Ejemplo"], "filas": [["too", "too + adjetivo (+ to): demasiado", "The soup is too hot to eat."], ["too much / too many", "too much + incontable · too many + contable", "too much sugar · too many people"], ["enough", "adjetivo + enough · enough + sustantivo", "He isn't old enough. · We don't have enough time."], ["so", "so + adjetivo / adverbio (+ that)", "It was so cold that we stayed in."], ["such", "such + (a/an) + adjetivo + sustantivo (+ that)", "It was such a good film that I saw it twice."]], "nota": "Error clásico: It's too much expensive ✗ → It's too expensive ✓. Enough va detrás del adjetivo, delante del sustantivo.", "filas_es": [["demasiado", "", "La sopa está demasiado caliente para comerla."], ["demasiado · demasiados", "", "demasiado azúcar · demasiada gente"], ["suficiente", "", "No tiene edad suficiente. · No tenemos tiempo suficiente."], ["tan", "", "Hacía tanto frío que nos quedamos dentro."], ["tan, qué", "", "Fue una película tan buena que la vi dos veces."]]}], "temas": ["nouns", "articles", "quantifiers_basic", "quantifiers_advanced", "intensifiers"], "focos": [null, null, null, null, null, null, null, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 1, "f": 0}, {"t": 1, "f": 0}, {"t": 1, "f": 0}, {"t": 1, "f": 0}, {"t": 1, "f": 0}, {"t": 1, "f": 2}, {"t": 1, "f": 2}, {"t": 1, "f": 2}, {"t": 1, "f": 2}, {"t": 1, "f": 2}, {"t": 1, "f": 2}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 3, "f": 0}, {"t": 3, "f": 0}, {"t": 3, "f": 1}, {"t": 3, "f": 1}, {"t": 3, "f": 2}, {"t": 3, "f": 2}, {"t": 3, "f": 2}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 1, "f": 0}, {"t": 1, "f": 0}, {"t": 1, "f": 2}, {"t": 1, "f": 2}, {"t": 1, "f": 2}, {"t": 1, "f": 2}, {"t": 1, "f": 2}, {"t": 1, "f": 2}, {"t": 1, "f": 2}, {"t": 2, "f": 2}, {"t": 2, "f": 2}, {"t": 2, "f": 2}, {"t": 2, "f": 2}, {"t": 2, "f": 2}, {"t": 2, "f": 2}, {"t": 3, "f": 0}, {"t": 3, "f": 0}, {"t": 3, "f": 0}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 2}, {"t": 3, "f": 2}, {"t": 2, "f": 0}, {"t": 3, "f": 2}, {"t": 3, "f": 2}]};
+const audio = new Audio("ep12.mp3");
+const cont = document.getElementById("texto");
+let indice = -1, sueltoActual = null;
+
+D.segmentos.forEach((s, i) => {
+  const d = document.createElement("div");
+  d.className = "seg"; d.dataset.i = i;
+  const q = document.createElement("div");
+  q.className = "quien";
+  q.textContent = D.voces[s.voz] ? D.voces[s.voz].nombre : s.voz;
+  q.style.color = "var(--" + (D.voces[s.voz] ? D.voces[s.voz].color : "suave") + ")";
+  const c = document.createElement("div"); c.className = "cuerpo";
+  const zh = document.createElement("div"); zh.className = "zh"; zh.textContent = s.texto;
+  c.append(zh);
+  if (s.py) { const py = document.createElement("div"); py.className = "py"; py.textContent = s.py; c.append(py); }
+  const es = document.createElement("div"); es.className = "es"; es.textContent = s.es;
+  c.append(es);
+  if (s.nuevo) { const e = document.createElement("div"); e.className = "extra nuevo"; e.textContent = "◆ " + s.nuevo; c.append(e); }
+  if (s.doc)   { const e = document.createElement("div"); e.className = "extra doc";   e.textContent = "▪ en tu documento: " + s.doc; c.append(e); }
+  d.append(q, c);
+  d.onclick = () => reproducirSuelto(i);
+  cont.append(d);
+});
+
+function fmt(t){ t=Math.max(0,t|0); return (t/60|0)+":"+String(t%60).padStart(2,"0"); }
+
+function marcar(i){
+  if (i === indice) return;
+  document.querySelectorAll(".seg.activo").forEach(n=>n.classList.remove("activo"));
+  indice = i;
+  const n = cont.children[i];
+  if (n){ n.classList.add("activo");
+    const r = n.getBoundingClientRect();
+    if (r.top < 90 || r.bottom > innerHeight-40) n.scrollIntoView({block:"center",behavior:"smooth"});
+  }
+  pintarVideo(i);
+}
+
+audio.addEventListener("timeupdate", () => {
+  const t = audio.currentTime;
+  const pct = (100*t/(audio.duration||1))+"%";
+  document.getElementById("progreso").style.width = pct;
+  document.getElementById("reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  if (document.body.classList.contains("video")){
+    document.getElementById("v-prog").style.width = pct;
+    document.getElementById("v-reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  }
+  const i = D.tiempos.findIndex(s => t >= s.inicio && t < s.fin);
+  if (i >= 0) marcar(i);
+});
+
+/* ================= modo vídeo =================
+   La misma línea de tiempo, puesta en pantalla como un explicativo: la frase
+   grande, su traducción debajo y la tabla que se está explicando al lado, con
+   la fila encendida. El foco viene calculado desde historia.py (D.focos). */
+let vFoco = "";
+function pintarTablaFoco(foco){
+  const caja = document.getElementById("v-tabla");
+  const clave = foco ? foco.t + ":" + foco.f : "";
+  if (clave === vFoco) return;
+  vFoco = clave;
+  caja.innerHTML = "";
+  if (!foco) return;
+  const t = (D.tablas || [])[foco.t];
+  if (!t) return;
+  const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+  const tb = document.createElement("table");
+  if (t.cabecera && t.cabecera.length){
+    const tr = document.createElement("tr");
+    t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+    tb.append(tr);
+  }
+  (t.filas || []).forEach((f, iF) => {
+    const tr = document.createElement("tr");
+    if (iF === foco.f) tr.className = "foco";
+    const fes = (t.filas_es || [])[iF] || [];
+    f.forEach((c, iC) => {
+      const td = document.createElement("td");
+      td.append(document.createTextNode(c));
+      if (fes[iC]){
+        const s = document.createElement("span");
+        s.className = "es"; s.textContent = fes[iC];
+        td.append(s);
+      }
+      tr.append(td);
+    });
+    tb.append(tr);
+  });
+  caja.append(tb);
+}
+
+function pintarVideo(i){
+  if (!document.body.classList.contains("video")) return;
+  const s = D.segmentos[i];
+  if (!s) return;
+  const v = D.voces[s.voz];
+  const q = document.getElementById("v-quien");
+  q.textContent = v ? v.nombre : s.voz;
+  q.style.color = "var(--" + (v ? v.color : "suave") + ")";
+  document.getElementById("v-texto").textContent = s.texto;
+  document.getElementById("v-es").textContent = s.es || "";
+  pintarTablaFoco((D.focos || [])[i]);
+}
+
+function abrirVideo(){
+  document.body.classList.add("video");
+  vFoco = "__";                       // fuerza el repintado de la tabla
+  pintarVideo(Math.max(0, indice));
+  if (audio.paused) audio.play().catch(()=>{});
+  sincroBotones();
+}
+function cerrarVideo(){ document.body.classList.remove("video"); }
+function sincroBotones(){
+  const txt = audio.paused ? "▶" : "⏸";
+  document.getElementById("v-play").textContent = txt;
+}
+
+document.getElementById("btn-video").onclick = abrirVideo;
+document.getElementById("v-salir").onclick = cerrarVideo;
+document.getElementById("v-play").onclick = () => {
+  if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
+};
+document.getElementById("v-atras").onclick  = () => { audio.currentTime -= 5; };
+document.getElementById("v-alante").onclick = () => { audio.currentTime += 5; };
+document.getElementById("v-barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+audio.addEventListener("play", sincroBotones);
+audio.addEventListener("pause", sincroBotones);
+audio.addEventListener("ended", () => { play.textContent = "▶ Escuchar"; });
+
+const play = document.getElementById("play");
+play.onclick = () => {
+  if (audio.paused){ audio.play(); play.textContent = "⏸ Pausa"; }
+  else { audio.pause(); play.textContent = "▶ Escuchar"; }
+};
+document.getElementById("barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+
+function reproducirSuelto(i){
+  audio.pause(); play.textContent = "▶ Escuchar";
+  if (sueltoActual) sueltoActual.pause();
+  sueltoActual = new Audio("audio/" + D.segmentos[i].archivo);
+  sueltoActual.playbackRate = audio.playbackRate;
+  sueltoActual.play().catch(()=>{});
+  marcar(i);
+}
+
+function alterna(id, clase){
+  const b = document.getElementById(id);
+  b.classList.add("on");
+  b.onclick = () => { document.body.classList.toggle(clase); b.classList.toggle("on"); };
+}
+if (D.segmentos.some(s => s.py)) alterna("btn-py","sin-py");
+else document.getElementById("btn-py").style.display = "none";
+alterna("btn-es","sin-es"); alterna("btn-extra","sin-extra");
+
+/* chuletas: tablas del guion, encima de la transcripción */
+const tablas = D.tablas || [];
+if (tablas.length) {
+  const zona = document.getElementById("tablas");
+  tablas.forEach(t => {
+    const caja = document.createElement("div"); caja.className = "tabla";
+    const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+    const tb = document.createElement("table");
+    if (t.cabecera && t.cabecera.length) {
+      const tr = document.createElement("tr");
+      t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+      tb.append(tr);
+    }
+    /* filas_es: la traducción celda a celda, con la misma forma que filas.
+       Va con clase "es", así que el botón Español la enseña y la esconde
+       igual que las traducciones de la transcripción. */
+    (t.filas || []).forEach((f, iF) => {
+      const tr = document.createElement("tr");
+      const fes = (t.filas_es || [])[iF] || [];
+      f.forEach((c, iC) => {
+        const td = document.createElement("td");
+        td.append(document.createTextNode(c));
+        if (fes[iC]) {
+          td.append(document.createElement("br"));
+          const s = document.createElement("span");
+          s.className = "es"; s.textContent = fes[iC];
+          td.append(s);
+        }
+        tr.append(td);
+      });
+      tb.append(tr);
+    });
+    caja.append(tb);
+    if (t.nota) { const n = document.createElement("p"); n.className = "nota"; n.textContent = t.nota; caja.append(n); }
+    zona.append(caja);
+  });
+  alterna("btn-tablas","sin-tablas");
+} else document.getElementById("btn-tablas").style.display = "none";
+
+/* cierra el círculo: del episodio a las preguntas de sus propios temas */
+if (D.temas && D.temas.length){
+  const a = document.createElement("a");
+  a.href = "../../../examen/bachillerato.html?temas=" + D.temas.join(",");
+  const b = document.createElement("b"); b.textContent = "📝 Practicar este episodio";
+  const s2 = document.createElement("small");
+  s2.textContent = "Las preguntas de los " + D.temas.length + " temas que acabas de oír, con corrección al instante.";
+  a.append(b, s2);
+  document.getElementById("practicar").append(a);
+}
+
+/* velocidad: rota 1 → 1,25 → 1,5 → 2 → 0,8; se recuerda entre episodios */
+const VELOCIDADES = [1, 1.25, 1.5, 2, 0.8];
+const btnVel = document.getElementById("btn-vel");
+function ponerVelocidad(v){
+  audio.playbackRate = v;
+  if (sueltoActual) sueltoActual.playbackRate = v;
+  btnVel.textContent = String(v).replace(".", ",") + "×";
+  btnVel.classList.toggle("on", v !== 1);
+  document.getElementById("v-vel").textContent = btnVel.textContent;
+  try{ localStorage.setItem("vastoria_velocidad", String(v)); }catch(e){}
+}
+function rotarVelocidad(){
+  const i = VELOCIDADES.indexOf(audio.playbackRate);
+  ponerVelocidad(VELOCIDADES[(i + 1) % VELOCIDADES.length]);
+}
+btnVel.onclick = rotarVelocidad;
+document.getElementById("v-vel").onclick = rotarVelocidad;
+try{
+  const guardada = parseFloat(localStorage.getItem("vastoria_velocidad"));
+  if (VELOCIDADES.includes(guardada)) ponerVelocidad(guardada);
+}catch(e){}
+
+addEventListener("keydown", e => {
+  if (e.code === "Space"){ e.preventDefault(); play.click(); }
+  if (e.key === "ArrowRight") audio.currentTime += 5;
+  if (e.key === "ArrowLeft")  audio.currentTime -= 5;
+  if (e.key === "Escape") cerrarVideo();
+  if (e.key === "v" || e.key === "V"){
+    document.body.classList.contains("video") ? cerrarVideo() : abrirVideo();
+  }
+});
+</script>
+</body>
+</html>

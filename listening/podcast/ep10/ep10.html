@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English for the Exam · Inglés para el examen · Relative clauses and question tags</title>
+<style>
+ :root{--bg:#f6f7f9;--panel:#fff;--texto:#1c2833;--suave:#5D6D7E;--borde:#e2e6ea;
+       --marca:#1A5276;--resalte:#fff3cd;
+       --azul:#1A5276;--verde:#1E8449;--naranja:#D35400;--morado:#6C3483;
+       --celeste:#2E86C1;--dorado:#B7950B;}
+ @media (prefers-color-scheme:dark){
+  :root{--bg:#14181d;--panel:#1c2229;--texto:#e8ecef;--suave:#9aa7b4;--borde:#2b333c;
+        --marca:#5dade2;--resalte:#3d3a1f;
+        --azul:#5dade2;--verde:#52be80;--naranja:#e59866;--morado:#bb8fce;
+        --celeste:#5dade2;--dorado:#d4ac0d;}}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--texto);
+      font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55}
+ header{position:sticky;top:0;z-index:20;background:var(--panel);
+        border-bottom:1px solid var(--borde);padding:.7rem 1rem;
+        box-shadow:0 1px 8px rgba(0,0,0,.06)}
+ .fila{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;
+       max-width:820px;margin:0 auto}
+ h1{font-size:1rem;margin:0;color:var(--marca);white-space:nowrap}
+ h1 small{color:var(--suave);font-weight:400}
+ button{border:1px solid var(--borde);background:var(--bg);color:var(--texto);
+        border-radius:8px;padding:.4rem .7rem;cursor:pointer;font:inherit;font-size:.85rem}
+ button:hover{border-color:var(--marca);color:var(--marca)}
+ button.on{background:var(--marca);color:#fff;border-color:var(--marca)}
+ #barra{flex:1 1 8rem;height:6px;background:var(--borde);border-radius:3px;
+        cursor:pointer;min-width:6rem;position:relative}
+ #progreso{height:100%;width:0;background:var(--marca);border-radius:3px}
+ #reloj{font-size:.8rem;color:var(--suave);font-variant-numeric:tabular-nums}
+ main{max-width:820px;margin:0 auto;padding:1rem}
+ .ficha{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:1rem;margin-bottom:1.2rem}
+ .ficha h2{margin:.2rem 0 .4rem;font-size:1.3rem;color:var(--marca)}
+ #practicar a{display:block;text-decoration:none;background:var(--panel);
+   border:1px solid var(--borde);border-left:4px solid var(--verde);border-radius:12px;
+   padding:.9rem 1.1rem;margin:1.4rem 0 .4rem;color:var(--texto)}
+ #practicar a:hover{border-color:var(--verde)}
+ #practicar b{color:var(--verde);display:block;font-size:1.05rem}
+ #practicar small{color:var(--suave)}
+ .ficha p{margin:.3rem 0;color:var(--suave);font-size:.9rem}
+ .seg{display:flex;gap:.7rem;padding:.55rem .7rem;border-radius:8px;cursor:pointer}
+ .seg:hover{background:rgba(127,127,127,.08)}
+ .seg.activo{background:var(--resalte)}
+ .quien{flex:0 0 5.5rem;font-size:.72rem;text-transform:uppercase;
+        letter-spacing:.03em;padding-top:.35rem;color:var(--suave)}
+ .cuerpo{flex:1;min-width:0}
+ .zh{font-size:1.25rem}
+ .py{font-size:.85rem;color:var(--naranja)}
+ .es{font-size:.88rem;color:var(--suave);font-style:italic}
+ .extra{font-size:.78rem;margin-top:.15rem}
+ .nuevo{color:var(--verde)}
+ .doc{color:var(--morado)}
+ body.sin-py .py{display:none}
+ body.sin-es .es{display:none}
+ body.sin-extra .extra{display:none}
+ body.sin-tablas #tablas{display:none}
+ /* ---------- chuletas ---------- */
+ #tablas{margin-bottom:1.2rem}
+ .tabla{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:.8rem 1rem;margin-bottom:.8rem;overflow-x:auto}
+ .tabla h3{margin:0 0 .5rem;font-size:1rem;color:var(--marca)}
+ .tabla table{border-collapse:collapse;width:100%;font-size:.9rem}
+ .tabla th,.tabla td{text-align:left;padding:.35rem .6rem;border-bottom:1px solid var(--borde);
+        vertical-align:top}
+ .tabla th{color:var(--suave);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+ .tabla td:first-child{font-weight:600;white-space:nowrap}
+ .tabla td .es{display:block;margin-top:.15rem}
+ .tabla tr:last-child td{border-bottom:none}
+ .tabla .nota{color:var(--suave);font-size:.82rem;margin:.5rem 0 0;font-style:italic}
+ /* ---------- modo vídeo ---------- */
+ #video{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;
+        flex-direction:column;padding:1.2rem clamp(1rem,4vw,3rem)}
+ body.video #video{display:flex}
+ body.video{overflow:hidden}
+ #v-cab{display:flex;align-items:center;gap:.8rem;color:var(--suave);font-size:.85rem}
+ #v-barra{flex:1;height:6px;background:var(--panel);border-radius:3px;cursor:pointer;overflow:hidden}
+ #v-prog{height:100%;width:0;background:var(--marca)}
+ #v-centro{flex:1;display:flex;flex-direction:column;justify-content:center;
+           align-items:center;gap:1rem;text-align:center;min-height:0;overflow-y:auto}
+ #v-quien{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+ #v-texto{font-size:clamp(1.5rem,3.6vw,2.9rem);line-height:1.3;font-weight:600;max-width:22ch}
+ #v-es{font-size:clamp(1rem,1.7vw,1.35rem);color:var(--suave);font-style:italic;max-width:30ch}
+ #v-tabla{width:100%;max-width:960px;margin-top:.4rem}
+ #v-tabla h3{margin:0 0 .4rem;font-size:.9rem;color:var(--marca)}
+ #v-tabla table{border-collapse:collapse;width:100%;font-size:clamp(.72rem,1.1vw,.95rem)}
+ #v-tabla th,#v-tabla td{padding:.3rem .5rem;border-bottom:1px solid var(--borde);
+        text-align:left;vertical-align:top;opacity:.42}
+ #v-tabla th{font-size:.72rem;text-transform:uppercase;color:var(--suave);opacity:.6}
+ #v-tabla tr.foco td{opacity:1;background:var(--resalte)}
+ #v-tabla td .es{display:block;font-size:.88em}
+ #v-pie{display:flex;align-items:center;justify-content:center;gap:.6rem;padding-top:.8rem}
+ #v-pie button{font-size:1rem;padding:.45rem .9rem}
+ #v-salir{margin-left:auto}
+ @media(max-width:700px){ #v-texto{max-width:100%} #v-tabla{display:none} }
+ footer{color:var(--suave);font-size:.8rem;text-align:center;padding:2rem 1rem}
+ kbd{background:var(--panel);border:1px solid var(--borde);border-radius:4px;padding:0 .3rem}
+</style>
+</head>
+<body>
+<header>
+ <div class="fila">
+  <h1>English for the Exam · Inglés para el examen <small>· ep. 10</small></h1>
+  <button id="play">▶ Escuchar</button>
+  <div id="barra"><div id="progreso"></div></div>
+  <span id="reloj">0:00</span>
+  <button id="btn-py">Romanización</button>
+  <button id="btn-es">Español</button>
+  <button id="btn-extra">Notas</button>
+  <button id="btn-tablas">📋 Tablas</button>
+  <button id="btn-video">🎬 Ver como vídeo</button>
+  <button id="btn-vel" title="Velocidad: 1× · 1,25× · 1,5× · 2× · 0,8×">1×</button>
+ </div>
+</header>
+
+<div id="video">
+ <div id="v-cab">
+  <b>ep. 10</b>
+  <span id="v-titulo">Oraciones de relativo y question tags</span>
+  <div id="v-barra"><div id="v-prog"></div></div>
+  <span id="v-reloj">0:00</span>
+ </div>
+ <div id="v-centro">
+  <div id="v-quien"></div>
+  <div id="v-texto"></div>
+  <div id="v-es"></div>
+  <div id="v-tabla"></div>
+ </div>
+ <div id="v-pie">
+  <button id="v-atras" title="Atrás 5 s">⏪</button>
+  <button id="v-play">▶</button>
+  <button id="v-alante" title="Adelante 5 s">⏩</button>
+  <button id="v-vel" title="Velocidad">1×</button>
+  <button id="v-salir">✕ Salir</button>
+ </div>
+</div>
+<main>
+ <div class="ficha">
+  <h2>Relative clauses and question tags · Oraciones de relativo y question tags</h2>
+  <p>nivel B1-B2 · 75 frases · 6:25</p>
+  <p>Who, which, that, whose, where y when; cuándo se puede omitir el relativo; la diferencia entre defining y non-defining (las comas cambian el significado y prohíben that). Y las question tags: la fórmula, el auxiliar que toca, y las cinco excepciones. Práctica con pausas. Cubre 'Defining and non-defining relative clauses' y 'Use of question tags'.</p>
+  <p style="color:var(--morado)">Morado = frase que ya viene en tu documento de vocabulario ·
+     <span style="color:var(--verde)">verde = palabra nueva</span></p>
+ </div>
+ <div id="tablas"></div>
+ <div id="texto"></div>
+ <div id="practicar"></div>
+ <footer>
+  Clic en cualquier frase para oírla suelta · <kbd>espacio</kbd> reproduce o pausa · <kbd>←</kbd> <kbd>→</kbd> saltan 5 s · el botón de velocidad rota 1×, 1,25×, 1,5×, 2×, 0,8×<br>
+  VASTORIA — voces de Microsoft (edge-tts): en-US-AndrewMultilingual, en-US-Ava, es-PE-Camila
+ </footer>
+</main>
+<script>
+const D = {"segmentos": [{"voz": "profesor", "texto": "Inglés para el examen, episodio diez: oraciones de relativo y question tags.", "es": "", "archivo": "001.mp3"}, {"voz": "profesor", "texto": "Una oración de relativo es una frase que cuelga de un sustantivo para decir cuál, o para añadir algo sobre él. El que, la que, cuyo. En inglés el relativo se elige según de qué hablamos.", "es": "", "archivo": "002.mp3"}, {"voz": "profesor", "texto": "Who para personas.", "es": "", "archivo": "003.mp3"}, {"voz": "ava", "texto": "The woman who lives next door is a doctor.", "es": "La mujer que vive al lado es doctora.", "archivo": "004.mp3"}, {"voz": "profesor", "texto": "Which para cosas y animales.", "es": "", "archivo": "005.mp3"}, {"voz": "ava", "texto": "This is the book which I told you about.", "es": "Este es el libro del que te hablé.", "archivo": "006.mp3"}, {"voz": "profesor", "texto": "That vale para las dos, personas y cosas, pero con una condición que verás en un minuto.", "es": "", "archivo": "007.mp3"}, {"voz": "ava", "texto": "The man that called was my boss. The film that I saw was great.", "es": "El hombre que llamó era mi jefe. La película que vi fue genial.", "archivo": "008.mp3"}, {"voz": "profesor", "texto": "Whose para posesión: cuyo, cuya.", "es": "", "archivo": "009.mp3"}, {"voz": "ava", "texto": "That's the man whose car was stolen.", "es": "Ese es el hombre cuyo carro robaron.", "archivo": "010.mp3"}, {"voz": "profesor", "texto": "Where para lugares, when para momentos.", "es": "", "archivo": "011.mp3"}, {"voz": "ava", "texto": "This is the town where I was born. I remember the day when we met.", "es": "Este es el pueblo donde nací. Recuerdo el día en que nos conocimos.", "archivo": "012.mp3"}, {"voz": "profesor", "texto": "Ahora la distinción que pide el temario: defining y non-defining. Es la diferencia entre identificar y añadir.", "es": "", "archivo": "013.mp3"}, {"voz": "profesor", "texto": "Defining, sin comas: la oración de relativo dice de cuál hablamos. Sin ella, la frase no se entiende.", "es": "", "archivo": "014.mp3"}, {"voz": "ava", "texto": "My brother who lives in Madrid is visiting us.", "es": "Mi hermano que vive en Madrid nos visita. (tengo varios hermanos: este, el de Madrid)", "archivo": "015.mp3"}, {"voz": "profesor", "texto": "Tengo varios hermanos, y hablo del que vive en Madrid. La relativa identifica.", "es": "", "archivo": "016.mp3"}, {"voz": "profesor", "texto": "Non-defining, entre comas: es información extra. Se podría quitar.", "es": "", "archivo": "017.mp3"}, {"voz": "ava", "texto": "My brother, who lives in Madrid, is visiting us.", "es": "Mi hermano, que vive en Madrid, nos visita. (tengo uno solo; lo de Madrid es un dato extra)", "archivo": "018.mp3"}, {"voz": "profesor", "texto": "Tengo un solo hermano, y de paso te cuento que vive en Madrid. Las comas cambian cuántos hermanos tengo.", "es": "", "archivo": "019.mp3"}, {"voz": "profesor", "texto": "Y aquí la regla del examen: entre comas, nunca that. Solo who o which.", "es": "", "archivo": "020.mp3"}, {"voz": "ava", "texto": "My brother, that lives in Madrid, is visiting.", "es": "✗ that entre comas", "archivo": "021.mp3"}, {"voz": "profesor", "texto": "Mal. Correcto:", "es": "", "archivo": "022.mp3"}, {"voz": "ava", "texto": "My brother, who lives in Madrid, is visiting.", "es": "Mi hermano, que vive en Madrid, nos visita.", "archivo": "023.mp3"}, {"voz": "profesor", "texto": "Última regla de relativos: cuándo se puede omitir. Solo en defining, y solo cuando el relativo es el objeto, es decir, cuando después viene un sujeto.", "es": "", "archivo": "024.mp3"}, {"voz": "ava", "texto": "The film which I saw was great. The film I saw was great.", "es": "La película que vi fue genial. (which se puede quitar: después viene I)", "archivo": "025.mp3"}, {"voz": "profesor", "texto": "Which I saw: después de which viene I, un sujeto. Se puede quitar. Pero:", "es": "", "archivo": "026.mp3"}, {"voz": "ava", "texto": "The man who called was my boss.", "es": "El hombre que llamó era mi jefe. (who NO se puede quitar: es el sujeto de called)", "archivo": "027.mp3"}, {"voz": "profesor", "texto": "Who called: who es el sujeto de called. Si lo quitas, the man called was my boss, no tiene sentido. Truco: si después del relativo hay un verbo, no se quita; si hay un sujeto, sí.", "es": "", "archivo": "028.mp3"}, {"voz": "profesor", "texto": "Segunda parte: question tags. Esas coletillas del final: ¿no?, ¿verdad? En inglés no son una palabra fija: se construyen con el auxiliar de la frase.", "es": "", "archivo": "029.mp3"}, {"voz": "profesor", "texto": "La fórmula: frase afirmativa, tag negativa. Frase negativa, tag afirmativa. Y el auxiliar es el mismo de la frase.", "es": "", "archivo": "030.mp3"}, {"voz": "ava", "texto": "You're from Peru, aren't you?", "es": "Eres de Perú, ¿no?", "archivo": "031.mp3"}, {"voz": "ava", "texto": "She doesn't like fish, does she?", "es": "A ella no le gusta el pescado, ¿verdad?", "archivo": "032.mp3"}, {"voz": "ava", "texto": "He can swim, can't he?", "es": "Él sabe nadar, ¿no?", "archivo": "033.mp3"}, {"voz": "ava", "texto": "You have finished, haven't you?", "es": "Has terminado, ¿no?", "archivo": "034.mp3"}, {"voz": "profesor", "texto": "Y cuando la frase no muestra el auxiliar, porque es presente o pasado simple, aparece do, does o did. Igual que en las preguntas del episodio dos.", "es": "", "archivo": "035.mp3"}, {"voz": "ava", "texto": "They went home, didn't they? She works here, doesn't she?", "es": "Se fueron a casa, ¿no? Ella trabaja aquí, ¿verdad?", "archivo": "036.mp3"}, {"voz": "profesor", "texto": "Las excepciones, que son justo las que salen en el examen. Una: I am. No existe amn't, así que se usa aren't I.", "es": "", "archivo": "037.mp3"}, {"voz": "ava", "texto": "I'm late, aren't I?", "es": "Llego tarde, ¿no?", "archivo": "038.mp3"}, {"voz": "profesor", "texto": "Dos: let's. Siempre shall we.", "es": "", "archivo": "039.mp3"}, {"voz": "ava", "texto": "Let's go, shall we?", "es": "Vamos, ¿sí?", "archivo": "040.mp3"}, {"voz": "profesor", "texto": "Tres: imperativos. Will you o can you.", "es": "", "archivo": "041.mp3"}, {"voz": "ava", "texto": "Close the door, will you?", "es": "Cierra la puerta, ¿quieres?", "archivo": "042.mp3"}, {"voz": "profesor", "texto": "Cuatro: there is. El tag repite there.", "es": "", "archivo": "043.mp3"}, {"voz": "ava", "texto": "There's a problem, isn't there?", "es": "Hay un problema, ¿no?", "archivo": "044.mp3"}, {"voz": "profesor", "texto": "Cinco: palabras negativas como never o nobody hacen la frase negativa, así que el tag es afirmativo.", "es": "", "archivo": "045.mp3"}, {"voz": "ava", "texto": "You never eat meat, do you? Nobody called, did they?", "es": "Nunca comes carne, ¿verdad? Nadie llamó, ¿no?", "archivo": "046.mp3"}, {"voz": "profesor", "texto": "Y nobody, everybody, someone, van con they en el tag.", "es": "", "archivo": "047.mp3"}, {"voz": "profesor", "texto": "Practica. Primero relativos: Ava dice la frase con hueco y tú dices el relativo. Luego tags: Ava dice la frase y tú añades la coletilla.", "es": "", "archivo": "048.mp3"}, {"voz": "ava", "texto": "The woman… lives next door is a doctor.", "es": "→ ¿qué relativo?", "pausa": 3, "archivo": "049.mp3"}, {"voz": "ava", "texto": "The woman who lives next door is a doctor.", "es": "La mujer que vive al lado es doctora.", "archivo": "050.mp3"}, {"voz": "profesor", "texto": "Persona: who.", "es": "", "archivo": "051.mp3"}, {"voz": "ava", "texto": "That's the man… car was stolen.", "es": "→ ¿qué relativo?", "pausa": 3, "archivo": "052.mp3"}, {"voz": "ava", "texto": "That's the man whose car was stolen.", "es": "Ese es el hombre cuyo carro robaron.", "archivo": "053.mp3"}, {"voz": "profesor", "texto": "Posesión: whose.", "es": "", "archivo": "054.mp3"}, {"voz": "ava", "texto": "My brother, … lives in Madrid, is visiting.", "es": "→ ¿who o that?", "pausa": 3, "archivo": "055.mp3"}, {"voz": "ava", "texto": "My brother, who lives in Madrid, is visiting.", "es": "Mi hermano, que vive en Madrid, nos visita.", "archivo": "056.mp3"}, {"voz": "profesor", "texto": "Entre comas: who, nunca that.", "es": "", "archivo": "057.mp3"}, {"voz": "ava", "texto": "This is the town… I was born.", "es": "→ ¿qué relativo?", "pausa": 3, "archivo": "058.mp3"}, {"voz": "ava", "texto": "This is the town where I was born.", "es": "Este es el pueblo donde nací.", "archivo": "059.mp3"}, {"voz": "profesor", "texto": "Lugar: where.", "es": "", "archivo": "060.mp3"}, {"voz": "ava", "texto": "You're from Peru, …", "es": "→ añade la tag", "pausa": 3, "archivo": "061.mp3"}, {"voz": "ava", "texto": "You're from Peru, aren't you?", "es": "Eres de Perú, ¿no?", "archivo": "062.mp3"}, {"voz": "ava", "texto": "They went home, …", "es": "→ añade la tag", "pausa": 3, "archivo": "063.mp3"}, {"voz": "ava", "texto": "They went home, didn't they?", "es": "Se fueron a casa, ¿no?", "archivo": "064.mp3"}, {"voz": "profesor", "texto": "Past simple sin auxiliar visible: didn't they.", "es": "", "archivo": "065.mp3"}, {"voz": "ava", "texto": "I'm late, …", "es": "→ añade la tag", "pausa": 3, "archivo": "066.mp3"}, {"voz": "ava", "texto": "I'm late, aren't I?", "es": "Llego tarde, ¿no?", "archivo": "067.mp3"}, {"voz": "ava", "texto": "Let's go, …", "es": "→ añade la tag", "pausa": 3, "archivo": "068.mp3"}, {"voz": "ava", "texto": "Let's go, shall we?", "es": "Vamos, ¿sí?", "archivo": "069.mp3"}, {"voz": "ava", "texto": "She never calls, …", "es": "→ añade la tag", "pausa": 3, "archivo": "070.mp3"}, {"voz": "ava", "texto": "She never calls, does she?", "es": "Nunca llama, ¿verdad?", "archivo": "071.mp3"}, {"voz": "profesor", "texto": "Never hace la frase negativa: tag afirmativa, does she.", "es": "", "archivo": "072.mp3"}, {"voz": "profesor", "texto": "Resumen. Who personas, which cosas, whose posesión, where lugares. Entre comas, información extra y nunca that. El relativo se omite solo si después viene un sujeto.", "es": "", "archivo": "073.mp3"}, {"voz": "profesor", "texto": "Tags: el auxiliar de la frase, al revés. Aren't I, shall we, will you, isn't there, y never o nobody piden tag afirmativa.", "es": "", "archivo": "074.mp3"}, {"voz": "profesor", "texto": "En el próximo episodio: gerundio o infinitivo, y los multiword verbs. Nos vemos.", "es": "", "archivo": "075.mp3"}], "voces": {"profesor": {"nombre": "Profesor", "edge": "en-US-AndrewMultilingualNeural", "color": "azul", "edge_es": "en-US-AndrewMultilingualNeural"}, "ava": {"nombre": "Ava", "edge": "en-US-AvaNeural", "color": "verde", "edge_es": "es-PE-CamilaNeural"}}, "tiempos": [{"inicio": 0.0, "fin": 5.64}, {"inicio": 6.144, "fin": 18.672}, {"inicio": 19.176, "fin": 21.048}, {"inicio": 21.552, "fin": 24.336}, {"inicio": 24.84, "fin": 27.12}, {"inicio": 27.624, "fin": 29.976}, {"inicio": 30.48, "fin": 36.336}, {"inicio": 36.84, "fin": 41.208}, {"inicio": 41.712, "fin": 45.024}, {"inicio": 45.528, "fin": 48.192}, {"inicio": 48.696, "fin": 51.744}, {"inicio": 52.248, "fin": 56.424}, {"inicio": 56.928, "fin": 64.344}, {"inicio": 64.848, "fin": 72.792}, {"inicio": 73.296, "fin": 76.176}, {"inicio": 76.68, "fin": 81.912}, {"inicio": 82.416, "fin": 87.792}, {"inicio": 88.296, "fin": 91.824}, {"inicio": 92.328, "fin": 98.856}, {"inicio": 99.36, "fin": 104.688}, {"inicio": 105.192, "fin": 108.672}, {"inicio": 109.176, "fin": 111.048}, {"inicio": 111.552, "fin": 114.888}, {"inicio": 115.392, "fin": 125.76}, {"inicio": 126.264, "fin": 130.368}, {"inicio": 130.872, "fin": 138.072}, {"inicio": 138.576, "fin": 140.88}, {"inicio": 141.384, "fin": 155.592}, {"inicio": 156.096, "fin": 167.328}, {"inicio": 167.832, "fin": 177.096}, {"inicio": 177.6, "fin": 179.496}, {"inicio": 180.0, "fin": 182.16}, {"inicio": 182.664, "fin": 184.536}, {"inicio": 185.04, "fin": 186.984}, {"inicio": 187.488, "fin": 196.992}, {"inicio": 197.496, "fin": 201.144}, {"inicio": 201.648, "fin": 210.48}, {"inicio": 210.984, "fin": 212.856}, {"inicio": 213.36, "fin": 216.0}, {"inicio": 216.504, "fin": 218.376}, {"inicio": 218.88, "fin": 221.976}, {"inicio": 222.48, "fin": 224.352}, {"inicio": 224.856, "fin": 228.504}, {"inicio": 229.008, "fin": 230.88}, {"inicio": 231.384, "fin": 237.768}, {"inicio": 238.272, "fin": 241.92}, {"inicio": 242.424, "fin": 246.96}, {"inicio": 247.464, "fin": 257.232}, {"inicio": 257.736, "fin": 260.592}, {"inicio": 264.12, "fin": 266.904}, {"inicio": 267.408, "fin": 269.28}, {"inicio": 269.784, "fin": 272.424}, {"inicio": 275.952, "fin": 278.616}, {"inicio": 279.12, "fin": 281.136}, {"inicio": 281.64, "fin": 284.784}, {"inicio": 288.312, "fin": 291.648}, {"inicio": 292.152, "fin": 294.528}, {"inicio": 295.032, "fin": 297.84}, {"inicio": 301.368, "fin": 303.648}, {"inicio": 304.152, "fin": 306.024}, {"inicio": 306.528, "fin": 308.4}, {"inicio": 311.928, "fin": 313.824}, {"inicio": 314.328, "fin": 316.2}, {"inicio": 319.728, "fin": 321.6}, {"inicio": 322.104, "fin": 325.608}, {"inicio": 326.112, "fin": 327.984}, {"inicio": 331.512, "fin": 333.384}, {"inicio": 333.888, "fin": 335.76}, {"inicio": 339.288, "fin": 341.16}, {"inicio": 341.664, "fin": 343.536}, {"inicio": 347.064, "fin": 348.936}, {"inicio": 349.44, "fin": 354.552}, {"inicio": 355.056, "fin": 367.776}, {"inicio": 368.28, "fin": 378.408}, {"inicio": 378.912, "fin": 385.224}], "tablas": [{"titulo": "Los pronombres relativos", "cabecera": ["Relativo", "Para", "Ejemplo"], "filas": [["who (o that)", "personas", "The woman who lives next door is a doctor."], ["which (o that)", "cosas y animales", "This is the book which I told you about."], ["that", "personas o cosas, solo en defining", "The man that called was my boss."], ["whose", "posesión (cuyo)", "That's the man whose car was stolen."], ["where", "lugares (= in which)", "This is the town where I was born."], ["when", "momentos", "I remember the day when we met."]], "filas_es": [["que, quien", "", "La mujer que vive al lado es médica."], ["que, el cual", "", "Este es el libro del que te hablé."], ["que", "", "El hombre que llamó era mi jefe."], ["cuyo", "", "Ese es el hombre a quien le robaron el coche."], ["donde", "", "Este es el pueblo donde nací."], ["cuando", "", "Recuerdo el día en que nos conocimos."]]}, {"titulo": "Defining vs. non-defining", "cabecera": ["", "Defining (sin comas)", "Non-defining (entre comas)"], "filas": [["Qué hace", "Identifica de cuál hablamos: sin ella la frase no se entiende", "Añade información extra: se puede quitar"], ["Ejemplo", "My brother who lives in Madrid is visiting. (tengo varios hermanos)", "My brother, who lives in Madrid, is visiting. (tengo uno solo)"], ["that", "Sí: The film that I saw…", "NUNCA: My brother, that lives… ✗"], ["Omitir el relativo", "Sí, si es objeto: The film (which) I saw was great.", "Nunca"]], "nota": "Se puede omitir el relativo solo cuando después viene un sujeto: the film [which] I saw. No cuando el relativo ES el sujeto: the man who called (no se puede quitar who)."}, {"titulo": "Question tags: la fórmula", "cabecera": ["Frase", "Tag", "Regla"], "filas": [["You're from Peru, …", "aren't you?", "afirmativa → tag negativa, mismo auxiliar (be)"], ["She doesn't like fish, …", "does she?", "negativa → tag afirmativa"], ["They went home, …", "didn't they?", "past simple sin auxiliar visible → did"], ["He can swim, …", "can't he?", "modal → el mismo modal"], ["You have finished, …", "haven't you?", "perfecto → have"], ["It will rain, …", "won't it?", "will → won't"]], "filas_es": [["Eres de Perú, …", "¿verdad?", ""], ["No le gusta el pescado, …", "¿verdad?", ""], ["Se fueron a casa, …", "¿verdad?", ""], ["Sabe nadar, …", "¿verdad?", ""], ["Has terminado, …", "¿verdad?", ""], ["Va a llover, …", "¿verdad?", ""]]}, {"titulo": "Las excepciones que caen en el examen", "cabecera": ["Frase", "Tag", "Por qué"], "filas": [["I'm late, …", "aren't I?", "no existe amn't"], ["Let's go, …", "shall we?", "let's siempre → shall we"], ["Close the door, …", "will you? / can you?", "imperativo → will / can / could you"], ["There is a problem, …", "isn't there?", "there is → there"], ["Nobody called, …", "did they?", "nobody / everyone → they; nobody ya es negativo → tag afirmativa"], ["I never eat meat, …", "do you? (tag afirmativa)", "never hace la frase negativa"]], "filas_es": [["Llego tarde, …", "¿verdad?", ""], ["Vamos, …", "¿vale?", ""], ["Cierra la puerta, …", "¿quieres?", ""], ["Hay un problema, …", "¿verdad?", ""], ["No llamó nadie, …", "¿verdad?", ""], ["Nunca como carne, …", "¿y tú?", ""]]}], "temas": ["relative_clauses", "question_tags"], "focos": [null, null, null, {"t": 0, "f": 0}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 2}, {"t": 0, "f": 3}, {"t": 0, "f": 3}, {"t": 0, "f": 3}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 2, "f": 1}, {"t": 2, "f": 0}, {"t": 2, "f": 1}, {"t": 2, "f": 3}, {"t": 2, "f": 4}, {"t": 2, "f": 4}, {"t": 2, "f": 2}, {"t": 3, "f": 0}, {"t": 3, "f": 0}, {"t": 3, "f": 1}, {"t": 3, "f": 1}, {"t": 3, "f": 1}, {"t": 3, "f": 2}, {"t": 3, "f": 2}, {"t": 3, "f": 3}, {"t": 3, "f": 3}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 3}, {"t": 0, "f": 3}, {"t": 0, "f": 3}, {"t": 0, "f": 3}, {"t": 0, "f": 3}, {"t": 0, "f": 3}, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 2}, {"t": 2, "f": 2}, {"t": 2, "f": 2}, {"t": 3, "f": 0}, {"t": 3, "f": 0}, {"t": 3, "f": 1}, {"t": 3, "f": 1}, {"t": 3, "f": 1}, {"t": 2, "f": 1}, {"t": 3, "f": 5}, {"t": 3, "f": 5}, {"t": 3, "f": 3}, {"t": 3, "f": 3}]};
+const audio = new Audio("ep10.mp3");
+const cont = document.getElementById("texto");
+let indice = -1, sueltoActual = null;
+
+D.segmentos.forEach((s, i) => {
+  const d = document.createElement("div");
+  d.className = "seg"; d.dataset.i = i;
+  const q = document.createElement("div");
+  q.className = "quien";
+  q.textContent = D.voces[s.voz] ? D.voces[s.voz].nombre : s.voz;
+  q.style.color = "var(--" + (D.voces[s.voz] ? D.voces[s.voz].color : "suave") + ")";
+  const c = document.createElement("div"); c.className = "cuerpo";
+  const zh = document.createElement("div"); zh.className = "zh"; zh.textContent = s.texto;
+  c.append(zh);
+  if (s.py) { const py = document.createElement("div"); py.className = "py"; py.textContent = s.py; c.append(py); }
+  const es = document.createElement("div"); es.className = "es"; es.textContent = s.es;
+  c.append(es);
+  if (s.nuevo) { const e = document.createElement("div"); e.className = "extra nuevo"; e.textContent = "◆ " + s.nuevo; c.append(e); }
+  if (s.doc)   { const e = document.createElement("div"); e.className = "extra doc";   e.textContent = "▪ en tu documento: " + s.doc; c.append(e); }
+  d.append(q, c);
+  d.onclick = () => reproducirSuelto(i);
+  cont.append(d);
+});
+
+function fmt(t){ t=Math.max(0,t|0); return (t/60|0)+":"+String(t%60).padStart(2,"0"); }
+
+function marcar(i){
+  if (i === indice) return;
+  document.querySelectorAll(".seg.activo").forEach(n=>n.classList.remove("activo"));
+  indice = i;
+  const n = cont.children[i];
+  if (n){ n.classList.add("activo");
+    const r = n.getBoundingClientRect();
+    if (r.top < 90 || r.bottom > innerHeight-40) n.scrollIntoView({block:"center",behavior:"smooth"});
+  }
+  pintarVideo(i);
+}
+
+audio.addEventListener("timeupdate", () => {
+  const t = audio.currentTime;
+  const pct = (100*t/(audio.duration||1))+"%";
+  document.getElementById("progreso").style.width = pct;
+  document.getElementById("reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  if (document.body.classList.contains("video")){
+    document.getElementById("v-prog").style.width = pct;
+    document.getElementById("v-reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  }
+  const i = D.tiempos.findIndex(s => t >= s.inicio && t < s.fin);
+  if (i >= 0) marcar(i);
+});
+
+/* ================= modo vídeo =================
+   La misma línea de tiempo, puesta en pantalla como un explicativo: la frase
+   grande, su traducción debajo y la tabla que se está explicando al lado, con
+   la fila encendida. El foco viene calculado desde historia.py (D.focos). */
+let vFoco = "";
+function pintarTablaFoco(foco){
+  const caja = document.getElementById("v-tabla");
+  const clave = foco ? foco.t + ":" + foco.f : "";
+  if (clave === vFoco) return;
+  vFoco = clave;
+  caja.innerHTML = "";
+  if (!foco) return;
+  const t = (D.tablas || [])[foco.t];
+  if (!t) return;
+  const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+  const tb = document.createElement("table");
+  if (t.cabecera && t.cabecera.length){
+    const tr = document.createElement("tr");
+    t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+    tb.append(tr);
+  }
+  (t.filas || []).forEach((f, iF) => {
+    const tr = document.createElement("tr");
+    if (iF === foco.f) tr.className = "foco";
+    const fes = (t.filas_es || [])[iF] || [];
+    f.forEach((c, iC) => {
+      const td = document.createElement("td");
+      td.append(document.createTextNode(c));
+      if (fes[iC]){
+        const s = document.createElement("span");
+        s.className = "es"; s.textContent = fes[iC];
+        td.append(s);
+      }
+      tr.append(td);
+    });
+    tb.append(tr);
+  });
+  caja.append(tb);
+}
+
+function pintarVideo(i){
+  if (!document.body.classList.contains("video")) return;
+  const s = D.segmentos[i];
+  if (!s) return;
+  const v = D.voces[s.voz];
+  const q = document.getElementById("v-quien");
+  q.textContent = v ? v.nombre : s.voz;
+  q.style.color = "var(--" + (v ? v.color : "suave") + ")";
+  document.getElementById("v-texto").textContent = s.texto;
+  document.getElementById("v-es").textContent = s.es || "";
+  pintarTablaFoco((D.focos || [])[i]);
+}
+
+function abrirVideo(){
+  document.body.classList.add("video");
+  vFoco = "__";                       // fuerza el repintado de la tabla
+  pintarVideo(Math.max(0, indice));
+  if (audio.paused) audio.play().catch(()=>{});
+  sincroBotones();
+}
+function cerrarVideo(){ document.body.classList.remove("video"); }
+function sincroBotones(){
+  const txt = audio.paused ? "▶" : "⏸";
+  document.getElementById("v-play").textContent = txt;
+}
+
+document.getElementById("btn-video").onclick = abrirVideo;
+document.getElementById("v-salir").onclick = cerrarVideo;
+document.getElementById("v-play").onclick = () => {
+  if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
+};
+document.getElementById("v-atras").onclick  = () => { audio.currentTime -= 5; };
+document.getElementById("v-alante").onclick = () => { audio.currentTime += 5; };
+document.getElementById("v-barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+audio.addEventListener("play", sincroBotones);
+audio.addEventListener("pause", sincroBotones);
+audio.addEventListener("ended", () => { play.textContent = "▶ Escuchar"; });
+
+const play = document.getElementById("play");
+play.onclick = () => {
+  if (audio.paused){ audio.play(); play.textContent = "⏸ Pausa"; }
+  else { audio.pause(); play.textContent = "▶ Escuchar"; }
+};
+document.getElementById("barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+
+function reproducirSuelto(i){
+  audio.pause(); play.textContent = "▶ Escuchar";
+  if (sueltoActual) sueltoActual.pause();
+  sueltoActual = new Audio("audio/" + D.segmentos[i].archivo);
+  sueltoActual.playbackRate = audio.playbackRate;
+  sueltoActual.play().catch(()=>{});
+  marcar(i);
+}
+
+function alterna(id, clase){
+  const b = document.getElementById(id);
+  b.classList.add("on");
+  b.onclick = () => { document.body.classList.toggle(clase); b.classList.toggle("on"); };
+}
+if (D.segmentos.some(s => s.py)) alterna("btn-py","sin-py");
+else document.getElementById("btn-py").style.display = "none";
+alterna("btn-es","sin-es"); alterna("btn-extra","sin-extra");
+
+/* chuletas: tablas del guion, encima de la transcripción */
+const tablas = D.tablas || [];
+if (tablas.length) {
+  const zona = document.getElementById("tablas");
+  tablas.forEach(t => {
+    const caja = document.createElement("div"); caja.className = "tabla";
+    const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+    const tb = document.createElement("table");
+    if (t.cabecera && t.cabecera.length) {
+      const tr = document.createElement("tr");
+      t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+      tb.append(tr);
+    }
+    /* filas_es: la traducción celda a celda, con la misma forma que filas.
+       Va con clase "es", así que el botón Español la enseña y la esconde
+       igual que las traducciones de la transcripción. */
+    (t.filas || []).forEach((f, iF) => {
+      const tr = document.createElement("tr");
+      const fes = (t.filas_es || [])[iF] || [];
+      f.forEach((c, iC) => {
+        const td = document.createElement("td");
+        td.append(document.createTextNode(c));
+        if (fes[iC]) {
+          td.append(document.createElement("br"));
+          const s = document.createElement("span");
+          s.className = "es"; s.textContent = fes[iC];
+          td.append(s);
+        }
+        tr.append(td);
+      });
+      tb.append(tr);
+    });
+    caja.append(tb);
+    if (t.nota) { const n = document.createElement("p"); n.className = "nota"; n.textContent = t.nota; caja.append(n); }
+    zona.append(caja);
+  });
+  alterna("btn-tablas","sin-tablas");
+} else document.getElementById("btn-tablas").style.display = "none";
+
+/* cierra el círculo: del episodio a las preguntas de sus propios temas */
+if (D.temas && D.temas.length){
+  const a = document.createElement("a");
+  a.href = "../../../examen/bachillerato.html?temas=" + D.temas.join(",");
+  const b = document.createElement("b"); b.textContent = "📝 Practicar este episodio";
+  const s2 = document.createElement("small");
+  s2.textContent = "Las preguntas de los " + D.temas.length + " temas que acabas de oír, con corrección al instante.";
+  a.append(b, s2);
+  document.getElementById("practicar").append(a);
+}
+
+/* velocidad: rota 1 → 1,25 → 1,5 → 2 → 0,8; se recuerda entre episodios */
+const VELOCIDADES = [1, 1.25, 1.5, 2, 0.8];
+const btnVel = document.getElementById("btn-vel");
+function ponerVelocidad(v){
+  audio.playbackRate = v;
+  if (sueltoActual) sueltoActual.playbackRate = v;
+  btnVel.textContent = String(v).replace(".", ",") + "×";
+  btnVel.classList.toggle("on", v !== 1);
+  document.getElementById("v-vel").textContent = btnVel.textContent;
+  try{ localStorage.setItem("vastoria_velocidad", String(v)); }catch(e){}
+}
+function rotarVelocidad(){
+  const i = VELOCIDADES.indexOf(audio.playbackRate);
+  ponerVelocidad(VELOCIDADES[(i + 1) % VELOCIDADES.length]);
+}
+btnVel.onclick = rotarVelocidad;
+document.getElementById("v-vel").onclick = rotarVelocidad;
+try{
+  const guardada = parseFloat(localStorage.getItem("vastoria_velocidad"));
+  if (VELOCIDADES.includes(guardada)) ponerVelocidad(guardada);
+}catch(e){}
+
+addEventListener("keydown", e => {
+  if (e.code === "Space"){ e.preventDefault(); play.click(); }
+  if (e.key === "ArrowRight") audio.currentTime += 5;
+  if (e.key === "ArrowLeft")  audio.currentTime -= 5;
+  if (e.key === "Escape") cerrarVideo();
+  if (e.key === "v" || e.key === "V"){
+    document.body.classList.contains("video") ? cerrarVideo() : abrirVideo();
+  }
+});
+</script>
+</body>
+</html>

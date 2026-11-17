@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English for the Exam · Inglés para el examen · Reported speech and reporting verbs</title>
+<style>
+ :root{--bg:#f6f7f9;--panel:#fff;--texto:#1c2833;--suave:#5D6D7E;--borde:#e2e6ea;
+       --marca:#1A5276;--resalte:#fff3cd;
+       --azul:#1A5276;--verde:#1E8449;--naranja:#D35400;--morado:#6C3483;
+       --celeste:#2E86C1;--dorado:#B7950B;}
+ @media (prefers-color-scheme:dark){
+  :root{--bg:#14181d;--panel:#1c2229;--texto:#e8ecef;--suave:#9aa7b4;--borde:#2b333c;
+        --marca:#5dade2;--resalte:#3d3a1f;
+        --azul:#5dade2;--verde:#52be80;--naranja:#e59866;--morado:#bb8fce;
+        --celeste:#5dade2;--dorado:#d4ac0d;}}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--texto);
+      font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55}
+ header{position:sticky;top:0;z-index:20;background:var(--panel);
+        border-bottom:1px solid var(--borde);padding:.7rem 1rem;
+        box-shadow:0 1px 8px rgba(0,0,0,.06)}
+ .fila{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;
+       max-width:820px;margin:0 auto}
+ h1{font-size:1rem;margin:0;color:var(--marca);white-space:nowrap}
+ h1 small{color:var(--suave);font-weight:400}
+ button{border:1px solid var(--borde);background:var(--bg);color:var(--texto);
+        border-radius:8px;padding:.4rem .7rem;cursor:pointer;font:inherit;font-size:.85rem}
+ button:hover{border-color:var(--marca);color:var(--marca)}
+ button.on{background:var(--marca);color:#fff;border-color:var(--marca)}
+ #barra{flex:1 1 8rem;height:6px;background:var(--borde);border-radius:3px;
+        cursor:pointer;min-width:6rem;position:relative}
+ #progreso{height:100%;width:0;background:var(--marca);border-radius:3px}
+ #reloj{font-size:.8rem;color:var(--suave);font-variant-numeric:tabular-nums}
+ main{max-width:820px;margin:0 auto;padding:1rem}
+ .ficha{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:1rem;margin-bottom:1.2rem}
+ .ficha h2{margin:.2rem 0 .4rem;font-size:1.3rem;color:var(--marca)}
+ #practicar a{display:block;text-decoration:none;background:var(--panel);
+   border:1px solid var(--borde);border-left:4px solid var(--verde);border-radius:12px;
+   padding:.9rem 1.1rem;margin:1.4rem 0 .4rem;color:var(--texto)}
+ #practicar a:hover{border-color:var(--verde)}
+ #practicar b{color:var(--verde);display:block;font-size:1.05rem}
+ #practicar small{color:var(--suave)}
+ .ficha p{margin:.3rem 0;color:var(--suave);font-size:.9rem}
+ .seg{display:flex;gap:.7rem;padding:.55rem .7rem;border-radius:8px;cursor:pointer}
+ .seg:hover{background:rgba(127,127,127,.08)}
+ .seg.activo{background:var(--resalte)}
+ .quien{flex:0 0 5.5rem;font-size:.72rem;text-transform:uppercase;
+        letter-spacing:.03em;padding-top:.35rem;color:var(--suave)}
+ .cuerpo{flex:1;min-width:0}
+ .zh{font-size:1.25rem}
+ .py{font-size:.85rem;color:var(--naranja)}
+ .es{font-size:.88rem;color:var(--suave);font-style:italic}
+ .extra{font-size:.78rem;margin-top:.15rem}
+ .nuevo{color:var(--verde)}
+ .doc{color:var(--morado)}
+ body.sin-py .py{display:none}
+ body.sin-es .es{display:none}
+ body.sin-extra .extra{display:none}
+ body.sin-tablas #tablas{display:none}
+ /* ---------- chuletas ---------- */
+ #tablas{margin-bottom:1.2rem}
+ .tabla{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:.8rem 1rem;margin-bottom:.8rem;overflow-x:auto}
+ .tabla h3{margin:0 0 .5rem;font-size:1rem;color:var(--marca)}
+ .tabla table{border-collapse:collapse;width:100%;font-size:.9rem}
+ .tabla th,.tabla td{text-align:left;padding:.35rem .6rem;border-bottom:1px solid var(--borde);
+        vertical-align:top}
+ .tabla th{color:var(--suave);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+ .tabla td:first-child{font-weight:600;white-space:nowrap}
+ .tabla td .es{display:block;margin-top:.15rem}
+ .tabla tr:last-child td{border-bottom:none}
+ .tabla .nota{color:var(--suave);font-size:.82rem;margin:.5rem 0 0;font-style:italic}
+ /* ---------- modo vídeo ---------- */
+ #video{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;
+        flex-direction:column;padding:1.2rem clamp(1rem,4vw,3rem)}
+ body.video #video{display:flex}
+ body.video{overflow:hidden}
+ #v-cab{display:flex;align-items:center;gap:.8rem;color:var(--suave);font-size:.85rem}
+ #v-barra{flex:1;height:6px;background:var(--panel);border-radius:3px;cursor:pointer;overflow:hidden}
+ #v-prog{height:100%;width:0;background:var(--marca)}
+ #v-centro{flex:1;display:flex;flex-direction:column;justify-content:center;
+           align-items:center;gap:1rem;text-align:center;min-height:0;overflow-y:auto}
+ #v-quien{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+ #v-texto{font-size:clamp(1.5rem,3.6vw,2.9rem);line-height:1.3;font-weight:600;max-width:22ch}
+ #v-es{font-size:clamp(1rem,1.7vw,1.35rem);color:var(--suave);font-style:italic;max-width:30ch}
+ #v-tabla{width:100%;max-width:960px;margin-top:.4rem}
+ #v-tabla h3{margin:0 0 .4rem;font-size:.9rem;color:var(--marca)}
+ #v-tabla table{border-collapse:collapse;width:100%;font-size:clamp(.72rem,1.1vw,.95rem)}
+ #v-tabla th,#v-tabla td{padding:.3rem .5rem;border-bottom:1px solid var(--borde);
+        text-align:left;vertical-align:top;opacity:.42}
+ #v-tabla th{font-size:.72rem;text-transform:uppercase;color:var(--suave);opacity:.6}
+ #v-tabla tr.foco td{opacity:1;background:var(--resalte)}
+ #v-tabla td .es{display:block;font-size:.88em}
+ #v-pie{display:flex;align-items:center;justify-content:center;gap:.6rem;padding-top:.8rem}
+ #v-pie button{font-size:1rem;padding:.45rem .9rem}
+ #v-salir{margin-left:auto}
+ @media(max-width:700px){ #v-texto{max-width:100%} #v-tabla{display:none} }
+ footer{color:var(--suave);font-size:.8rem;text-align:center;padding:2rem 1rem}
+ kbd{background:var(--panel);border:1px solid var(--borde);border-radius:4px;padding:0 .3rem}
+</style>
+</head>
+<body>
+<header>
+ <div class="fila">
+  <h1>English for the Exam · Inglés para el examen <small>· ep. 9</small></h1>
+  <button id="play">▶ Escuchar</button>
+  <div id="barra"><div id="progreso"></div></div>
+  <span id="reloj">0:00</span>
+  <button id="btn-py">Romanización</button>
+  <button id="btn-es">Español</button>
+  <button id="btn-extra">Notas</button>
+  <button id="btn-tablas">📋 Tablas</button>
+  <button id="btn-video">🎬 Ver como vídeo</button>
+  <button id="btn-vel" title="Velocidad: 1× · 1,25× · 1,5× · 2× · 0,8×">1×</button>
+ </div>
+</header>
+
+<div id="video">
+ <div id="v-cab">
+  <b>ep. 9</b>
+  <span id="v-titulo">Estilo indirecto y verbos de reporte</span>
+  <div id="v-barra"><div id="v-prog"></div></div>
+  <span id="v-reloj">0:00</span>
+ </div>
+ <div id="v-centro">
+  <div id="v-quien"></div>
+  <div id="v-texto"></div>
+  <div id="v-es"></div>
+  <div id="v-tabla"></div>
+ </div>
+ <div id="v-pie">
+  <button id="v-atras" title="Atrás 5 s">⏪</button>
+  <button id="v-play">▶</button>
+  <button id="v-alante" title="Adelante 5 s">⏩</button>
+  <button id="v-vel" title="Velocidad">1×</button>
+  <button id="v-salir">✕ Salir</button>
+ </div>
+</div>
+<main>
+ <div class="ficha">
+  <h2>Reported speech and reporting verbs · Estilo indirecto y verbos de reporte</h2>
+  <p>nivel B1-B2 · 72 frases · 6:07</p>
+  <p>Cómo contar lo que alguien dijo: el paso atrás de los tiempos, los cambios de pronombres y de palabras de tiempo, say vs. tell, las preguntas reportadas (sin inversión, con if / whether), las órdenes con tell / ask + to, y los reporting verbs que van con -ing, con to o con that. Práctica con pausas. Cubre 'Reported speech and reporting verbs'.</p>
+  <p style="color:var(--morado)">Morado = frase que ya viene en tu documento de vocabulario ·
+     <span style="color:var(--verde)">verde = palabra nueva</span></p>
+ </div>
+ <div id="tablas"></div>
+ <div id="texto"></div>
+ <div id="practicar"></div>
+ <footer>
+  Clic en cualquier frase para oírla suelta · <kbd>espacio</kbd> reproduce o pausa · <kbd>←</kbd> <kbd>→</kbd> saltan 5 s · el botón de velocidad rota 1×, 1,25×, 1,5×, 2×, 0,8×<br>
+  VASTORIA — voces de Microsoft (edge-tts): en-US-AndrewMultilingual, en-US-Ava, es-PE-Camila
+ </footer>
+</main>
+<script>
+const D = {"segmentos": [{"voz": "profesor", "texto": "Inglés para el examen, episodio nueve: el estilo indirecto, reported speech.", "es": "", "archivo": "001.mp3"}, {"voz": "profesor", "texto": "Es contar lo que alguien dijo, sin citarlo. Y en inglés eso obliga a tres cambios: los tiempos dan un paso atrás, los pronombres cambian de persona, y las palabras de tiempo se alejan.", "es": "", "archivo": "002.mp3"}, {"voz": "profesor", "texto": "Cambio uno: un paso atrás en el tiempo. Escucha lo que dijo, y cómo se reporta.", "es": "", "archivo": "003.mp3"}, {"voz": "ava", "texto": "I am tired.", "es": "Estoy cansada.", "archivo": "004.mp3"}, {"voz": "ava", "texto": "She said she was tired.", "es": "Dijo que estaba cansada.", "archivo": "005.mp3"}, {"voz": "profesor", "texto": "Am pasa a was: presente a pasado.", "es": "", "archivo": "006.mp3"}, {"voz": "ava", "texto": "I will call you tomorrow.", "es": "Te llamo mañana.", "archivo": "007.mp3"}, {"voz": "ava", "texto": "He said he would call me the next day.", "es": "Dijo que me llamaría al día siguiente.", "archivo": "008.mp3"}, {"voz": "profesor", "texto": "Will pasa a would. Y fíjate: tomorrow se convirtió en the next day, y you en me.", "es": "", "archivo": "009.mp3"}, {"voz": "ava", "texto": "I have seen that film.", "es": "He visto esa película.", "archivo": "010.mp3"}, {"voz": "ava", "texto": "She said she had seen that film.", "es": "Dijo que había visto esa película.", "archivo": "011.mp3"}, {"voz": "profesor", "texto": "Present perfect pasa a past perfect. Y el past simple también: I saw it, she said she had seen it.", "es": "", "archivo": "012.mp3"}, {"voz": "profesor", "texto": "Can pasa a could. Must pasa a had to. May pasa a might.", "es": "", "archivo": "013.mp3"}, {"voz": "ava", "texto": "I can help. She said she could help. I must go. He said he had to go.", "es": "Puedo ayudar → dijo que podía ayudar. Debo irme → dijo que tenía que irse.", "archivo": "014.mp3"}, {"voz": "profesor", "texto": "Y los que ya están en pasado, would, could, should, might, no cambian: no hay más atrás.", "es": "", "archivo": "015.mp3"}, {"voz": "profesor", "texto": "Cambio dos: las palabras de tiempo y lugar se alejan. Now se vuelve then. Today, that day. Tomorrow, the next day. Yesterday, the day before. Here, there. This, that.", "es": "", "archivo": "016.mp3"}, {"voz": "ava", "texto": "I saw him here yesterday.", "es": "Lo vi aquí ayer.", "archivo": "017.mp3"}, {"voz": "ava", "texto": "She said she had seen him there the day before.", "es": "Dijo que lo había visto allí el día anterior.", "archivo": "018.mp3"}, {"voz": "profesor", "texto": "Say y tell. Los dos sirven, pero tell necesita a quién.", "es": "", "archivo": "019.mp3"}, {"voz": "ava", "texto": "She said that she was tired. She told me that she was tired.", "es": "Dijo que estaba cansada. Me dijo que estaba cansada.", "archivo": "020.mp3"}, {"voz": "profesor", "texto": "Said that, told me that. Nunca said me, nunca told that sin persona.", "es": "", "archivo": "021.mp3"}, {"voz": "profesor", "texto": "Las preguntas. Regla: al reportar una pregunta, desaparece la inversión y desaparece do. Queda el orden normal, sujeto y verbo, un tiempo atrás.", "es": "", "archivo": "022.mp3"}, {"voz": "ava", "texto": "Where do you live?", "es": "¿Dónde vives?", "archivo": "023.mp3"}, {"voz": "ava", "texto": "She asked me where I lived.", "es": "Me preguntó dónde vivía.", "archivo": "024.mp3"}, {"voz": "profesor", "texto": "Where I lived. No where did I live, no where I live. El error típico es dejar la inversión.", "es": "", "archivo": "025.mp3"}, {"voz": "profesor", "texto": "Si la pregunta es de sí o no, se añade if o whether.", "es": "", "archivo": "026.mp3"}, {"voz": "ava", "texto": "Can you help me?", "es": "¿Puedes ayudarme?", "archivo": "027.mp3"}, {"voz": "ava", "texto": "She asked if I could help her.", "es": "Me preguntó si podía ayudarla.", "archivo": "028.mp3"}, {"voz": "profesor", "texto": "Las órdenes y peticiones. Tell o ask, la persona, y to más verbo. En negativo, not to.", "es": "", "archivo": "029.mp3"}, {"voz": "ava", "texto": "Close the door. He told me to close the door.", "es": "Cierra la puerta → me dijo que cerrara la puerta.", "archivo": "030.mp3"}, {"voz": "ava", "texto": "Don't touch that! He told me not to touch that.", "es": "¡No toques eso! → me dijo que no tocara eso.", "archivo": "031.mp3"}, {"voz": "ava", "texto": "Please wait a moment. She asked me to wait a moment.", "es": "Espere un momento, por favor → me pidió que esperara un momento.", "archivo": "032.mp3"}, {"voz": "profesor", "texto": "Not to touch. Nunca to not touch, nunca don't touch en indirecto.", "es": "", "archivo": "033.mp3"}, {"voz": "profesor", "texto": "Y los reporting verbs, que el temario pide por su nombre. Son verbos que resumen lo que alguien hizo al hablar: disculparse, ofrecer, negarse, sugerir. Lo que importa es qué va después de cada uno.", "es": "", "archivo": "034.mp3"}, {"voz": "profesor", "texto": "Con i n g: admit, deny, suggest, recommend.", "es": "", "archivo": "035.mp3"}, {"voz": "ava", "texto": "He admitted breaking the glass. She suggested going out for dinner.", "es": "Admitió haber roto el vaso. Sugirió salir a cenar.", "archivo": "036.mp3"}, {"voz": "profesor", "texto": "Con preposición e i n g: apologise for, insist on, accuse someone of.", "es": "", "archivo": "037.mp3"}, {"voz": "ava", "texto": "He apologised for being late.", "es": "Se disculpó por llegar tarde.", "archivo": "038.mp3"}, {"voz": "profesor", "texto": "Con to: offer, promise, refuse, agree, threaten.", "es": "", "archivo": "039.mp3"}, {"voz": "ava", "texto": "She offered to help. He refused to pay. They promised to come.", "es": "Se ofreció a ayudar. Se negó a pagar. Prometieron venir.", "archivo": "040.mp3"}, {"voz": "profesor", "texto": "Con persona y to: advise, warn, remind, invite, encourage.", "es": "", "archivo": "041.mp3"}, {"voz": "ava", "texto": "The doctor advised me to rest. She warned us not to go there at night.", "es": "El médico me aconsejó descansar. Nos advirtió que no fuéramos allí de noche.", "archivo": "042.mp3"}, {"voz": "profesor", "texto": "Y con that: explain, complain, claim.", "es": "", "archivo": "043.mp3"}, {"voz": "ava", "texto": "She explained that the train had been late.", "es": "Explicó que el tren había llegado tarde.", "archivo": "044.mp3"}, {"voz": "profesor", "texto": "Practica. Ava dice la frase directa. Tú la reportas en voz alta, empezando como te indique, y luego oyes la solución.", "es": "", "archivo": "045.mp3"}, {"voz": "ava", "texto": "I am tired. She said…", "es": "→ repórtala", "pausa": 3, "archivo": "046.mp3"}, {"voz": "ava", "texto": "She said that she was tired.", "es": "Dijo que estaba cansada.", "archivo": "047.mp3"}, {"voz": "profesor", "texto": "Am, was.", "es": "", "archivo": "048.mp3"}, {"voz": "ava", "texto": "I will call you tomorrow. He said…", "es": "→ repórtala", "pausa": 3, "archivo": "049.mp3"}, {"voz": "ava", "texto": "He said he would call me the next day.", "es": "Dijo que me llamaría al día siguiente.", "archivo": "050.mp3"}, {"voz": "profesor", "texto": "Would, me, the next day.", "es": "", "archivo": "051.mp3"}, {"voz": "ava", "texto": "Where do you live? She asked me…", "es": "→ repórtala", "pausa": 3, "archivo": "052.mp3"}, {"voz": "ava", "texto": "She asked me where I lived.", "es": "Me preguntó dónde vivía.", "archivo": "053.mp3"}, {"voz": "profesor", "texto": "Sin inversión, sin do, un tiempo atrás.", "es": "", "archivo": "054.mp3"}, {"voz": "ava", "texto": "Can you help me? She asked…", "es": "→ repórtala", "pausa": 3, "archivo": "055.mp3"}, {"voz": "ava", "texto": "She asked if I could help her.", "es": "Me preguntó si podía ayudarla.", "archivo": "056.mp3"}, {"voz": "profesor", "texto": "Sí o no: if, y can pasa a could.", "es": "", "archivo": "057.mp3"}, {"voz": "ava", "texto": "Don't touch that! He told me…", "es": "→ repórtala", "pausa": 3, "archivo": "058.mp3"}, {"voz": "ava", "texto": "He told me not to touch that.", "es": "Me dijo que no tocara eso.", "archivo": "059.mp3"}, {"voz": "profesor", "texto": "Not to touch.", "es": "", "archivo": "060.mp3"}, {"voz": "ava", "texto": "I'm sorry I broke the glass. He apologised…", "es": "→ con reporting verb", "pausa": 3, "archivo": "061.mp3"}, {"voz": "ava", "texto": "He apologised for breaking the glass.", "es": "Se disculpó por romper el vaso.", "archivo": "062.mp3"}, {"voz": "profesor", "texto": "Apologise for más i n g.", "es": "", "archivo": "063.mp3"}, {"voz": "ava", "texto": "I won't pay. He refused…", "es": "→ con reporting verb", "pausa": 3, "archivo": "064.mp3"}, {"voz": "ava", "texto": "He refused to pay.", "es": "Se negó a pagar.", "archivo": "065.mp3"}, {"voz": "profesor", "texto": "Refuse to.", "es": "", "archivo": "066.mp3"}, {"voz": "ava", "texto": "You should rest. The doctor advised me…", "es": "→ con reporting verb", "pausa": 3, "archivo": "067.mp3"}, {"voz": "ava", "texto": "The doctor advised me to rest.", "es": "El médico me aconsejó descansar.", "archivo": "068.mp3"}, {"voz": "profesor", "texto": "Advise, persona, to.", "es": "", "archivo": "069.mp3"}, {"voz": "profesor", "texto": "Resumen. Un tiempo atrás; pronombres y palabras de tiempo se alejan; said that, told me that. Preguntas sin inversión, con if para las de sí o no. Órdenes con tell someone to, o not to.", "es": "", "archivo": "070.mp3"}, {"voz": "profesor", "texto": "Y los reporting verbs: apologise for i n g, suggest i n g, offer to, refuse to, promise to, advise someone to, warn someone not to.", "es": "", "archivo": "071.mp3"}, {"voz": "profesor", "texto": "En el próximo episodio: relative clauses, who, which, that, whose, y las question tags. Nos vemos.", "es": "", "archivo": "072.mp3"}], "voces": {"profesor": {"nombre": "Profesor", "edge": "en-US-AndrewMultilingualNeural", "color": "azul", "edge_es": "en-US-AndrewMultilingualNeural"}, "ava": {"nombre": "Ava", "edge": "en-US-AvaNeural", "color": "verde", "edge_es": "es-PE-CamilaNeural"}}, "tiempos": [{"inicio": 0.0, "fin": 5.928}, {"inicio": 6.432, "fin": 18.0}, {"inicio": 18.504, "fin": 24.12}, {"inicio": 24.624, "fin": 26.496}, {"inicio": 27.0, "fin": 28.896}, {"inicio": 29.4, "fin": 32.904}, {"inicio": 33.408, "fin": 35.28}, {"inicio": 35.784, "fin": 38.064}, {"inicio": 38.568, "fin": 44.112}, {"inicio": 44.616, "fin": 46.488}, {"inicio": 46.992, "fin": 49.2}, {"inicio": 49.704, "fin": 57.168}, {"inicio": 57.672, "fin": 61.752}, {"inicio": 62.256, "fin": 67.992}, {"inicio": 68.496, "fin": 76.584}, {"inicio": 77.088, "fin": 89.256}, {"inicio": 89.76, "fin": 91.656}, {"inicio": 92.16, "fin": 95.016}, {"inicio": 95.52, "fin": 99.912}, {"inicio": 100.416, "fin": 104.76}, {"inicio": 105.264, "fin": 109.992}, {"inicio": 110.496, "fin": 121.392}, {"inicio": 121.896, "fin": 123.768}, {"inicio": 124.272, "fin": 126.288}, {"inicio": 126.792, "fin": 132.72}, {"inicio": 133.224, "fin": 136.728}, {"inicio": 137.232, "fin": 139.104}, {"inicio": 139.608, "fin": 141.672}, {"inicio": 142.176, "fin": 149.256}, {"inicio": 149.76, "fin": 153.168}, {"inicio": 153.672, "fin": 156.888}, {"inicio": 157.392, "fin": 161.328}, {"inicio": 161.832, "fin": 166.752}, {"inicio": 167.256, "fin": 180.48}, {"inicio": 180.984, "fin": 185.736}, {"inicio": 186.24, "fin": 190.608}, {"inicio": 191.112, "fin": 198.312}, {"inicio": 198.816, "fin": 200.952}, {"inicio": 201.456, "fin": 206.976}, {"inicio": 207.48, "fin": 212.328}, {"inicio": 212.832, "fin": 218.904}, {"inicio": 219.408, "fin": 223.896}, {"inicio": 224.4, "fin": 227.616}, {"inicio": 228.12, "fin": 230.736}, {"inicio": 231.24, "fin": 239.688}, {"inicio": 240.192, "fin": 242.616}, {"inicio": 246.144, "fin": 248.28}, {"inicio": 248.784, "fin": 250.656}, {"inicio": 251.16, "fin": 253.872}, {"inicio": 257.4, "fin": 259.68}, {"inicio": 260.184, "fin": 262.056}, {"inicio": 262.56, "fin": 265.104}, {"inicio": 268.632, "fin": 270.648}, {"inicio": 271.152, "fin": 274.752}, {"inicio": 275.256, "fin": 277.656}, {"inicio": 281.184, "fin": 283.248}, {"inicio": 283.752, "fin": 286.632}, {"inicio": 287.136, "fin": 289.656}, {"inicio": 293.184, "fin": 295.152}, {"inicio": 295.656, "fin": 297.528}, {"inicio": 298.032, "fin": 301.68}, {"inicio": 305.208, "fin": 307.872}, {"inicio": 308.376, "fin": 311.04}, {"inicio": 311.544, "fin": 314.184}, {"inicio": 317.712, "fin": 319.584}, {"inicio": 320.088, "fin": 321.96}, {"inicio": 322.464, "fin": 325.44}, {"inicio": 328.968, "fin": 331.248}, {"inicio": 331.752, "fin": 333.624}, {"inicio": 334.128, "fin": 347.496}, {"inicio": 348.0, "fin": 359.544}, {"inicio": 360.048, "fin": 367.464}], "tablas": [{"titulo": "El paso atrás de los tiempos", "cabecera": ["Dijo…", "Se reporta…", "Ejemplo"], "filas": [["present simple", "past simple", "\"I am tired.\" → She said she was tired."], ["present continuous", "past continuous", "\"I am working.\" → He said he was working."], ["past simple / present perfect", "past perfect", "\"I saw it.\" / \"I have seen it.\" → She said she had seen it."], ["will", "would", "\"I will call you.\" → He said he would call me."], ["can", "could", "\"I can help.\" → She said she could help."], ["must / have to", "had to", "\"I must go.\" → He said he had to go."], ["may", "might", "\"It may rain.\" → She said it might rain."], ["would · could · should · might", "no cambian", "\"I would love to.\" → She said she would love to."]], "filas_es": [["", "", "«Estoy cansada.» → Dijo que estaba cansada."], ["", "", "«Estoy trabajando.» → Dijo que estaba trabajando."], ["", "", "«Lo vi.» / «Lo he visto.» → Dijo que lo había visto."], ["", "", "«Te llamaré.» → Dijo que me llamaría."], ["", "", "«Puedo ayudar.» → Dijo que podía ayudar."], ["", "", "«Tengo que irme.» → Dijo que tenía que irse."], ["", "", "«Puede que llueva.» → Dijo que puede que lloviera."], ["", "", "«Me encantaría.» → Dijo que le encantaría."]]}, {"titulo": "Palabras que cambian", "cabecera": ["Directo", "Indirecto"], "filas": [["I / my", "he, she / his, her"], ["you / your", "I, me / my (según quién)"], ["now", "then"], ["today", "that day"], ["tomorrow", "the next day / the following day"], ["yesterday", "the day before / the previous day"], ["here", "there"], ["this", "that"], ["ago", "before"]], "filas_es": [["yo / mi", "él, ella / su"], ["tú / tu", "yo, me / mi (según quién hable)"], ["ahora", "entonces"], ["hoy", "aquel día"], ["mañana", "al día siguiente"], ["ayer", "el día anterior"], ["aquí", "allí"], ["este", "aquel"], ["hace…", "antes"]]}, {"titulo": "Preguntas y órdenes", "cabecera": ["Tipo", "Regla", "Ejemplo"], "filas": [["Pregunta con wh-", "orden normal (sin inversión, sin do), un tiempo atrás", "\"Where do you live?\" → She asked me where I lived."], ["Pregunta sí / no", "if o whether + orden normal", "\"Can you help me?\" → She asked if I could help her."], ["Orden", "tell + persona + to + verbo", "\"Close the door.\" → He told me to close the door."], ["Orden negativa", "tell + persona + not to + verbo", "\"Don't touch that!\" → He told me not to touch that."], ["Petición", "ask + persona + to + verbo", "\"Please wait.\" → She asked me to wait."], ["say vs. tell", "say (that) · tell + persona (that)", "She said (that) she was tired. · She told me (that) she was tired."]], "filas_es": [["", "", "«¿Dónde vives?» → Me preguntó dónde vivía."], ["", "", "«¿Puedes ayudarme?» → Me preguntó si podía ayudarla."], ["", "", "«Cierra la puerta.» → Me dijo que cerrara la puerta."], ["", "", "«¡No toques eso!» → Me dijo que no tocara eso."], ["", "", "«Espera, por favor.» → Me pidió que esperara."], ["", "", "Dijo que estaba cansada. · Me dijo que estaba cansada."]]}, {"titulo": "Reporting verbs: qué va después", "cabecera": ["Patrón", "Verbos", "Ejemplo"], "filas": [["verbo + -ing", "admit, deny, suggest, recommend", "He admitted breaking the glass. · She suggested going out."], ["verbo + preposición + -ing", "apologise for, insist on, accuse sb of, blame sb for", "He apologised for being late."], ["verbo + to + verbo", "offer, promise, refuse, agree, threaten", "She offered to help. · He refused to pay."], ["verbo + persona + to + verbo", "advise, warn, remind, invite, encourage, order", "She advised me to rest. · He warned us not to go."], ["verbo + (that)", "say, explain, complain, admit, claim", "She explained that she was late."]], "filas_es": [["", "admitir, negar, sugerir, recomendar", "Admitió haber roto el vaso. · Sugirió salir."], ["", "disculparse por, insistir en, acusar a alguien de, culpar a alguien de", "Se disculpó por llegar tarde."], ["", "ofrecerse, prometer, negarse, acceder, amenazar", "Se ofreció a ayudar. · Se negó a pagar."], ["", "aconsejar, advertir, recordar, invitar, animar, ordenar", "Me aconsejó que descansara. · Nos advirtió que no fuéramos."], ["", "decir, explicar, quejarse, admitir, afirmar", "Explicó que llegaba tarde."]]}], "temas": ["reported_speech"], "focos": [null, null, null, null, null, null, null, null, null, null, null, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 4}, {"t": 0, "f": 7}, {"t": 1, "f": 3}, {"t": 1, "f": 3}, {"t": 1, "f": 3}, {"t": 1, "f": 3}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 2}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 3, "f": 0}, {"t": 3, "f": 0}, {"t": 3, "f": 0}, {"t": 3, "f": 1}, {"t": 3, "f": 2}, {"t": 3, "f": 2}, {"t": 3, "f": 2}, {"t": 3, "f": 3}, {"t": 3, "f": 3}, {"t": 3, "f": 3}, {"t": 3, "f": 3}, {"t": 3, "f": 3}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 2, "f": 5}, {"t": 3, "f": 2}, {"t": 3, "f": 2}, {"t": 3, "f": 2}, {"t": 3, "f": 2}, {"t": 3, "f": 2}, {"t": 3, "f": 2}, {"t": 3, "f": 2}, {"t": 3, "f": 2}]};
+const audio = new Audio("ep09.mp3");
+const cont = document.getElementById("texto");
+let indice = -1, sueltoActual = null;
+
+D.segmentos.forEach((s, i) => {
+  const d = document.createElement("div");
+  d.className = "seg"; d.dataset.i = i;
+  const q = document.createElement("div");
+  q.className = "quien";
+  q.textContent = D.voces[s.voz] ? D.voces[s.voz].nombre : s.voz;
+  q.style.color = "var(--" + (D.voces[s.voz] ? D.voces[s.voz].color : "suave") + ")";
+  const c = document.createElement("div"); c.className = "cuerpo";
+  const zh = document.createElement("div"); zh.className = "zh"; zh.textContent = s.texto;
+  c.append(zh);
+  if (s.py) { const py = document.createElement("div"); py.className = "py"; py.textContent = s.py; c.append(py); }
+  const es = document.createElement("div"); es.className = "es"; es.textContent = s.es;
+  c.append(es);
+  if (s.nuevo) { const e = document.createElement("div"); e.className = "extra nuevo"; e.textContent = "◆ " + s.nuevo; c.append(e); }
+  if (s.doc)   { const e = document.createElement("div"); e.className = "extra doc";   e.textContent = "▪ en tu documento: " + s.doc; c.append(e); }
+  d.append(q, c);
+  d.onclick = () => reproducirSuelto(i);
+  cont.append(d);
+});
+
+function fmt(t){ t=Math.max(0,t|0); return (t/60|0)+":"+String(t%60).padStart(2,"0"); }
+
+function marcar(i){
+  if (i === indice) return;
+  document.querySelectorAll(".seg.activo").forEach(n=>n.classList.remove("activo"));
+  indice = i;
+  const n = cont.children[i];
+  if (n){ n.classList.add("activo");
+    const r = n.getBoundingClientRect();
+    if (r.top < 90 || r.bottom > innerHeight-40) n.scrollIntoView({block:"center",behavior:"smooth"});
+  }
+  pintarVideo(i);
+}
+
+audio.addEventListener("timeupdate", () => {
+  const t = audio.currentTime;
+  const pct = (100*t/(audio.duration||1))+"%";
+  document.getElementById("progreso").style.width = pct;
+  document.getElementById("reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  if (document.body.classList.contains("video")){
+    document.getElementById("v-prog").style.width = pct;
+    document.getElementById("v-reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  }
+  const i = D.tiempos.findIndex(s => t >= s.inicio && t < s.fin);
+  if (i >= 0) marcar(i);
+});
+
+/* ================= modo vídeo =================
+   La misma línea de tiempo, puesta en pantalla como un explicativo: la frase
+   grande, su traducción debajo y la tabla que se está explicando al lado, con
+   la fila encendida. El foco viene calculado desde historia.py (D.focos). */
+let vFoco = "";
+function pintarTablaFoco(foco){
+  const caja = document.getElementById("v-tabla");
+  const clave = foco ? foco.t + ":" + foco.f : "";
+  if (clave === vFoco) return;
+  vFoco = clave;
+  caja.innerHTML = "";
+  if (!foco) return;
+  const t = (D.tablas || [])[foco.t];
+  if (!t) return;
+  const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+  const tb = document.createElement("table");
+  if (t.cabecera && t.cabecera.length){
+    const tr = document.createElement("tr");
+    t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+    tb.append(tr);
+  }
+  (t.filas || []).forEach((f, iF) => {
+    const tr = document.createElement("tr");
+    if (iF === foco.f) tr.className = "foco";
+    const fes = (t.filas_es || [])[iF] || [];
+    f.forEach((c, iC) => {
+      const td = document.createElement("td");
+      td.append(document.createTextNode(c));
+      if (fes[iC]){
+        const s = document.createElement("span");
+        s.className = "es"; s.textContent = fes[iC];
+        td.append(s);
+      }
+      tr.append(td);
+    });
+    tb.append(tr);
+  });
+  caja.append(tb);
+}
+
+function pintarVideo(i){
+  if (!document.body.classList.contains("video")) return;
+  const s = D.segmentos[i];
+  if (!s) return;
+  const v = D.voces[s.voz];
+  const q = document.getElementById("v-quien");
+  q.textContent = v ? v.nombre : s.voz;
+  q.style.color = "var(--" + (v ? v.color : "suave") + ")";
+  document.getElementById("v-texto").textContent = s.texto;
+  document.getElementById("v-es").textContent = s.es || "";
+  pintarTablaFoco((D.focos || [])[i]);
+}
+
+function abrirVideo(){
+  document.body.classList.add("video");
+  vFoco = "__";                       // fuerza el repintado de la tabla
+  pintarVideo(Math.max(0, indice));
+  if (audio.paused) audio.play().catch(()=>{});
+  sincroBotones();
+}
+function cerrarVideo(){ document.body.classList.remove("video"); }
+function sincroBotones(){
+  const txt = audio.paused ? "▶" : "⏸";
+  document.getElementById("v-play").textContent = txt;
+}
+
+document.getElementById("btn-video").onclick = abrirVideo;
+document.getElementById("v-salir").onclick = cerrarVideo;
+document.getElementById("v-play").onclick = () => {
+  if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
+};
+document.getElementById("v-atras").onclick  = () => { audio.currentTime -= 5; };
+document.getElementById("v-alante").onclick = () => { audio.currentTime += 5; };
+document.getElementById("v-barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+audio.addEventListener("play", sincroBotones);
+audio.addEventListener("pause", sincroBotones);
+audio.addEventListener("ended", () => { play.textContent = "▶ Escuchar"; });
+
+const play = document.getElementById("play");
+play.onclick = () => {
+  if (audio.paused){ audio.play(); play.textContent = "⏸ Pausa"; }
+  else { audio.pause(); play.textContent = "▶ Escuchar"; }
+};
+document.getElementById("barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+
+function reproducirSuelto(i){
+  audio.pause(); play.textContent = "▶ Escuchar";
+  if (sueltoActual) sueltoActual.pause();
+  sueltoActual = new Audio("audio/" + D.segmentos[i].archivo);
+  sueltoActual.playbackRate = audio.playbackRate;
+  sueltoActual.play().catch(()=>{});
+  marcar(i);
+}
+
+function alterna(id, clase){
+  const b = document.getElementById(id);
+  b.classList.add("on");
+  b.onclick = () => { document.body.classList.toggle(clase); b.classList.toggle("on"); };
+}
+if (D.segmentos.some(s => s.py)) alterna("btn-py","sin-py");
+else document.getElementById("btn-py").style.display = "none";
+alterna("btn-es","sin-es"); alterna("btn-extra","sin-extra");
+
+/* chuletas: tablas del guion, encima de la transcripción */
+const tablas = D.tablas || [];
+if (tablas.length) {
+  const zona = document.getElementById("tablas");
+  tablas.forEach(t => {
+    const caja = document.createElement("div"); caja.className = "tabla";
+    const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+    const tb = document.createElement("table");
+    if (t.cabecera && t.cabecera.length) {
+      const tr = document.createElement("tr");
+      t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+      tb.append(tr);
+    }
+    /* filas_es: la traducción celda a celda, con la misma forma que filas.
+       Va con clase "es", así que el botón Español la enseña y la esconde
+       igual que las traducciones de la transcripción. */
+    (t.filas || []).forEach((f, iF) => {
+      const tr = document.createElement("tr");
+      const fes = (t.filas_es || [])[iF] || [];
+      f.forEach((c, iC) => {
+        const td = document.createElement("td");
+        td.append(document.createTextNode(c));
+        if (fes[iC]) {
+          td.append(document.createElement("br"));
+          const s = document.createElement("span");
+          s.className = "es"; s.textContent = fes[iC];
+          td.append(s);
+        }
+        tr.append(td);
+      });
+      tb.append(tr);
+    });
+    caja.append(tb);
+    if (t.nota) { const n = document.createElement("p"); n.className = "nota"; n.textContent = t.nota; caja.append(n); }
+    zona.append(caja);
+  });
+  alterna("btn-tablas","sin-tablas");
+} else document.getElementById("btn-tablas").style.display = "none";
+
+/* cierra el círculo: del episodio a las preguntas de sus propios temas */
+if (D.temas && D.temas.length){
+  const a = document.createElement("a");
+  a.href = "../../../examen/bachillerato.html?temas=" + D.temas.join(",");
+  const b = document.createElement("b"); b.textContent = "📝 Practicar este episodio";
+  const s2 = document.createElement("small");
+  s2.textContent = "Las preguntas de los " + D.temas.length + " temas que acabas de oír, con corrección al instante.";
+  a.append(b, s2);
+  document.getElementById("practicar").append(a);
+}
+
+/* velocidad: rota 1 → 1,25 → 1,5 → 2 → 0,8; se recuerda entre episodios */
+const VELOCIDADES = [1, 1.25, 1.5, 2, 0.8];
+const btnVel = document.getElementById("btn-vel");
+function ponerVelocidad(v){
+  audio.playbackRate = v;
+  if (sueltoActual) sueltoActual.playbackRate = v;
+  btnVel.textContent = String(v).replace(".", ",") + "×";
+  btnVel.classList.toggle("on", v !== 1);
+  document.getElementById("v-vel").textContent = btnVel.textContent;
+  try{ localStorage.setItem("vastoria_velocidad", String(v)); }catch(e){}
+}
+function rotarVelocidad(){
+  const i = VELOCIDADES.indexOf(audio.playbackRate);
+  ponerVelocidad(VELOCIDADES[(i + 1) % VELOCIDADES.length]);
+}
+btnVel.onclick = rotarVelocidad;
+document.getElementById("v-vel").onclick = rotarVelocidad;
+try{
+  const guardada = parseFloat(localStorage.getItem("vastoria_velocidad"));
+  if (VELOCIDADES.includes(guardada)) ponerVelocidad(guardada);
+}catch(e){}
+
+addEventListener("keydown", e => {
+  if (e.code === "Space"){ e.preventDefault(); play.click(); }
+  if (e.key === "ArrowRight") audio.currentTime += 5;
+  if (e.key === "ArrowLeft")  audio.currentTime -= 5;
+  if (e.key === "Escape") cerrarVideo();
+  if (e.key === "v" || e.key === "V"){
+    document.body.classList.contains("video") ? cerrarVideo() : abrirVideo();
+  }
+});
+</script>
+</body>
+</html>

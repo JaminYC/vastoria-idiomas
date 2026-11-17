@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English for the Exam · Inglés para el examen · Telling a story: the four past tenses, used to and would</title>
+<style>
+ :root{--bg:#f6f7f9;--panel:#fff;--texto:#1c2833;--suave:#5D6D7E;--borde:#e2e6ea;
+       --marca:#1A5276;--resalte:#fff3cd;
+       --azul:#1A5276;--verde:#1E8449;--naranja:#D35400;--morado:#6C3483;
+       --celeste:#2E86C1;--dorado:#B7950B;}
+ @media (prefers-color-scheme:dark){
+  :root{--bg:#14181d;--panel:#1c2229;--texto:#e8ecef;--suave:#9aa7b4;--borde:#2b333c;
+        --marca:#5dade2;--resalte:#3d3a1f;
+        --azul:#5dade2;--verde:#52be80;--naranja:#e59866;--morado:#bb8fce;
+        --celeste:#5dade2;--dorado:#d4ac0d;}}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--texto);
+      font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55}
+ header{position:sticky;top:0;z-index:20;background:var(--panel);
+        border-bottom:1px solid var(--borde);padding:.7rem 1rem;
+        box-shadow:0 1px 8px rgba(0,0,0,.06)}
+ .fila{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;
+       max-width:820px;margin:0 auto}
+ h1{font-size:1rem;margin:0;color:var(--marca);white-space:nowrap}
+ h1 small{color:var(--suave);font-weight:400}
+ button{border:1px solid var(--borde);background:var(--bg);color:var(--texto);
+        border-radius:8px;padding:.4rem .7rem;cursor:pointer;font:inherit;font-size:.85rem}
+ button:hover{border-color:var(--marca);color:var(--marca)}
+ button.on{background:var(--marca);color:#fff;border-color:var(--marca)}
+ #barra{flex:1 1 8rem;height:6px;background:var(--borde);border-radius:3px;
+        cursor:pointer;min-width:6rem;position:relative}
+ #progreso{height:100%;width:0;background:var(--marca);border-radius:3px}
+ #reloj{font-size:.8rem;color:var(--suave);font-variant-numeric:tabular-nums}
+ main{max-width:820px;margin:0 auto;padding:1rem}
+ .ficha{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:1rem;margin-bottom:1.2rem}
+ .ficha h2{margin:.2rem 0 .4rem;font-size:1.3rem;color:var(--marca)}
+ #practicar a{display:block;text-decoration:none;background:var(--panel);
+   border:1px solid var(--borde);border-left:4px solid var(--verde);border-radius:12px;
+   padding:.9rem 1.1rem;margin:1.4rem 0 .4rem;color:var(--texto)}
+ #practicar a:hover{border-color:var(--verde)}
+ #practicar b{color:var(--verde);display:block;font-size:1.05rem}
+ #practicar small{color:var(--suave)}
+ .ficha p{margin:.3rem 0;color:var(--suave);font-size:.9rem}
+ .seg{display:flex;gap:.7rem;padding:.55rem .7rem;border-radius:8px;cursor:pointer}
+ .seg:hover{background:rgba(127,127,127,.08)}
+ .seg.activo{background:var(--resalte)}
+ .quien{flex:0 0 5.5rem;font-size:.72rem;text-transform:uppercase;
+        letter-spacing:.03em;padding-top:.35rem;color:var(--suave)}
+ .cuerpo{flex:1;min-width:0}
+ .zh{font-size:1.25rem}
+ .py{font-size:.85rem;color:var(--naranja)}
+ .es{font-size:.88rem;color:var(--suave);font-style:italic}
+ .extra{font-size:.78rem;margin-top:.15rem}
+ .nuevo{color:var(--verde)}
+ .doc{color:var(--morado)}
+ body.sin-py .py{display:none}
+ body.sin-es .es{display:none}
+ body.sin-extra .extra{display:none}
+ body.sin-tablas #tablas{display:none}
+ /* ---------- chuletas ---------- */
+ #tablas{margin-bottom:1.2rem}
+ .tabla{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:.8rem 1rem;margin-bottom:.8rem;overflow-x:auto}
+ .tabla h3{margin:0 0 .5rem;font-size:1rem;color:var(--marca)}
+ .tabla table{border-collapse:collapse;width:100%;font-size:.9rem}
+ .tabla th,.tabla td{text-align:left;padding:.35rem .6rem;border-bottom:1px solid var(--borde);
+        vertical-align:top}
+ .tabla th{color:var(--suave);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+ .tabla td:first-child{font-weight:600;white-space:nowrap}
+ .tabla td .es{display:block;margin-top:.15rem}
+ .tabla tr:last-child td{border-bottom:none}
+ .tabla .nota{color:var(--suave);font-size:.82rem;margin:.5rem 0 0;font-style:italic}
+ /* ---------- modo vídeo ---------- */
+ #video{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;
+        flex-direction:column;padding:1.2rem clamp(1rem,4vw,3rem)}
+ body.video #video{display:flex}
+ body.video{overflow:hidden}
+ #v-cab{display:flex;align-items:center;gap:.8rem;color:var(--suave);font-size:.85rem}
+ #v-barra{flex:1;height:6px;background:var(--panel);border-radius:3px;cursor:pointer;overflow:hidden}
+ #v-prog{height:100%;width:0;background:var(--marca)}
+ #v-centro{flex:1;display:flex;flex-direction:column;justify-content:center;
+           align-items:center;gap:1rem;text-align:center;min-height:0;overflow-y:auto}
+ #v-quien{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+ #v-texto{font-size:clamp(1.5rem,3.6vw,2.9rem);line-height:1.3;font-weight:600;max-width:22ch}
+ #v-es{font-size:clamp(1rem,1.7vw,1.35rem);color:var(--suave);font-style:italic;max-width:30ch}
+ #v-tabla{width:100%;max-width:960px;margin-top:.4rem}
+ #v-tabla h3{margin:0 0 .4rem;font-size:.9rem;color:var(--marca)}
+ #v-tabla table{border-collapse:collapse;width:100%;font-size:clamp(.72rem,1.1vw,.95rem)}
+ #v-tabla th,#v-tabla td{padding:.3rem .5rem;border-bottom:1px solid var(--borde);
+        text-align:left;vertical-align:top;opacity:.42}
+ #v-tabla th{font-size:.72rem;text-transform:uppercase;color:var(--suave);opacity:.6}
+ #v-tabla tr.foco td{opacity:1;background:var(--resalte)}
+ #v-tabla td .es{display:block;font-size:.88em}
+ #v-pie{display:flex;align-items:center;justify-content:center;gap:.6rem;padding-top:.8rem}
+ #v-pie button{font-size:1rem;padding:.45rem .9rem}
+ #v-salir{margin-left:auto}
+ @media(max-width:700px){ #v-texto{max-width:100%} #v-tabla{display:none} }
+ footer{color:var(--suave);font-size:.8rem;text-align:center;padding:2rem 1rem}
+ kbd{background:var(--panel);border:1px solid var(--borde);border-radius:4px;padding:0 .3rem}
+</style>
+</head>
+<body>
+<header>
+ <div class="fila">
+  <h1>English for the Exam · Inglés para el examen <small>· ep. 5</small></h1>
+  <button id="play">▶ Escuchar</button>
+  <div id="barra"><div id="progreso"></div></div>
+  <span id="reloj">0:00</span>
+  <button id="btn-py">Romanización</button>
+  <button id="btn-es">Español</button>
+  <button id="btn-extra">Notas</button>
+  <button id="btn-tablas">📋 Tablas</button>
+  <button id="btn-video">🎬 Ver como vídeo</button>
+  <button id="btn-vel" title="Velocidad: 1× · 1,25× · 1,5× · 2× · 0,8×">1×</button>
+ </div>
+</header>
+
+<div id="video">
+ <div id="v-cab">
+  <b>ep. 5</b>
+  <span id="v-titulo">Contar una historia: los cuatro tiempos del pasado, used to y would</span>
+  <div id="v-barra"><div id="v-prog"></div></div>
+  <span id="v-reloj">0:00</span>
+ </div>
+ <div id="v-centro">
+  <div id="v-quien"></div>
+  <div id="v-texto"></div>
+  <div id="v-es"></div>
+  <div id="v-tabla"></div>
+ </div>
+ <div id="v-pie">
+  <button id="v-atras" title="Atrás 5 s">⏪</button>
+  <button id="v-play">▶</button>
+  <button id="v-alante" title="Adelante 5 s">⏩</button>
+  <button id="v-vel" title="Velocidad">1×</button>
+  <button id="v-salir">✕ Salir</button>
+ </div>
+</div>
+<main>
+ <div class="ficha">
+  <h2>Telling a story: the four past tenses, used to and would · Contar una historia: los cuatro tiempos del pasado, used to y would</h2>
+  <p>nivel B1-B2 · 71 frases · 6:36</p>
+  <p>Los narrative tenses como capas de una historia: past simple para la línea principal, past continuous para el fondo, past perfect para lo anterior y past perfect continuous para la duración. Cuándo NO usar past perfect, y los hábitos del pasado con used to y would. Una mini historia narrada y práctica con pausas. Cubre 'Narrative tenses', 'Past Simple vs. Past Perfect' y 'Past habits with used to and would'.</p>
+  <p style="color:var(--morado)">Morado = frase que ya viene en tu documento de vocabulario ·
+     <span style="color:var(--verde)">verde = palabra nueva</span></p>
+ </div>
+ <div id="tablas"></div>
+ <div id="texto"></div>
+ <div id="practicar"></div>
+ <footer>
+  Clic en cualquier frase para oírla suelta · <kbd>espacio</kbd> reproduce o pausa · <kbd>←</kbd> <kbd>→</kbd> saltan 5 s · el botón de velocidad rota 1×, 1,25×, 1,5×, 2×, 0,8×<br>
+  VASTORIA — voces de Microsoft (edge-tts): en-US-AndrewMultilingual, en-US-Ava, es-PE-Camila
+ </footer>
+</main>
+<script>
+const D = {"segmentos": [{"voz": "profesor", "texto": "Inglés para el examen, episodio cinco: cómo contar una historia en pasado.", "es": "", "archivo": "001.mp3"}, {"voz": "profesor", "texto": "Una historia en inglés se cuenta con cuatro tiempos, y cada uno es una capa distinta. Hoy vas a ver las cuatro, y al final una historia entera donde suenan juntas.", "es": "", "archivo": "002.mp3"}, {"voz": "profesor", "texto": "Capa uno: past simple. Es la línea principal, los hechos uno tras otro.", "es": "", "archivo": "003.mp3"}, {"voz": "ava", "texto": "He opened the door, went in and sat down.", "es": "Abrió la puerta, entró y se sentó.", "archivo": "004.mp3"}, {"voz": "profesor", "texto": "Abrió, entró, se sentó. Tres acciones en orden: todas en past simple. No hace falta nada más.", "es": "", "archivo": "005.mp3"}, {"voz": "profesor", "texto": "Capa dos: past continuous. Es el fondo, lo que estaba pasando cuando algo ocurrió. Was o were más i n g.", "es": "", "archivo": "006.mp3"}, {"voz": "ava", "texto": "I was watching TV when the phone rang.", "es": "Estaba viendo la tele cuando sonó el teléfono.", "archivo": "007.mp3"}, {"voz": "profesor", "texto": "Estaba viendo la tele: acción larga, el fondo. Sonó el teléfono: acción corta que la interrumpe, past simple.", "es": "", "archivo": "008.mp3"}, {"voz": "ava", "texto": "While they were walking home, it started to rain.", "es": "Mientras caminaban a casa, empezó a llover.", "archivo": "009.mp3"}, {"voz": "profesor", "texto": "While va con la acción larga. When suele ir con la corta.", "es": "", "archivo": "010.mp3"}, {"voz": "ava", "texto": "At eight o'clock last night I was studying.", "es": "Anoche a las ocho estaba estudiando.", "archivo": "011.mp3"}, {"voz": "profesor", "texto": "Capa tres: past perfect. Es lo anterior: algo que pasó antes de otro momento del pasado. Had más participio.", "es": "", "archivo": "012.mp3"}, {"voz": "ava", "texto": "When we arrived, the film had already started.", "es": "Cuando llegamos, la película ya había empezado.", "archivo": "013.mp3"}, {"voz": "profesor", "texto": "Dos momentos: llegamos, y antes de eso, la película empezó. El más antiguo lleva had.", "es": "", "archivo": "014.mp3"}, {"voz": "ava", "texto": "She didn't recognise him because he had changed a lot.", "es": "No lo reconoció porque había cambiado mucho.", "archivo": "015.mp3"}, {"voz": "ava", "texto": "It was the first time I had seen snow.", "es": "Era la primera vez que veía nieve.", "archivo": "016.mp3"}, {"voz": "profesor", "texto": "It was the first time: siempre con past perfect. Y con by the time, igual.", "es": "", "archivo": "017.mp3"}, {"voz": "ava", "texto": "By the time the police came, the thief had escaped.", "es": "Para cuando llegó la policía, el ladrón había escapado.", "archivo": "018.mp3"}, {"voz": "profesor", "texto": "Capa cuatro: past perfect continuous. Cuánto duraba algo hasta ese momento del pasado. Had been más i n g.", "es": "", "archivo": "019.mp3"}, {"voz": "ava", "texto": "She was tired because she had been working all day.", "es": "Estaba cansada porque había estado trabajando todo el día.", "archivo": "020.mp3"}, {"voz": "ava", "texto": "We had been waiting for an hour when the bus finally came.", "es": "Llevábamos una hora esperando cuando por fin llegó el bus.", "archivo": "021.mp3"}, {"voz": "profesor", "texto": "Ahora lo importante: cuándo no usar past perfect. Si las acciones van en orden y no hace falta marcar cuál fue antes, todo va en past simple.", "es": "", "archivo": "022.mp3"}, {"voz": "ava", "texto": "I got up, had breakfast and left the house.", "es": "Me levanté, desayuné y salí de casa.", "archivo": "023.mp3"}, {"voz": "profesor", "texto": "Nadie diría I had got up, I had had breakfast. El past perfect solo aparece cuando el orden importa y no está claro por sí solo.", "es": "", "archivo": "024.mp3"}, {"voz": "profesor", "texto": "Compara estas dos. Escucha la diferencia.", "es": "", "archivo": "025.mp3"}, {"voz": "ava", "texto": "When I arrived, she left.", "es": "Cuando llegué, ella se fue. (se fue al verme llegar)", "archivo": "026.mp3"}, {"voz": "ava", "texto": "When I arrived, she had left.", "es": "Cuando llegué, ella ya se había ido. (no la vi)", "archivo": "027.mp3"}, {"voz": "profesor", "texto": "En la primera se fue al verme llegar. En la segunda, cuando llegué ya no estaba. Un had cambia la historia.", "es": "", "archivo": "028.mp3"}, {"voz": "profesor", "texto": "Y los hábitos del pasado. Used to más verbo: algo que hacías o eras antes, y ya no.", "es": "", "archivo": "029.mp3"}, {"voz": "ava", "texto": "I used to play football every Saturday.", "es": "Antes jugaba fútbol todos los sábados.", "archivo": "030.mp3"}, {"voz": "ava", "texto": "She used to have long hair.", "es": "Antes tenía el pelo largo.", "archivo": "031.mp3"}, {"voz": "profesor", "texto": "Would también sirve para acciones repetidas, pero no para estados. Puedes decir we would go to the beach; no puedes decir she would have long hair.", "es": "", "archivo": "032.mp3"}, {"voz": "ava", "texto": "Every summer we would go to the beach and swim for hours.", "es": "Cada verano íbamos a la playa y nadábamos durante horas.", "archivo": "033.mp3"}, {"voz": "profesor", "texto": "Negativa y pregunta con did, y entonces use pierde la d: didn't use to, did you use to.", "es": "", "archivo": "034.mp3"}, {"voz": "ava", "texto": "He didn't use to like vegetables. Did you use to live in Trujillo?", "es": "Antes no le gustaban las verduras. ¿Vivías antes en Trujillo?", "archivo": "035.mp3"}, {"voz": "profesor", "texto": "Y no confundas con be used to más i n g, que es estar acostumbrado, en presente.", "es": "", "archivo": "036.mp3"}, {"voz": "ava", "texto": "I'm used to getting up early.", "es": "Estoy acostumbrado a levantarme temprano.", "archivo": "037.mp3"}, {"voz": "profesor", "texto": "Ahora la historia completa. Escucha cómo se mezclan las cuatro capas.", "es": "", "archivo": "038.mp3"}, {"voz": "ava", "texto": "Last Friday, Marta was driving home from work when her car suddenly stopped.", "es": "El viernes pasado, Marta iba en carro a casa desde el trabajo cuando de repente el carro se detuvo.", "archivo": "039.mp3"}, {"voz": "ava", "texto": "She had forgotten to buy petrol that morning.", "es": "Se había olvidado de echar gasolina esa mañana.", "archivo": "040.mp3"}, {"voz": "ava", "texto": "She got out, looked around and called her brother.", "es": "Bajó, miró alrededor y llamó a su hermano.", "archivo": "041.mp3"}, {"voz": "ava", "texto": "He didn't answer: he had been sleeping since lunchtime.", "es": "No contestó: había estado durmiendo desde la hora del almuerzo.", "archivo": "042.mp3"}, {"voz": "ava", "texto": "While she was waiting, a neighbour stopped and offered her a lift.", "es": "Mientras esperaba, un vecino se detuvo y le ofreció llevarla.", "archivo": "043.mp3"}, {"voz": "profesor", "texto": "¿Lo oíste? Was driving: el fondo. Stopped, got out, looked, called: la línea principal. Had forgotten: lo anterior. Had been sleeping: la duración. Was waiting: otro fondo.", "es": "", "archivo": "044.mp3"}, {"voz": "profesor", "texto": "Practica. Ava dice la frase con un verbo en infinitivo. Tú eliges el tiempo en voz alta y después oyes la solución.", "es": "", "archivo": "045.mp3"}, {"voz": "ava", "texto": "I… watch TV when the phone rang.", "es": "→ ¿qué tiempo?", "pausa": 3, "archivo": "046.mp3"}, {"voz": "ava", "texto": "I was watching TV when the phone rang.", "es": "Estaba viendo la tele cuando sonó el teléfono.", "archivo": "047.mp3"}, {"voz": "profesor", "texto": "Acción larga interrumpida: past continuous.", "es": "", "archivo": "048.mp3"}, {"voz": "ava", "texto": "When we arrived, the film already… start.", "es": "→ ¿qué tiempo?", "pausa": 3, "archivo": "049.mp3"}, {"voz": "ava", "texto": "When we arrived, the film had already started.", "es": "Cuando llegamos, la película ya había empezado.", "archivo": "050.mp3"}, {"voz": "profesor", "texto": "Anterior a otro pasado, con already: past perfect.", "es": "", "archivo": "051.mp3"}, {"voz": "ava", "texto": "She was tired because she… work all day.", "es": "→ ¿qué tiempo?", "pausa": 3, "archivo": "052.mp3"}, {"voz": "ava", "texto": "She was tired because she had been working all day.", "es": "Estaba cansada porque había estado trabajando todo el día.", "archivo": "053.mp3"}, {"voz": "profesor", "texto": "Duración hasta ese momento: past perfect continuous.", "es": "", "archivo": "054.mp3"}, {"voz": "ava", "texto": "He… open the door, went in and sat down.", "es": "→ ¿qué tiempo?", "pausa": 3, "archivo": "055.mp3"}, {"voz": "ava", "texto": "He opened the door, went in and sat down.", "es": "Abrió la puerta, entró y se sentó.", "archivo": "056.mp3"}, {"voz": "profesor", "texto": "Secuencia en orden: past simple. Sin had.", "es": "", "archivo": "057.mp3"}, {"voz": "ava", "texto": "It was the first time I… see snow.", "es": "→ ¿qué tiempo?", "pausa": 3, "archivo": "058.mp3"}, {"voz": "ava", "texto": "It was the first time I had seen snow.", "es": "Era la primera vez que veía nieve.", "archivo": "059.mp3"}, {"voz": "profesor", "texto": "The first time más pasado: past perfect.", "es": "", "archivo": "060.mp3"}, {"voz": "ava", "texto": "I… play football every Saturday when I was a kid.", "es": "→ ¿used to o would?", "pausa": 3, "archivo": "061.mp3"}, {"voz": "ava", "texto": "I used to play football every Saturday when I was a kid.", "es": "De niño jugaba fútbol todos los sábados.", "archivo": "062.mp3"}, {"voz": "profesor", "texto": "Hábito repetido: used to o would, los dos valen.", "es": "", "archivo": "063.mp3"}, {"voz": "ava", "texto": "She… have long hair, but now it's short.", "es": "→ ¿used to o would?", "pausa": 3, "archivo": "064.mp3"}, {"voz": "ava", "texto": "She used to have long hair, but now it's short.", "es": "Antes tenía el pelo largo, pero ahora lo tiene corto.", "archivo": "065.mp3"}, {"voz": "profesor", "texto": "Tener el pelo largo es un estado: solo used to. Would no sirve.", "es": "", "archivo": "066.mp3"}, {"voz": "ava", "texto": "Did you… live in Trujillo?", "es": "→ ¿use to o used to?", "pausa": 3, "archivo": "067.mp3"}, {"voz": "ava", "texto": "Did you use to live in Trujillo?", "es": "¿Vivías antes en Trujillo?", "archivo": "068.mp3"}, {"voz": "profesor", "texto": "Con did, use sin d.", "es": "", "archivo": "069.mp3"}, {"voz": "profesor", "texto": "Resumen. Past simple: los hechos en orden. Past continuous: el fondo. Past perfect: lo que fue antes. Past perfect continuous: cuánto duraba. Used to: hábitos y estados de antes; would: solo acciones.", "es": "", "archivo": "070.mp3"}, {"voz": "profesor", "texto": "En el próximo episodio: el present perfect a fondo. Just, already, yet, for, since, y el contraste con el pasado simple. Nos vemos.", "es": "", "archivo": "071.mp3"}], "voces": {"profesor": {"nombre": "Profesor", "edge": "en-US-AndrewMultilingualNeural", "color": "azul", "edge_es": "en-US-AndrewMultilingualNeural"}, "ava": {"nombre": "Ava", "edge": "en-US-AvaNeural", "color": "verde", "edge_es": "es-PE-CamilaNeural"}}, "tiempos": [{"inicio": 0.0, "fin": 5.112}, {"inicio": 5.616, "fin": 15.672}, {"inicio": 16.176, "fin": 21.888}, {"inicio": 22.392, "fin": 25.512}, {"inicio": 26.016, "fin": 34.344}, {"inicio": 34.848, "fin": 43.08}, {"inicio": 43.584, "fin": 46.032}, {"inicio": 46.536, "fin": 54.768}, {"inicio": 55.272, "fin": 58.248}, {"inicio": 58.752, "fin": 62.448}, {"inicio": 62.952, "fin": 65.856}, {"inicio": 66.36, "fin": 74.376}, {"inicio": 74.88, "fin": 78.48}, {"inicio": 78.984, "fin": 85.752}, {"inicio": 86.256, "fin": 89.544}, {"inicio": 90.048, "fin": 92.424}, {"inicio": 92.928, "fin": 98.544}, {"inicio": 99.048, "fin": 102.648}, {"inicio": 103.152, "fin": 111.648}, {"inicio": 112.152, "fin": 115.368}, {"inicio": 115.872, "fin": 119.16}, {"inicio": 119.664, "fin": 129.024}, {"inicio": 129.528, "fin": 132.576}, {"inicio": 133.08, "fin": 141.936}, {"inicio": 142.44, "fin": 145.728}, {"inicio": 146.232, "fin": 148.608}, {"inicio": 149.112, "fin": 151.656}, {"inicio": 152.16, "fin": 158.904}, {"inicio": 159.408, "fin": 165.648}, {"inicio": 166.152, "fin": 168.816}, {"inicio": 169.32, "fin": 171.192}, {"inicio": 171.696, "fin": 181.368}, {"inicio": 181.872, "fin": 185.568}, {"inicio": 186.072, "fin": 193.896}, {"inicio": 194.4, "fin": 198.384}, {"inicio": 198.888, "fin": 204.936}, {"inicio": 205.44, "fin": 207.384}, {"inicio": 207.888, "fin": 212.592}, {"inicio": 213.096, "fin": 218.016}, {"inicio": 218.52, "fin": 221.232}, {"inicio": 221.736, "fin": 224.976}, {"inicio": 225.48, "fin": 229.176}, {"inicio": 229.68, "fin": 233.976}, {"inicio": 234.48, "fin": 247.824}, {"inicio": 248.328, "fin": 256.128}, {"inicio": 256.632, "fin": 259.464}, {"inicio": 262.992, "fin": 265.44}, {"inicio": 265.944, "fin": 269.256}, {"inicio": 269.76, "fin": 273.216}, {"inicio": 276.744, "fin": 280.344}, {"inicio": 280.848, "fin": 284.592}, {"inicio": 285.096, "fin": 288.072}, {"inicio": 291.6, "fin": 294.816}, {"inicio": 295.32, "fin": 299.088}, {"inicio": 299.592, "fin": 302.808}, {"inicio": 306.336, "fin": 309.456}, {"inicio": 309.96, "fin": 313.488}, {"inicio": 313.992, "fin": 316.488}, {"inicio": 320.016, "fin": 322.392}, {"inicio": 322.896, "fin": 325.776}, {"inicio": 326.28, "fin": 329.904}, {"inicio": 333.432, "fin": 336.816}, {"inicio": 337.32, "fin": 341.448}, {"inicio": 341.952, "fin": 344.736}, {"inicio": 348.264, "fin": 351.096}, {"inicio": 351.6, "fin": 356.424}, {"inicio": 356.928, "fin": 358.8}, {"inicio": 362.328, "fin": 364.272}, {"inicio": 364.776, "fin": 366.864}, {"inicio": 367.368, "fin": 384.696}, {"inicio": 385.2, "fin": 396.48}], "tablas": [{"titulo": "Los cuatro tiempos para narrar", "cabecera": ["Tiempo", "Forma", "Papel en la historia", "Ejemplo"], "filas": [["Past simple", "verbo -ed / irregular", "La línea principal: los hechos, uno tras otro", "He opened the door, went in and sat down."], ["Past continuous", "was / were + -ing", "El fondo: lo que estaba pasando cuando algo ocurrió", "I was watching TV when the phone rang."], ["Past perfect", "had + participio", "Lo anterior: pasó antes de otro momento del pasado", "When we arrived, the film had already started."], ["Past perfect continuous", "had been + -ing", "Cuánto duraba algo hasta ese momento", "She was tired because she had been working all day."]], "filas_es": [["", "", "", "Abrió la puerta, entró y se sentó."], ["", "", "", "Estaba viendo la tele cuando sonó el teléfono."], ["", "", "", "Cuando llegamos, la película ya había empezado."], ["", "", "", "Estaba cansada porque llevaba todo el día trabajando."]]}, {"titulo": "Señales", "cabecera": ["Señal", "Tiempo"], "filas": [["then · after that · suddenly · yesterday · in 2019 · …ago", "Past simple"], ["while · as · when (+ acción larga interrumpida) · at 8 o'clock", "Past continuous"], ["by the time · already · before · after · the first time (that)…", "Past perfect"], ["for two hours · all day · since (hasta ese momento del pasado)", "Past perfect continuous"]], "nota": "Si las acciones van en orden y no hay que marcar cuál fue antes, todo en past simple. El past perfect solo se usa cuando el orden importa.", "filas_es": [["entonces · después de eso · de repente · ayer · en 2019 · hace…", ""], ["mientras · mientras · cuando (+ acción larga interrumpida) · a las 8", ""], ["para cuando · ya · antes · después · la primera vez (que)…", ""], ["durante dos horas · todo el día · desde (hasta ese momento del pasado)", ""]]}, {"titulo": "Hábitos del pasado", "cabecera": ["Forma", "Sirve para", "Ejemplo"], "filas": [["used to + verbo", "hábitos Y estados del pasado que ya no", "I used to play football. · She used to have long hair."], ["would + verbo", "solo acciones repetidas (nunca estados)", "Every summer we would go to the beach."], ["didn't use to · Did you use to…?", "negativa y pregunta (sin -d)", "He didn't use to like fish. · Did you use to live here?"], ["be used to + -ing", "estar acostumbrado (presente, otra cosa)", "I'm used to getting up early."]], "filas_es": [["solía + verbo", "", "Solía jugar al fútbol. · Antes tenía el pelo largo."], ["solía (repetido)", "", "Todos los veranos íbamos a la playa."], ["no solía · ¿solías…?", "", "No le gustaba el pescado. · ¿Vivías aquí antes?"], ["estar acostumbrado a", "", "Estoy acostumbrado a levantarme temprano."]]}], "temas": ["narrative_tenses", "past_simple_vs_perfect", "used_to_would"], "focos": [null, null, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 1, "f": 2}, {"t": 0, "f": 3}, {"t": 0, "f": 3}, {"t": 0, "f": 3}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 1}, {"t": 2, "f": 2}, {"t": 2, "f": 2}, {"t": 2, "f": 2}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 1}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 0, "f": 3}, {"t": 0, "f": 3}, {"t": 0, "f": 3}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 2}, {"t": 0, "f": 2}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 2}, {"t": 2, "f": 2}, {"t": 0, "f": 3}, {"t": 0, "f": 3}]};
+const audio = new Audio("ep05.mp3");
+const cont = document.getElementById("texto");
+let indice = -1, sueltoActual = null;
+
+D.segmentos.forEach((s, i) => {
+  const d = document.createElement("div");
+  d.className = "seg"; d.dataset.i = i;
+  const q = document.createElement("div");
+  q.className = "quien";
+  q.textContent = D.voces[s.voz] ? D.voces[s.voz].nombre : s.voz;
+  q.style.color = "var(--" + (D.voces[s.voz] ? D.voces[s.voz].color : "suave") + ")";
+  const c = document.createElement("div"); c.className = "cuerpo";
+  const zh = document.createElement("div"); zh.className = "zh"; zh.textContent = s.texto;
+  c.append(zh);
+  if (s.py) { const py = document.createElement("div"); py.className = "py"; py.textContent = s.py; c.append(py); }
+  const es = document.createElement("div"); es.className = "es"; es.textContent = s.es;
+  c.append(es);
+  if (s.nuevo) { const e = document.createElement("div"); e.className = "extra nuevo"; e.textContent = "◆ " + s.nuevo; c.append(e); }
+  if (s.doc)   { const e = document.createElement("div"); e.className = "extra doc";   e.textContent = "▪ en tu documento: " + s.doc; c.append(e); }
+  d.append(q, c);
+  d.onclick = () => reproducirSuelto(i);
+  cont.append(d);
+});
+
+function fmt(t){ t=Math.max(0,t|0); return (t/60|0)+":"+String(t%60).padStart(2,"0"); }
+
+function marcar(i){
+  if (i === indice) return;
+  document.querySelectorAll(".seg.activo").forEach(n=>n.classList.remove("activo"));
+  indice = i;
+  const n = cont.children[i];
+  if (n){ n.classList.add("activo");
+    const r = n.getBoundingClientRect();
+    if (r.top < 90 || r.bottom > innerHeight-40) n.scrollIntoView({block:"center",behavior:"smooth"});
+  }
+  pintarVideo(i);
+}
+
+audio.addEventListener("timeupdate", () => {
+  const t = audio.currentTime;
+  const pct = (100*t/(audio.duration||1))+"%";
+  document.getElementById("progreso").style.width = pct;
+  document.getElementById("reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  if (document.body.classList.contains("video")){
+    document.getElementById("v-prog").style.width = pct;
+    document.getElementById("v-reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  }
+  const i = D.tiempos.findIndex(s => t >= s.inicio && t < s.fin);
+  if (i >= 0) marcar(i);
+});
+
+/* ================= modo vídeo =================
+   La misma línea de tiempo, puesta en pantalla como un explicativo: la frase
+   grande, su traducción debajo y la tabla que se está explicando al lado, con
+   la fila encendida. El foco viene calculado desde historia.py (D.focos). */
+let vFoco = "";
+function pintarTablaFoco(foco){
+  const caja = document.getElementById("v-tabla");
+  const clave = foco ? foco.t + ":" + foco.f : "";
+  if (clave === vFoco) return;
+  vFoco = clave;
+  caja.innerHTML = "";
+  if (!foco) return;
+  const t = (D.tablas || [])[foco.t];
+  if (!t) return;
+  const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+  const tb = document.createElement("table");
+  if (t.cabecera && t.cabecera.length){
+    const tr = document.createElement("tr");
+    t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+    tb.append(tr);
+  }
+  (t.filas || []).forEach((f, iF) => {
+    const tr = document.createElement("tr");
+    if (iF === foco.f) tr.className = "foco";
+    const fes = (t.filas_es || [])[iF] || [];
+    f.forEach((c, iC) => {
+      const td = document.createElement("td");
+      td.append(document.createTextNode(c));
+      if (fes[iC]){
+        const s = document.createElement("span");
+        s.className = "es"; s.textContent = fes[iC];
+        td.append(s);
+      }
+      tr.append(td);
+    });
+    tb.append(tr);
+  });
+  caja.append(tb);
+}
+
+function pintarVideo(i){
+  if (!document.body.classList.contains("video")) return;
+  const s = D.segmentos[i];
+  if (!s) return;
+  const v = D.voces[s.voz];
+  const q = document.getElementById("v-quien");
+  q.textContent = v ? v.nombre : s.voz;
+  q.style.color = "var(--" + (v ? v.color : "suave") + ")";
+  document.getElementById("v-texto").textContent = s.texto;
+  document.getElementById("v-es").textContent = s.es || "";
+  pintarTablaFoco((D.focos || [])[i]);
+}
+
+function abrirVideo(){
+  document.body.classList.add("video");
+  vFoco = "__";                       // fuerza el repintado de la tabla
+  pintarVideo(Math.max(0, indice));
+  if (audio.paused) audio.play().catch(()=>{});
+  sincroBotones();
+}
+function cerrarVideo(){ document.body.classList.remove("video"); }
+function sincroBotones(){
+  const txt = audio.paused ? "▶" : "⏸";
+  document.getElementById("v-play").textContent = txt;
+}
+
+document.getElementById("btn-video").onclick = abrirVideo;
+document.getElementById("v-salir").onclick = cerrarVideo;
+document.getElementById("v-play").onclick = () => {
+  if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
+};
+document.getElementById("v-atras").onclick  = () => { audio.currentTime -= 5; };
+document.getElementById("v-alante").onclick = () => { audio.currentTime += 5; };
+document.getElementById("v-barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+audio.addEventListener("play", sincroBotones);
+audio.addEventListener("pause", sincroBotones);
+audio.addEventListener("ended", () => { play.textContent = "▶ Escuchar"; });
+
+const play = document.getElementById("play");
+play.onclick = () => {
+  if (audio.paused){ audio.play(); play.textContent = "⏸ Pausa"; }
+  else { audio.pause(); play.textContent = "▶ Escuchar"; }
+};
+document.getElementById("barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+
+function reproducirSuelto(i){
+  audio.pause(); play.textContent = "▶ Escuchar";
+  if (sueltoActual) sueltoActual.pause();
+  sueltoActual = new Audio("audio/" + D.segmentos[i].archivo);
+  sueltoActual.playbackRate = audio.playbackRate;
+  sueltoActual.play().catch(()=>{});
+  marcar(i);
+}
+
+function alterna(id, clase){
+  const b = document.getElementById(id);
+  b.classList.add("on");
+  b.onclick = () => { document.body.classList.toggle(clase); b.classList.toggle("on"); };
+}
+if (D.segmentos.some(s => s.py)) alterna("btn-py","sin-py");
+else document.getElementById("btn-py").style.display = "none";
+alterna("btn-es","sin-es"); alterna("btn-extra","sin-extra");
+
+/* chuletas: tablas del guion, encima de la transcripción */
+const tablas = D.tablas || [];
+if (tablas.length) {
+  const zona = document.getElementById("tablas");
+  tablas.forEach(t => {
+    const caja = document.createElement("div"); caja.className = "tabla";
+    const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+    const tb = document.createElement("table");
+    if (t.cabecera && t.cabecera.length) {
+      const tr = document.createElement("tr");
+      t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+      tb.append(tr);
+    }
+    /* filas_es: la traducción celda a celda, con la misma forma que filas.
+       Va con clase "es", así que el botón Español la enseña y la esconde
+       igual que las traducciones de la transcripción. */
+    (t.filas || []).forEach((f, iF) => {
+      const tr = document.createElement("tr");
+      const fes = (t.filas_es || [])[iF] || [];
+      f.forEach((c, iC) => {
+        const td = document.createElement("td");
+        td.append(document.createTextNode(c));
+        if (fes[iC]) {
+          td.append(document.createElement("br"));
+          const s = document.createElement("span");
+          s.className = "es"; s.textContent = fes[iC];
+          td.append(s);
+        }
+        tr.append(td);
+      });
+      tb.append(tr);
+    });
+    caja.append(tb);
+    if (t.nota) { const n = document.createElement("p"); n.className = "nota"; n.textContent = t.nota; caja.append(n); }
+    zona.append(caja);
+  });
+  alterna("btn-tablas","sin-tablas");
+} else document.getElementById("btn-tablas").style.display = "none";
+
+/* cierra el círculo: del episodio a las preguntas de sus propios temas */
+if (D.temas && D.temas.length){
+  const a = document.createElement("a");
+  a.href = "../../../examen/bachillerato.html?temas=" + D.temas.join(",");
+  const b = document.createElement("b"); b.textContent = "📝 Practicar este episodio";
+  const s2 = document.createElement("small");
+  s2.textContent = "Las preguntas de los " + D.temas.length + " temas que acabas de oír, con corrección al instante.";
+  a.append(b, s2);
+  document.getElementById("practicar").append(a);
+}
+
+/* velocidad: rota 1 → 1,25 → 1,5 → 2 → 0,8; se recuerda entre episodios */
+const VELOCIDADES = [1, 1.25, 1.5, 2, 0.8];
+const btnVel = document.getElementById("btn-vel");
+function ponerVelocidad(v){
+  audio.playbackRate = v;
+  if (sueltoActual) sueltoActual.playbackRate = v;
+  btnVel.textContent = String(v).replace(".", ",") + "×";
+  btnVel.classList.toggle("on", v !== 1);
+  document.getElementById("v-vel").textContent = btnVel.textContent;
+  try{ localStorage.setItem("vastoria_velocidad", String(v)); }catch(e){}
+}
+function rotarVelocidad(){
+  const i = VELOCIDADES.indexOf(audio.playbackRate);
+  ponerVelocidad(VELOCIDADES[(i + 1) % VELOCIDADES.length]);
+}
+btnVel.onclick = rotarVelocidad;
+document.getElementById("v-vel").onclick = rotarVelocidad;
+try{
+  const guardada = parseFloat(localStorage.getItem("vastoria_velocidad"));
+  if (VELOCIDADES.includes(guardada)) ponerVelocidad(guardada);
+}catch(e){}
+
+addEventListener("keydown", e => {
+  if (e.code === "Space"){ e.preventDefault(); play.click(); }
+  if (e.key === "ArrowRight") audio.currentTime += 5;
+  if (e.key === "ArrowLeft")  audio.currentTime -= 5;
+  if (e.key === "Escape") cerrarVideo();
+  if (e.key === "v" || e.key === "V"){
+    document.body.classList.contains("video") ? cerrarVideo() : abrirVideo();
+  }
+});
+</script>
+</body>
+</html>

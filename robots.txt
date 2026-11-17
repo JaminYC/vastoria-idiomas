@@ -1,0 +1,6 @@
+# El rastreo se permite a propósito: cada página lleva <meta robots noindex>,
+# y si aquí lo bloqueásemos, Google no podría leer ese noindex y la dirección
+# podría acabar listada igual. Permitir + noindex es lo que de verdad la
+# mantiene fuera del buscador.
+User-agent: *
+Allow: /

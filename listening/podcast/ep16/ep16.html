@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English for the Exam · Inglés para el examen · Vocabulary II: home, town, travel, transport, geography and the environment</title>
+<style>
+ :root{--bg:#f6f7f9;--panel:#fff;--texto:#1c2833;--suave:#5D6D7E;--borde:#e2e6ea;
+       --marca:#1A5276;--resalte:#fff3cd;
+       --azul:#1A5276;--verde:#1E8449;--naranja:#D35400;--morado:#6C3483;
+       --celeste:#2E86C1;--dorado:#B7950B;}
+ @media (prefers-color-scheme:dark){
+  :root{--bg:#14181d;--panel:#1c2229;--texto:#e8ecef;--suave:#9aa7b4;--borde:#2b333c;
+        --marca:#5dade2;--resalte:#3d3a1f;
+        --azul:#5dade2;--verde:#52be80;--naranja:#e59866;--morado:#bb8fce;
+        --celeste:#5dade2;--dorado:#d4ac0d;}}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--texto);
+      font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55}
+ header{position:sticky;top:0;z-index:20;background:var(--panel);
+        border-bottom:1px solid var(--borde);padding:.7rem 1rem;
+        box-shadow:0 1px 8px rgba(0,0,0,.06)}
+ .fila{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;
+       max-width:820px;margin:0 auto}
+ h1{font-size:1rem;margin:0;color:var(--marca);white-space:nowrap}
+ h1 small{color:var(--suave);font-weight:400}
+ button{border:1px solid var(--borde);background:var(--bg);color:var(--texto);
+        border-radius:8px;padding:.4rem .7rem;cursor:pointer;font:inherit;font-size:.85rem}
+ button:hover{border-color:var(--marca);color:var(--marca)}
+ button.on{background:var(--marca);color:#fff;border-color:var(--marca)}
+ #barra{flex:1 1 8rem;height:6px;background:var(--borde);border-radius:3px;
+        cursor:pointer;min-width:6rem;position:relative}
+ #progreso{height:100%;width:0;background:var(--marca);border-radius:3px}
+ #reloj{font-size:.8rem;color:var(--suave);font-variant-numeric:tabular-nums}
+ main{max-width:820px;margin:0 auto;padding:1rem}
+ .ficha{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:1rem;margin-bottom:1.2rem}
+ .ficha h2{margin:.2rem 0 .4rem;font-size:1.3rem;color:var(--marca)}
+ #practicar a{display:block;text-decoration:none;background:var(--panel);
+   border:1px solid var(--borde);border-left:4px solid var(--verde);border-radius:12px;
+   padding:.9rem 1.1rem;margin:1.4rem 0 .4rem;color:var(--texto)}
+ #practicar a:hover{border-color:var(--verde)}
+ #practicar b{color:var(--verde);display:block;font-size:1.05rem}
+ #practicar small{color:var(--suave)}
+ .ficha p{margin:.3rem 0;color:var(--suave);font-size:.9rem}
+ .seg{display:flex;gap:.7rem;padding:.55rem .7rem;border-radius:8px;cursor:pointer}
+ .seg:hover{background:rgba(127,127,127,.08)}
+ .seg.activo{background:var(--resalte)}
+ .quien{flex:0 0 5.5rem;font-size:.72rem;text-transform:uppercase;
+        letter-spacing:.03em;padding-top:.35rem;color:var(--suave)}
+ .cuerpo{flex:1;min-width:0}
+ .zh{font-size:1.25rem}
+ .py{font-size:.85rem;color:var(--naranja)}
+ .es{font-size:.88rem;color:var(--suave);font-style:italic}
+ .extra{font-size:.78rem;margin-top:.15rem}
+ .nuevo{color:var(--verde)}
+ .doc{color:var(--morado)}
+ body.sin-py .py{display:none}
+ body.sin-es .es{display:none}
+ body.sin-extra .extra{display:none}
+ body.sin-tablas #tablas{display:none}
+ /* ---------- chuletas ---------- */
+ #tablas{margin-bottom:1.2rem}
+ .tabla{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:.8rem 1rem;margin-bottom:.8rem;overflow-x:auto}
+ .tabla h3{margin:0 0 .5rem;font-size:1rem;color:var(--marca)}
+ .tabla table{border-collapse:collapse;width:100%;font-size:.9rem}
+ .tabla th,.tabla td{text-align:left;padding:.35rem .6rem;border-bottom:1px solid var(--borde);
+        vertical-align:top}
+ .tabla th{color:var(--suave);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+ .tabla td:first-child{font-weight:600;white-space:nowrap}
+ .tabla td .es{display:block;margin-top:.15rem}
+ .tabla tr:last-child td{border-bottom:none}
+ .tabla .nota{color:var(--suave);font-size:.82rem;margin:.5rem 0 0;font-style:italic}
+ /* ---------- modo vídeo ---------- */
+ #video{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;
+        flex-direction:column;padding:1.2rem clamp(1rem,4vw,3rem)}
+ body.video #video{display:flex}
+ body.video{overflow:hidden}
+ #v-cab{display:flex;align-items:center;gap:.8rem;color:var(--suave);font-size:.85rem}
+ #v-barra{flex:1;height:6px;background:var(--panel);border-radius:3px;cursor:pointer;overflow:hidden}
+ #v-prog{height:100%;width:0;background:var(--marca)}
+ #v-centro{flex:1;display:flex;flex-direction:column;justify-content:center;
+           align-items:center;gap:1rem;text-align:center;min-height:0;overflow-y:auto}
+ #v-quien{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+ #v-texto{font-size:clamp(1.5rem,3.6vw,2.9rem);line-height:1.3;font-weight:600;max-width:22ch}
+ #v-es{font-size:clamp(1rem,1.7vw,1.35rem);color:var(--suave);font-style:italic;max-width:30ch}
+ #v-tabla{width:100%;max-width:960px;margin-top:.4rem}
+ #v-tabla h3{margin:0 0 .4rem;font-size:.9rem;color:var(--marca)}
+ #v-tabla table{border-collapse:collapse;width:100%;font-size:clamp(.72rem,1.1vw,.95rem)}
+ #v-tabla th,#v-tabla td{padding:.3rem .5rem;border-bottom:1px solid var(--borde);
+        text-align:left;vertical-align:top;opacity:.42}
+ #v-tabla th{font-size:.72rem;text-transform:uppercase;color:var(--suave);opacity:.6}
+ #v-tabla tr.foco td{opacity:1;background:var(--resalte)}
+ #v-tabla td .es{display:block;font-size:.88em}
+ #v-pie{display:flex;align-items:center;justify-content:center;gap:.6rem;padding-top:.8rem}
+ #v-pie button{font-size:1rem;padding:.45rem .9rem}
+ #v-salir{margin-left:auto}
+ @media(max-width:700px){ #v-texto{max-width:100%} #v-tabla{display:none} }
+ footer{color:var(--suave);font-size:.8rem;text-align:center;padding:2rem 1rem}
+ kbd{background:var(--panel);border:1px solid var(--borde);border-radius:4px;padding:0 .3rem}
+</style>
+</head>
+<body>
+<header>
+ <div class="fila">
+  <h1>English for the Exam · Inglés para el examen <small>· ep. 16</small></h1>
+  <button id="play">▶ Escuchar</button>
+  <div id="barra"><div id="progreso"></div></div>
+  <span id="reloj">0:00</span>
+  <button id="btn-py">Romanización</button>
+  <button id="btn-es">Español</button>
+  <button id="btn-extra">Notas</button>
+  <button id="btn-tablas">📋 Tablas</button>
+  <button id="btn-video">🎬 Ver como vídeo</button>
+  <button id="btn-vel" title="Velocidad: 1× · 1,25× · 1,5× · 2× · 0,8×">1×</button>
+ </div>
+</header>
+
+<div id="video">
+ <div id="v-cab">
+  <b>ep. 16</b>
+  <span id="v-titulo">Vocabulario II: casa, ciudad, viajes, transporte, geografía y medio ambiente</span>
+  <div id="v-barra"><div id="v-prog"></div></div>
+  <span id="v-reloj">0:00</span>
+ </div>
+ <div id="v-centro">
+  <div id="v-quien"></div>
+  <div id="v-texto"></div>
+  <div id="v-es"></div>
+  <div id="v-tabla"></div>
+ </div>
+ <div id="v-pie">
+  <button id="v-atras" title="Atrás 5 s">⏪</button>
+  <button id="v-play">▶</button>
+  <button id="v-alante" title="Adelante 5 s">⏩</button>
+  <button id="v-vel" title="Velocidad">1×</button>
+  <button id="v-salir">✕ Salir</button>
+ </div>
+</div>
+<main>
+ <div class="ficha">
+  <h2>Vocabulary II: home, town, travel, transport, geography and the environment · Vocabulario II: casa, ciudad, viajes, transporte, geografía y medio ambiente</h2>
+  <p>nivel B1-B2 · 57 frases · 6:44</p>
+  <p>Las palabras de casa y ciudad (con el falso amigo library), viajes y transporte (return, delay, check in, get on / off, take off), geografía y naturaleza, y el bloque de medio ambiente y cambio climático que pide el temario avanzado (global warming, emissions, renewable, deforestation). Práctica: definición → palabra. Cubre 'places, houses, places in town, travel, transport, geography, animals and the natural world, houses and buildings, environmental issues, climate change'.</p>
+  <p style="color:var(--morado)">Morado = frase que ya viene en tu documento de vocabulario ·
+     <span style="color:var(--verde)">verde = palabra nueva</span></p>
+ </div>
+ <div id="tablas"></div>
+ <div id="texto"></div>
+ <div id="practicar"></div>
+ <footer>
+  Clic en cualquier frase para oírla suelta · <kbd>espacio</kbd> reproduce o pausa · <kbd>←</kbd> <kbd>→</kbd> saltan 5 s · el botón de velocidad rota 1×, 1,25×, 1,5×, 2×, 0,8×<br>
+  VASTORIA — voces de Microsoft (edge-tts): en-US-AndrewMultilingual, en-US-Ava, es-PE-Camila
+ </footer>
+</main>
+<script>
+const D = {"segmentos": [{"voz": "profesor", "texto": "Inglés para el examen, episodio dieciséis. Vocabulario dos: casa, ciudad, viajes, transporte, geografía y medio ambiente.", "es": "", "archivo": "001.mp3"}, {"voz": "profesor", "texto": "La casa. Las habitaciones, en una frase.", "es": "", "archivo": "002.mp3"}, {"voz": "ava", "texto": "We cook in the kitchen, watch TV in the living room and sleep in the bedroom. The old boxes are in the attic; the washing machine is in the basement.", "es": "Cocinamos en la cocina, vemos tele en la sala y dormimos en el dormitorio. Las cajas viejas están en el ático; la lavadora, en el sótano.", "archivo": "003.mp3"}, {"voz": "ava", "texto": "I keep my clothes in the wardrobe. The milk is in the fridge. She lives on the third floor.", "es": "Guardo la ropa en el armario. La leche está en la nevera. Vive en el tercer piso.", "archivo": "004.mp3"}, {"voz": "profesor", "texto": "Floor es piso o planta. Ground floor, la planta baja. Y para alquilar: rent, el alquiler; landlord, el dueño; tenant, el inquilino; mortgage, la hipoteca.", "es": "", "archivo": "005.mp3"}, {"voz": "ava", "texto": "I don't own my flat: I pay rent to my landlord every month. My parents have a mortgage on their house.", "es": "El departamento no es mío: le pago alquiler al dueño cada mes. Mis padres tienen una hipoteca.", "archivo": "006.mp3"}, {"voz": "profesor", "texto": "La ciudad. Y el falso amigo más famoso del examen: library.", "es": "", "archivo": "007.mp3"}, {"voz": "ava", "texto": "You can borrow books from the library. You can buy books at the bookshop.", "es": "Puedes tomar prestados libros en la biblioteca. Puedes comprar libros en la librería.", "archivo": "008.mp3"}, {"voz": "profesor", "texto": "Library es biblioteca. Librería es bookshop. Y más lugares: chemist's o pharmacy, la farmacia; post office, correos; town hall, el municipio; police station.", "es": "", "archivo": "009.mp3"}, {"voz": "ava", "texto": "Turn left at the crossroads, go round the roundabout and the post office is on your right, opposite the chemist's.", "es": "Gira a la izquierda en el cruce, rodea la rotonda y correos está a tu derecha, frente a la farmacia.", "archivo": "010.mp3"}, {"voz": "profesor", "texto": "Para el nivel avanzado: inhabitants, los habitantes, nunca habitants; suburbs y outskirts, las afueras; bustling, bullicioso; rush hour, la hora punta; traffic jam, el atasco.", "es": "", "archivo": "011.mp3"}, {"voz": "ava", "texto": "Lima has ten million inhabitants. The city centre is bustling, but the suburbs are quiet. Avoid the rush hour: the traffic jams are terrible.", "es": "Lima tiene diez millones de habitantes. El centro es bullicioso, pero las afueras son tranquilas. Evita la hora punta: los atascos son terribles.", "archivo": "012.mp3"}, {"voz": "profesor", "texto": "Viajes. Journey y trip son viaje. Travel es el verbo, viajar.", "es": "", "archivo": "013.mp3"}, {"voz": "ava", "texto": "The journey from Lima to Cusco takes twenty hours by bus. I love travelling.", "es": "El viaje de Lima a Cusco dura veinte horas en bus. Me encanta viajar.", "archivo": "014.mp3"}, {"voz": "profesor", "texto": "Single, solo ida. Return, ida y vuelta. Delay, retraso. Y miss para perder un bus o un vuelo: lose es perder un objeto.", "es": "", "archivo": "015.mp3"}, {"voz": "ava", "texto": "A return ticket to Arequipa, please. The train was delayed by two hours, so I missed my connection.", "es": "Un pasaje de ida y vuelta a Arequipa, por favor. El tren se retrasó dos horas, así que perdí la conexión.", "archivo": "016.mp3"}, {"voz": "profesor", "texto": "En el aeropuerto y el hotel.", "es": "", "archivo": "017.mp3"}, {"voz": "ava", "texto": "We checked in at the hotel at three. At the airport, you go through security, wait at the gate, and board the plane. The plane took off on time and landed in Cusco an hour later.", "es": "Nos registramos en el hotel a las tres. En el aeropuerto pasas el control, esperas en la puerta y embarcas. El avión despegó puntual y aterrizó en Cusco una hora después.", "archivo": "018.mp3"}, {"voz": "profesor", "texto": "Luggage es incontable: my luggage is heavy, nunca luggages. Y subir y bajar: get on y get off para bus, tren, avión; get in y get out para carro y taxi.", "es": "", "archivo": "019.mp3"}, {"voz": "ava", "texto": "Get on the bus at the next stop and get off at the station. She got in the taxi and got out at the hotel.", "es": "Sube al bus en la próxima parada y baja en la estación. Subió al taxi y bajó en el hotel.", "archivo": "020.mp3"}, {"voz": "profesor", "texto": "Geografía. Agua: river, lake, stream, waterfall. Tierra: mountain, hill, valley, cliff.", "es": "", "archivo": "021.mp3"}, {"voz": "ava", "texto": "The Amazon is the longest river in South America. Huascarán is the highest mountain in Peru.", "es": "El Amazonas es el río más largo de Sudamérica. El Huascarán es la montaña más alta del Perú.", "archivo": "022.mp3"}, {"voz": "profesor", "texto": "Desert, con una ese, es desierto. Dessert, con dos, es postre. Island, la ese no suena: island.", "es": "", "archivo": "023.mp3"}, {"voz": "ava", "texto": "The Atacama is the driest desert in the world. What's for dessert? An island is a piece of land surrounded by water.", "es": "Atacama es el desierto más seco del mundo. ¿Qué hay de postre? Una isla es un trozo de tierra rodeado de agua.", "archivo": "024.mp3"}, {"voz": "profesor", "texto": "Naturaleza: wildlife, la fauna; habitat; species, igual en singular y plural; endangered, en peligro; extinct.", "es": "", "archivo": "025.mp3"}, {"voz": "ava", "texto": "Many species are in danger of extinction. The Andean condor is an endangered species.", "es": "Muchas especies están en peligro de extinción. El cóndor andino es una especie en peligro.", "archivo": "026.mp3"}, {"voz": "profesor", "texto": "Medio ambiente, el bloque del nivel avanzado. Global warming, el calentamiento global. Climate change. Greenhouse effect, el efecto invernadero.", "es": "", "archivo": "027.mp3"}, {"voz": "ava", "texto": "Global warming is melting the glaciers in the Andes.", "es": "El calentamiento global está derritiendo los glaciares de los Andes.", "archivo": "028.mp3"}, {"voz": "profesor", "texto": "Emissions, emisiones; pollution, contaminación; fossil fuels, combustibles fósiles.", "es": "", "archivo": "029.mp3"}, {"voz": "ava", "texto": "Factories release harmful emissions into the air. We should use less fossil fuel and more renewable energy, like solar and wind power.", "es": "Las fábricas emiten gases dañinos. Deberíamos usar menos combustibles fósiles y más energía renovable, como la solar y la eólica.", "archivo": "030.mp3"}, {"voz": "profesor", "texto": "Deforestation, drought, la sequía; flood, la inundación.", "es": "", "archivo": "031.mp3"}, {"voz": "ava", "texto": "Deforestation is destroying the rainforest. Droughts and floods are becoming more common.", "es": "La deforestación destruye la selva. Las sequías y las inundaciones son cada vez más comunes.", "archivo": "032.mp3"}, {"voz": "profesor", "texto": "Y las tres erres: reduce, reuse, recycle. Waste, los residuos; rubbish, la basura; litter, la basura tirada en la calle.", "es": "", "archivo": "033.mp3"}, {"voz": "ava", "texto": "We should recycle paper, glass and plastic, and reduce waste. Don't drop litter in the park.", "es": "Deberíamos reciclar papel, vidrio y plástico, y reducir residuos. No tires basura en el parque.", "archivo": "034.mp3"}, {"voz": "profesor", "texto": "Practica. Ava da la definición. Tú dices la palabra.", "es": "", "archivo": "035.mp3"}, {"voz": "ava", "texto": "The place where you borrow books.", "es": "→ ¿qué lugar?", "pausa": 3, "archivo": "036.mp3"}, {"voz": "ava", "texto": "The library.", "es": "la biblioteca", "archivo": "037.mp3"}, {"voz": "ava", "texto": "A ticket to go and come back.", "es": "→ ¿qué palabra?", "pausa": 3, "archivo": "038.mp3"}, {"voz": "ava", "texto": "A return ticket.", "es": "un pasaje de ida y vuelta", "archivo": "039.mp3"}, {"voz": "ava", "texto": "The train was two hours late. There was a…", "es": "→ ¿qué palabra?", "pausa": 3, "archivo": "040.mp3"}, {"voz": "ava", "texto": "A delay.", "es": "un retraso", "archivo": "041.mp3"}, {"voz": "ava", "texto": "I arrived late and… the bus. Not lose.", "es": "→ ¿qué verbo?", "pausa": 3, "archivo": "042.mp3"}, {"voz": "ava", "texto": "I missed the bus.", "es": "Perdí el bus.", "archivo": "043.mp3"}, {"voz": "ava", "texto": "A person who pays rent to live in a flat.", "es": "→ ¿qué palabra?", "pausa": 3, "archivo": "044.mp3"}, {"voz": "ava", "texto": "A tenant.", "es": "un inquilino", "archivo": "045.mp3"}, {"voz": "ava", "texto": "Land with almost no rain and very few plants. One s.", "es": "→ ¿qué palabra?", "pausa": 3, "archivo": "046.mp3"}, {"voz": "ava", "texto": "A desert.", "es": "un desierto", "archivo": "047.mp3"}, {"voz": "ava", "texto": "The gradual increase in the Earth's temperature.", "es": "→ ¿qué expresión?", "pausa": 3, "archivo": "048.mp3"}, {"voz": "ava", "texto": "Global warming.", "es": "el calentamiento global", "archivo": "049.mp3"}, {"voz": "ava", "texto": "Cutting down forests.", "es": "→ ¿qué palabra?", "pausa": 3, "archivo": "050.mp3"}, {"voz": "ava", "texto": "Deforestation.", "es": "la deforestación", "archivo": "051.mp3"}, {"voz": "ava", "texto": "Solar and wind power are… energy sources.", "es": "→ ¿qué adjetivo?", "pausa": 3, "archivo": "052.mp3"}, {"voz": "ava", "texto": "Renewable.", "es": "renovables", "archivo": "053.mp3"}, {"voz": "ava", "texto": "The people who live in a city are its…", "es": "→ ¿qué palabra?", "pausa": 3, "archivo": "054.mp3"}, {"voz": "ava", "texto": "Inhabitants.", "es": "habitantes", "archivo": "055.mp3"}, {"voz": "profesor", "texto": "Resumen. Library es biblioteca, bookshop es librería. Rent, landlord, tenant. Return, delay, miss the bus. Get on y get off. Luggage sin plural. Desert con una ese. Global warming, emissions, renewable, deforestation, recycle.", "es": "", "archivo": "056.mp3"}, {"voz": "profesor", "texto": "En el próximo episodio: trabajo, educación, dinero, delitos, tecnología y medios. Nos vemos.", "es": "", "archivo": "057.mp3"}], "voces": {"profesor": {"nombre": "Profesor", "edge": "en-US-AndrewMultilingualNeural", "color": "azul", "edge_es": "en-US-AndrewMultilingualNeural"}, "ava": {"nombre": "Ava", "edge": "en-US-AvaNeural", "color": "verde", "edge_es": "es-PE-CamilaNeural"}}, "tiempos": [{"inicio": 0.0, "fin": 10.368}, {"inicio": 10.872, "fin": 14.496}, {"inicio": 15.0, "fin": 24.288}, {"inicio": 24.792, "fin": 30.696}, {"inicio": 31.2, "fin": 44.088}, {"inicio": 44.592, "fin": 51.288}, {"inicio": 51.792, "fin": 56.232}, {"inicio": 56.736, "fin": 60.96}, {"inicio": 61.464, "fin": 73.968}, {"inicio": 74.472, "fin": 81.384}, {"inicio": 81.888, "fin": 96.312}, {"inicio": 96.816, "fin": 106.728}, {"inicio": 107.232, "fin": 112.656}, {"inicio": 113.16, "fin": 118.68}, {"inicio": 119.184, "fin": 128.76}, {"inicio": 129.264, "fin": 136.176}, {"inicio": 136.68, "fin": 138.72}, {"inicio": 139.224, "fin": 150.528}, {"inicio": 151.032, "fin": 162.936}, {"inicio": 163.44, "fin": 169.704}, {"inicio": 170.208, "fin": 177.936}, {"inicio": 178.44, "fin": 185.136}, {"inicio": 185.64, "fin": 194.76}, {"inicio": 195.264, "fin": 203.232}, {"inicio": 203.736, "fin": 213.648}, {"inicio": 214.152, "fin": 220.056}, {"inicio": 220.56, "fin": 231.096}, {"inicio": 231.6, "fin": 235.224}, {"inicio": 235.728, "fin": 242.736}, {"inicio": 243.24, "fin": 252.48}, {"inicio": 252.984, "fin": 258.552}, {"inicio": 259.056, "fin": 265.008}, {"inicio": 265.512, "fin": 276.384}, {"inicio": 276.888, "fin": 283.488}, {"inicio": 283.992, "fin": 288.384}, {"inicio": 288.888, "fin": 290.856}, {"inicio": 294.384, "fin": 296.256}, {"inicio": 296.76, "fin": 298.92}, {"inicio": 302.448, "fin": 304.32}, {"inicio": 304.824, "fin": 307.968}, {"inicio": 311.496, "fin": 313.368}, {"inicio": 313.872, "fin": 317.784}, {"inicio": 321.312, "fin": 323.184}, {"inicio": 323.688, "fin": 326.664}, {"inicio": 330.192, "fin": 332.064}, {"inicio": 332.568, "fin": 337.104}, {"inicio": 340.632, "fin": 342.504}, {"inicio": 343.008, "fin": 345.816}, {"inicio": 349.344, "fin": 351.216}, {"inicio": 351.72, "fin": 353.592}, {"inicio": 357.12, "fin": 358.992}, {"inicio": 359.496, "fin": 363.024}, {"inicio": 366.552, "fin": 368.424}, {"inicio": 368.928, "fin": 371.208}, {"inicio": 374.736, "fin": 376.608}, {"inicio": 377.112, "fin": 395.4}, {"inicio": 395.904, "fin": 404.136}], "tablas": [{"titulo": "Casa y ciudad", "cabecera": ["Tema", "Palabras"], "filas": [["Habitaciones", "kitchen (cocina) · living room (sala) · bedroom · bathroom · hall (recibidor) · attic (ático) · basement (sótano)"], ["Muebles y aparatos", "wardrobe (armario) · fridge (nevera) · oven (horno) · sink (fregadero) · tap (grifo) · stairs · floor (piso / planta: ground floor = planta baja)"], ["Tipos de vivienda", "flat / apartment · detached house (casa independiente) · cottage (casita de campo) · skyscraper (rascacielos) · block of flats"], ["Alquiler", "rent (alquiler) · landlord (dueño) · tenant (inquilino) · mortgage (hipoteca) · deposit"], ["Ciudad", "library (biblioteca ✗ librería) · bookshop (librería) · chemist's / pharmacy · post office · town hall · police station · crossroads · roundabout (rotonda) · pavement (acera)"], ["Vida urbana", "inhabitants (habitantes) · suburbs (afueras) · outskirts · bustling (bullicioso) · crowded / packed · rush hour · traffic jam"]]}, {"titulo": "Viajes y transporte", "cabecera": ["Palabra", "Significado", "Ojo"], "filas": [["journey / trip · travel (verbo)", "viaje · viajar", "travel casi nunca es sustantivo contable"], ["single / one-way · return", "solo ida · ida y vuelta", ""], ["delay · be delayed · miss (the bus)", "retraso · retrasarse · perder (el bus)", "lose = perder un objeto"], ["check in · check out · book · reservation", "registrarse · dejar el hotel · reservar", "book a flight / a table"], ["take off · land · boarding · gate · security · luggage / baggage", "despegar · aterrizar · embarque · puerta · control · equipaje (incontable)", "a piece of luggage"], ["get on / get off (bus, train, plane) · get in / get out (car, taxi)", "subir / bajar", "por tamaño del vehículo"], ["platform · timetable · fare · ticket office · commute", "andén · horario · tarifa · taquilla · ir al trabajo a diario", ""]]}, {"titulo": "Geografía y naturaleza", "cabecera": ["Palabra", "Significado"], "filas": [["river · lake · stream · waterfall", "río · lago · arroyo · cascada"], ["mountain · hill · valley · cliff · cave", "montaña · colina · valle · acantilado · cueva"], ["desert (desierto) ≠ dessert (postre) · forest / rainforest / jungle · island (la s no suena) · coast · beach · bay", ""], ["wildlife (fauna) · habitat · species (singular y plural igual) · endangered (en peligro) · extinct", ""], ["mammal · reptile · insect · bird · wild (salvaje) ≠ tame (manso)", ""]]}, {"titulo": "Medio ambiente y cambio climático", "cabecera": ["Palabra", "Significado", "Ejemplo"], "filas": [["global warming · climate change · greenhouse effect", "calentamiento global · cambio climático · efecto invernadero", "Global warming is melting the glaciers."], ["emissions · pollution · fossil fuels · carbon footprint", "emisiones · contaminación · combustibles fósiles · huella de carbono", "Factories release harmful emissions."], ["renewable energy · solar / wind power", "energía renovable · solar / eólica", ""], ["deforestation · drought · flood · wildfire", "deforestación · sequía · inundación · incendio forestal", ""], ["recycle · reduce · reuse · waste · rubbish / garbage · litter", "reciclar · reducir · reutilizar · residuos · basura · basura tirada en la calle", ""], ["protect · preserve · endangered species · sustainable", "proteger · preservar · especie en peligro · sostenible", ""]]}], "temas": ["voc_houses", "voc_town", "voc_travel_transport", "voc_geography", "voc_buildings", "voc_environment", "voc_animals_nature"], "focos": [null, null, null, null, null, null, null, null, {"t": 0, "f": 4}, {"t": 0, "f": 4}, {"t": 0, "f": 5}, {"t": 0, "f": 5}, {"t": 0, "f": 5}, {"t": 0, "f": 5}, {"t": 1, "f": 1}, {"t": 1, "f": 1}, {"t": 1, "f": 1}, {"t": 1, "f": 1}, {"t": 1, "f": 1}, {"t": 1, "f": 1}, {"t": 1, "f": 1}, {"t": 1, "f": 1}, {"t": 1, "f": 1}, {"t": 1, "f": 1}, {"t": 2, "f": 3}, {"t": 3, "f": 5}, {"t": 3, "f": 0}, {"t": 3, "f": 0}, {"t": 3, "f": 1}, {"t": 3, "f": 1}, {"t": 3, "f": 1}, {"t": 3, "f": 1}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 0}, {"t": 3, "f": 0}, {"t": 3, "f": 0}, {"t": 3, "f": 0}, {"t": 3, "f": 0}, {"t": 3, "f": 0}, {"t": 3, "f": 0}, {"t": 3, "f": 0}, {"t": 3, "f": 0}]};
+const audio = new Audio("ep16.mp3");
+const cont = document.getElementById("texto");
+let indice = -1, sueltoActual = null;
+
+D.segmentos.forEach((s, i) => {
+  const d = document.createElement("div");
+  d.className = "seg"; d.dataset.i = i;
+  const q = document.createElement("div");
+  q.className = "quien";
+  q.textContent = D.voces[s.voz] ? D.voces[s.voz].nombre : s.voz;
+  q.style.color = "var(--" + (D.voces[s.voz] ? D.voces[s.voz].color : "suave") + ")";
+  const c = document.createElement("div"); c.className = "cuerpo";
+  const zh = document.createElement("div"); zh.className = "zh"; zh.textContent = s.texto;
+  c.append(zh);
+  if (s.py) { const py = document.createElement("div"); py.className = "py"; py.textContent = s.py; c.append(py); }
+  const es = document.createElement("div"); es.className = "es"; es.textContent = s.es;
+  c.append(es);
+  if (s.nuevo) { const e = document.createElement("div"); e.className = "extra nuevo"; e.textContent = "◆ " + s.nuevo; c.append(e); }
+  if (s.doc)   { const e = document.createElement("div"); e.className = "extra doc";   e.textContent = "▪ en tu documento: " + s.doc; c.append(e); }
+  d.append(q, c);
+  d.onclick = () => reproducirSuelto(i);
+  cont.append(d);
+});
+
+function fmt(t){ t=Math.max(0,t|0); return (t/60|0)+":"+String(t%60).padStart(2,"0"); }
+
+function marcar(i){
+  if (i === indice) return;
+  document.querySelectorAll(".seg.activo").forEach(n=>n.classList.remove("activo"));
+  indice = i;
+  const n = cont.children[i];
+  if (n){ n.classList.add("activo");
+    const r = n.getBoundingClientRect();
+    if (r.top < 90 || r.bottom > innerHeight-40) n.scrollIntoView({block:"center",behavior:"smooth"});
+  }
+  pintarVideo(i);
+}
+
+audio.addEventListener("timeupdate", () => {
+  const t = audio.currentTime;
+  const pct = (100*t/(audio.duration||1))+"%";
+  document.getElementById("progreso").style.width = pct;
+  document.getElementById("reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  if (document.body.classList.contains("video")){
+    document.getElementById("v-prog").style.width = pct;
+    document.getElementById("v-reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  }
+  const i = D.tiempos.findIndex(s => t >= s.inicio && t < s.fin);
+  if (i >= 0) marcar(i);
+});
+
+/* ================= modo vídeo =================
+   La misma línea de tiempo, puesta en pantalla como un explicativo: la frase
+   grande, su traducción debajo y la tabla que se está explicando al lado, con
+   la fila encendida. El foco viene calculado desde historia.py (D.focos). */
+let vFoco = "";
+function pintarTablaFoco(foco){
+  const caja = document.getElementById("v-tabla");
+  const clave = foco ? foco.t + ":" + foco.f : "";
+  if (clave === vFoco) return;
+  vFoco = clave;
+  caja.innerHTML = "";
+  if (!foco) return;
+  const t = (D.tablas || [])[foco.t];
+  if (!t) return;
+  const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+  const tb = document.createElement("table");
+  if (t.cabecera && t.cabecera.length){
+    const tr = document.createElement("tr");
+    t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+    tb.append(tr);
+  }
+  (t.filas || []).forEach((f, iF) => {
+    const tr = document.createElement("tr");
+    if (iF === foco.f) tr.className = "foco";
+    const fes = (t.filas_es || [])[iF] || [];
+    f.forEach((c, iC) => {
+      const td = document.createElement("td");
+      td.append(document.createTextNode(c));
+      if (fes[iC]){
+        const s = document.createElement("span");
+        s.className = "es"; s.textContent = fes[iC];
+        td.append(s);
+      }
+      tr.append(td);
+    });
+    tb.append(tr);
+  });
+  caja.append(tb);
+}
+
+function pintarVideo(i){
+  if (!document.body.classList.contains("video")) return;
+  const s = D.segmentos[i];
+  if (!s) return;
+  const v = D.voces[s.voz];
+  const q = document.getElementById("v-quien");
+  q.textContent = v ? v.nombre : s.voz;
+  q.style.color = "var(--" + (v ? v.color : "suave") + ")";
+  document.getElementById("v-texto").textContent = s.texto;
+  document.getElementById("v-es").textContent = s.es || "";
+  pintarTablaFoco((D.focos || [])[i]);
+}
+
+function abrirVideo(){
+  document.body.classList.add("video");
+  vFoco = "__";                       // fuerza el repintado de la tabla
+  pintarVideo(Math.max(0, indice));
+  if (audio.paused) audio.play().catch(()=>{});
+  sincroBotones();
+}
+function cerrarVideo(){ document.body.classList.remove("video"); }
+function sincroBotones(){
+  const txt = audio.paused ? "▶" : "⏸";
+  document.getElementById("v-play").textContent = txt;
+}
+
+document.getElementById("btn-video").onclick = abrirVideo;
+document.getElementById("v-salir").onclick = cerrarVideo;
+document.getElementById("v-play").onclick = () => {
+  if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
+};
+document.getElementById("v-atras").onclick  = () => { audio.currentTime -= 5; };
+document.getElementById("v-alante").onclick = () => { audio.currentTime += 5; };
+document.getElementById("v-barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+audio.addEventListener("play", sincroBotones);
+audio.addEventListener("pause", sincroBotones);
+audio.addEventListener("ended", () => { play.textContent = "▶ Escuchar"; });
+
+const play = document.getElementById("play");
+play.onclick = () => {
+  if (audio.paused){ audio.play(); play.textContent = "⏸ Pausa"; }
+  else { audio.pause(); play.textContent = "▶ Escuchar"; }
+};
+document.getElementById("barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+
+function reproducirSuelto(i){
+  audio.pause(); play.textContent = "▶ Escuchar";
+  if (sueltoActual) sueltoActual.pause();
+  sueltoActual = new Audio("audio/" + D.segmentos[i].archivo);
+  sueltoActual.playbackRate = audio.playbackRate;
+  sueltoActual.play().catch(()=>{});
+  marcar(i);
+}
+
+function alterna(id, clase){
+  const b = document.getElementById(id);
+  b.classList.add("on");
+  b.onclick = () => { document.body.classList.toggle(clase); b.classList.toggle("on"); };
+}
+if (D.segmentos.some(s => s.py)) alterna("btn-py","sin-py");
+else document.getElementById("btn-py").style.display = "none";
+alterna("btn-es","sin-es"); alterna("btn-extra","sin-extra");
+
+/* chuletas: tablas del guion, encima de la transcripción */
+const tablas = D.tablas || [];
+if (tablas.length) {
+  const zona = document.getElementById("tablas");
+  tablas.forEach(t => {
+    const caja = document.createElement("div"); caja.className = "tabla";
+    const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+    const tb = document.createElement("table");
+    if (t.cabecera && t.cabecera.length) {
+      const tr = document.createElement("tr");
+      t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+      tb.append(tr);
+    }
+    /* filas_es: la traducción celda a celda, con la misma forma que filas.
+       Va con clase "es", así que el botón Español la enseña y la esconde
+       igual que las traducciones de la transcripción. */
+    (t.filas || []).forEach((f, iF) => {
+      const tr = document.createElement("tr");
+      const fes = (t.filas_es || [])[iF] || [];
+      f.forEach((c, iC) => {
+        const td = document.createElement("td");
+        td.append(document.createTextNode(c));
+        if (fes[iC]) {
+          td.append(document.createElement("br"));
+          const s = document.createElement("span");
+          s.className = "es"; s.textContent = fes[iC];
+          td.append(s);
+        }
+        tr.append(td);
+      });
+      tb.append(tr);
+    });
+    caja.append(tb);
+    if (t.nota) { const n = document.createElement("p"); n.className = "nota"; n.textContent = t.nota; caja.append(n); }
+    zona.append(caja);
+  });
+  alterna("btn-tablas","sin-tablas");
+} else document.getElementById("btn-tablas").style.display = "none";
+
+/* cierra el círculo: del episodio a las preguntas de sus propios temas */
+if (D.temas && D.temas.length){
+  const a = document.createElement("a");
+  a.href = "../../../examen/bachillerato.html?temas=" + D.temas.join(",");
+  const b = document.createElement("b"); b.textContent = "📝 Practicar este episodio";
+  const s2 = document.createElement("small");
+  s2.textContent = "Las preguntas de los " + D.temas.length + " temas que acabas de oír, con corrección al instante.";
+  a.append(b, s2);
+  document.getElementById("practicar").append(a);
+}
+
+/* velocidad: rota 1 → 1,25 → 1,5 → 2 → 0,8; se recuerda entre episodios */
+const VELOCIDADES = [1, 1.25, 1.5, 2, 0.8];
+const btnVel = document.getElementById("btn-vel");
+function ponerVelocidad(v){
+  audio.playbackRate = v;
+  if (sueltoActual) sueltoActual.playbackRate = v;
+  btnVel.textContent = String(v).replace(".", ",") + "×";
+  btnVel.classList.toggle("on", v !== 1);
+  document.getElementById("v-vel").textContent = btnVel.textContent;
+  try{ localStorage.setItem("vastoria_velocidad", String(v)); }catch(e){}
+}
+function rotarVelocidad(){
+  const i = VELOCIDADES.indexOf(audio.playbackRate);
+  ponerVelocidad(VELOCIDADES[(i + 1) % VELOCIDADES.length]);
+}
+btnVel.onclick = rotarVelocidad;
+document.getElementById("v-vel").onclick = rotarVelocidad;
+try{
+  const guardada = parseFloat(localStorage.getItem("vastoria_velocidad"));
+  if (VELOCIDADES.includes(guardada)) ponerVelocidad(guardada);
+}catch(e){}
+
+addEventListener("keydown", e => {
+  if (e.code === "Space"){ e.preventDefault(); play.click(); }
+  if (e.key === "ArrowRight") audio.currentTime += 5;
+  if (e.key === "ArrowLeft")  audio.currentTime -= 5;
+  if (e.key === "Escape") cerrarVideo();
+  if (e.key === "v" || e.key === "V"){
+    document.body.classList.contains("video") ? cerrarVideo() : abrirVideo();
+  }
+});
+</script>
+</body>
+</html>

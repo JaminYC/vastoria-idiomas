@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English for the Exam · Inglés para el examen · Questions: do, be or have?</title>
+<style>
+ :root{--bg:#f6f7f9;--panel:#fff;--texto:#1c2833;--suave:#5D6D7E;--borde:#e2e6ea;
+       --marca:#1A5276;--resalte:#fff3cd;
+       --azul:#1A5276;--verde:#1E8449;--naranja:#D35400;--morado:#6C3483;
+       --celeste:#2E86C1;--dorado:#B7950B;}
+ @media (prefers-color-scheme:dark){
+  :root{--bg:#14181d;--panel:#1c2229;--texto:#e8ecef;--suave:#9aa7b4;--borde:#2b333c;
+        --marca:#5dade2;--resalte:#3d3a1f;
+        --azul:#5dade2;--verde:#52be80;--naranja:#e59866;--morado:#bb8fce;
+        --celeste:#5dade2;--dorado:#d4ac0d;}}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--texto);
+      font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55}
+ header{position:sticky;top:0;z-index:20;background:var(--panel);
+        border-bottom:1px solid var(--borde);padding:.7rem 1rem;
+        box-shadow:0 1px 8px rgba(0,0,0,.06)}
+ .fila{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;
+       max-width:820px;margin:0 auto}
+ h1{font-size:1rem;margin:0;color:var(--marca);white-space:nowrap}
+ h1 small{color:var(--suave);font-weight:400}
+ button{border:1px solid var(--borde);background:var(--bg);color:var(--texto);
+        border-radius:8px;padding:.4rem .7rem;cursor:pointer;font:inherit;font-size:.85rem}
+ button:hover{border-color:var(--marca);color:var(--marca)}
+ button.on{background:var(--marca);color:#fff;border-color:var(--marca)}
+ #barra{flex:1 1 8rem;height:6px;background:var(--borde);border-radius:3px;
+        cursor:pointer;min-width:6rem;position:relative}
+ #progreso{height:100%;width:0;background:var(--marca);border-radius:3px}
+ #reloj{font-size:.8rem;color:var(--suave);font-variant-numeric:tabular-nums}
+ main{max-width:820px;margin:0 auto;padding:1rem}
+ .ficha{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:1rem;margin-bottom:1.2rem}
+ .ficha h2{margin:.2rem 0 .4rem;font-size:1.3rem;color:var(--marca)}
+ #practicar a{display:block;text-decoration:none;background:var(--panel);
+   border:1px solid var(--borde);border-left:4px solid var(--verde);border-radius:12px;
+   padding:.9rem 1.1rem;margin:1.4rem 0 .4rem;color:var(--texto)}
+ #practicar a:hover{border-color:var(--verde)}
+ #practicar b{color:var(--verde);display:block;font-size:1.05rem}
+ #practicar small{color:var(--suave)}
+ .ficha p{margin:.3rem 0;color:var(--suave);font-size:.9rem}
+ .seg{display:flex;gap:.7rem;padding:.55rem .7rem;border-radius:8px;cursor:pointer}
+ .seg:hover{background:rgba(127,127,127,.08)}
+ .seg.activo{background:var(--resalte)}
+ .quien{flex:0 0 5.5rem;font-size:.72rem;text-transform:uppercase;
+        letter-spacing:.03em;padding-top:.35rem;color:var(--suave)}
+ .cuerpo{flex:1;min-width:0}
+ .zh{font-size:1.25rem}
+ .py{font-size:.85rem;color:var(--naranja)}
+ .es{font-size:.88rem;color:var(--suave);font-style:italic}
+ .extra{font-size:.78rem;margin-top:.15rem}
+ .nuevo{color:var(--verde)}
+ .doc{color:var(--morado)}
+ body.sin-py .py{display:none}
+ body.sin-es .es{display:none}
+ body.sin-extra .extra{display:none}
+ body.sin-tablas #tablas{display:none}
+ /* ---------- chuletas ---------- */
+ #tablas{margin-bottom:1.2rem}
+ .tabla{background:var(--panel);border:1px solid var(--borde);border-radius:10px;
+        padding:.8rem 1rem;margin-bottom:.8rem;overflow-x:auto}
+ .tabla h3{margin:0 0 .5rem;font-size:1rem;color:var(--marca)}
+ .tabla table{border-collapse:collapse;width:100%;font-size:.9rem}
+ .tabla th,.tabla td{text-align:left;padding:.35rem .6rem;border-bottom:1px solid var(--borde);
+        vertical-align:top}
+ .tabla th{color:var(--suave);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+ .tabla td:first-child{font-weight:600;white-space:nowrap}
+ .tabla td .es{display:block;margin-top:.15rem}
+ .tabla tr:last-child td{border-bottom:none}
+ .tabla .nota{color:var(--suave);font-size:.82rem;margin:.5rem 0 0;font-style:italic}
+ /* ---------- modo vídeo ---------- */
+ #video{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;
+        flex-direction:column;padding:1.2rem clamp(1rem,4vw,3rem)}
+ body.video #video{display:flex}
+ body.video{overflow:hidden}
+ #v-cab{display:flex;align-items:center;gap:.8rem;color:var(--suave);font-size:.85rem}
+ #v-barra{flex:1;height:6px;background:var(--panel);border-radius:3px;cursor:pointer;overflow:hidden}
+ #v-prog{height:100%;width:0;background:var(--marca)}
+ #v-centro{flex:1;display:flex;flex-direction:column;justify-content:center;
+           align-items:center;gap:1rem;text-align:center;min-height:0;overflow-y:auto}
+ #v-quien{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+ #v-texto{font-size:clamp(1.5rem,3.6vw,2.9rem);line-height:1.3;font-weight:600;max-width:22ch}
+ #v-es{font-size:clamp(1rem,1.7vw,1.35rem);color:var(--suave);font-style:italic;max-width:30ch}
+ #v-tabla{width:100%;max-width:960px;margin-top:.4rem}
+ #v-tabla h3{margin:0 0 .4rem;font-size:.9rem;color:var(--marca)}
+ #v-tabla table{border-collapse:collapse;width:100%;font-size:clamp(.72rem,1.1vw,.95rem)}
+ #v-tabla th,#v-tabla td{padding:.3rem .5rem;border-bottom:1px solid var(--borde);
+        text-align:left;vertical-align:top;opacity:.42}
+ #v-tabla th{font-size:.72rem;text-transform:uppercase;color:var(--suave);opacity:.6}
+ #v-tabla tr.foco td{opacity:1;background:var(--resalte)}
+ #v-tabla td .es{display:block;font-size:.88em}
+ #v-pie{display:flex;align-items:center;justify-content:center;gap:.6rem;padding-top:.8rem}
+ #v-pie button{font-size:1rem;padding:.45rem .9rem}
+ #v-salir{margin-left:auto}
+ @media(max-width:700px){ #v-texto{max-width:100%} #v-tabla{display:none} }
+ footer{color:var(--suave);font-size:.8rem;text-align:center;padding:2rem 1rem}
+ kbd{background:var(--panel);border:1px solid var(--borde);border-radius:4px;padding:0 .3rem}
+</style>
+</head>
+<body>
+<header>
+ <div class="fila">
+  <h1>English for the Exam · Inglés para el examen <small>· ep. 2</small></h1>
+  <button id="play">▶ Escuchar</button>
+  <div id="barra"><div id="progreso"></div></div>
+  <span id="reloj">0:00</span>
+  <button id="btn-py">Romanización</button>
+  <button id="btn-es">Español</button>
+  <button id="btn-extra">Notas</button>
+  <button id="btn-tablas">📋 Tablas</button>
+  <button id="btn-video">🎬 Ver como vídeo</button>
+  <button id="btn-vel" title="Velocidad: 1× · 1,25× · 1,5× · 2× · 0,8×">1×</button>
+ </div>
+</header>
+
+<div id="video">
+ <div id="v-cab">
+  <b>ep. 2</b>
+  <span id="v-titulo">Preguntas: ¿do, be o have?</span>
+  <div id="v-barra"><div id="v-prog"></div></div>
+  <span id="v-reloj">0:00</span>
+ </div>
+ <div id="v-centro">
+  <div id="v-quien"></div>
+  <div id="v-texto"></div>
+  <div id="v-es"></div>
+  <div id="v-tabla"></div>
+ </div>
+ <div id="v-pie">
+  <button id="v-atras" title="Atrás 5 s">⏪</button>
+  <button id="v-play">▶</button>
+  <button id="v-alante" title="Adelante 5 s">⏩</button>
+  <button id="v-vel" title="Velocidad">1×</button>
+  <button id="v-salir">✕ Salir</button>
+ </div>
+</div>
+<main>
+ <div class="ficha">
+  <h2>Questions: do, be or have? · Preguntas: ¿do, be o have?</h2>
+  <p>nivel B1 · 107 frases · 7:35</p>
+  <p>Cómo formar cualquier pregunta en inglés con una regla de dos pasos, y cómo saber de oído si el auxiliar es do, be o have. Incluye los errores típicos del hispanohablante, las preguntas con wh-, las respuestas cortas y una práctica final con pausas para que respondas antes de oír la solución. Cubre 'questions and answers' de todos los tiempos del temario.</p>
+  <p style="color:var(--morado)">Morado = frase que ya viene en tu documento de vocabulario ·
+     <span style="color:var(--verde)">verde = palabra nueva</span></p>
+ </div>
+ <div id="tablas"></div>
+ <div id="texto"></div>
+ <div id="practicar"></div>
+ <footer>
+  Clic en cualquier frase para oírla suelta · <kbd>espacio</kbd> reproduce o pausa · <kbd>←</kbd> <kbd>→</kbd> saltan 5 s · el botón de velocidad rota 1×, 1,25×, 1,5×, 2×, 0,8×<br>
+  VASTORIA — voces de Microsoft (edge-tts): en-US-AndrewMultilingual, en-US-Ava, es-PE-Camila
+ </footer>
+</main>
+<script>
+const D = {"segmentos": [{"voz": "profesor", "texto": "Inglés para el examen, episodio dos: cómo formar preguntas, y cómo saber si va do, be o have.", "es": "", "archivo": "001.mp3"}, {"voz": "profesor", "texto": "Esta es la duda más común, y tiene una respuesta mecánica: el auxiliar no lo eliges tú. Te lo dicta la frase afirmativa.", "es": "", "archivo": "002.mp3"}, {"voz": "profesor", "texto": "Son dos pasos. Al final del episodio hay una práctica con pausas: Ava dice la afirmativa, tú formas la pregunta en voz alta, y luego oyes la solución.", "es": "", "archivo": "003.mp3"}, {"voz": "profesor", "texto": "Paso uno. Mira la frase afirmativa y pregúntate: ¿ya tiene un auxiliar, o el verbo be? Auxiliares son am, is, are, was, were, have, has, had, will, can, could, should.", "es": "", "archivo": "004.mp3"}, {"voz": "profesor", "texto": "Si la respuesta es sí, lo pasas delante del sujeto. No añades nada. Escucha.", "es": "", "archivo": "005.mp3"}, {"voz": "ava", "texto": "She is a doctor.", "es": "Ella es doctora.", "archivo": "006.mp3"}, {"voz": "profesor", "texto": "Ella es doctora. Ya hay is. La pregunta:", "es": "", "archivo": "007.mp3"}, {"voz": "ava", "texto": "Is she a doctor?", "es": "¿Es ella doctora?", "archivo": "008.mp3"}, {"voz": "ava", "texto": "They are working.", "es": "Están trabajando.", "archivo": "009.mp3"}, {"voz": "profesor", "texto": "Están trabajando. Ya hay are.", "es": "", "archivo": "010.mp3"}, {"voz": "ava", "texto": "Are they working?", "es": "¿Están trabajando?", "archivo": "011.mp3"}, {"voz": "ava", "texto": "You have finished.", "es": "Has terminado.", "archivo": "012.mp3"}, {"voz": "profesor", "texto": "Has terminado. Ya hay have.", "es": "", "archivo": "013.mp3"}, {"voz": "ava", "texto": "Have you finished?", "es": "¿Has terminado?", "archivo": "014.mp3"}, {"voz": "ava", "texto": "It will rain.", "es": "Va a llover.", "archivo": "015.mp3"}, {"voz": "profesor", "texto": "Va a llover. Ya hay will.", "es": "", "archivo": "016.mp3"}, {"voz": "ava", "texto": "Will it rain?", "es": "¿Lloverá?", "archivo": "017.mp3"}, {"voz": "ava", "texto": "You can swim.", "es": "Sabes nadar.", "archivo": "018.mp3"}, {"voz": "ava", "texto": "Can you swim?", "es": "¿Sabes nadar?", "archivo": "019.mp3"}, {"voz": "profesor", "texto": "Paso dos. Si la respuesta es no, si solo hay un verbo normal en presente o pasado simple, entonces añades do, does o did. Y el verbo vuelve a su forma base.", "es": "", "archivo": "020.mp3"}, {"voz": "ava", "texto": "You live in Lima.", "es": "Vives en Lima.", "archivo": "021.mp3"}, {"voz": "profesor", "texto": "Vives en Lima. No hay auxiliar: live es un verbo normal. Añadimos do.", "es": "", "archivo": "022.mp3"}, {"voz": "ava", "texto": "Do you live in Lima?", "es": "¿Vives en Lima?", "archivo": "023.mp3"}, {"voz": "ava", "texto": "She lives in Lima.", "es": "Ella vive en Lima.", "archivo": "024.mp3"}, {"voz": "profesor", "texto": "Ella vive en Lima. Tercera persona: does. Y fíjate: la ese desaparece del verbo, porque se muda a does.", "es": "", "archivo": "025.mp3"}, {"voz": "ava", "texto": "Does she live in Lima?", "es": "¿Vive ella en Lima?", "archivo": "026.mp3"}, {"voz": "ava", "texto": "They went home.", "es": "Se fueron a casa.", "archivo": "027.mp3"}, {"voz": "profesor", "texto": "Se fueron a casa. Pasado sin auxiliar: did. Y went vuelve a go.", "es": "", "archivo": "028.mp3"}, {"voz": "ava", "texto": "Did they go home?", "es": "¿Se fueron a casa?", "archivo": "029.mp3"}, {"voz": "profesor", "texto": "Las formas, rápido. Do con I, you, we, they. Does con he, she, it. Did para todos en pasado.", "es": "", "archivo": "030.mp3"}, {"voz": "profesor", "texto": "Am con I. Is con he, she, it. Are con you, we, they. En pasado: was con I, he, she, it; were con you, we, they.", "es": "", "archivo": "031.mp3"}, {"voz": "profesor", "texto": "Have con I, you, we, they. Has con he, she, it. Had para todos en pasado.", "es": "", "archivo": "032.mp3"}, {"voz": "profesor", "texto": "Ahora el truco que lo resuelve de oído. Mira el verbo principal de la pregunta que quieres hacer.", "es": "", "archivo": "033.mp3"}, {"voz": "profesor", "texto": "Si va a terminar en i n g, el auxiliar es be.", "es": "", "archivo": "034.mp3"}, {"voz": "ava", "texto": "Are you coming?", "es": "¿Vienes?", "archivo": "035.mp3"}, {"voz": "profesor", "texto": "Si va a ser un participio, como seen, done, been, gone, el auxiliar es have.", "es": "", "archivo": "036.mp3"}, {"voz": "ava", "texto": "Have you eaten?", "es": "¿Has comido?", "archivo": "037.mp3"}, {"voz": "profesor", "texto": "Si el verbo va pelado, en forma base, el auxiliar es do.", "es": "", "archivo": "038.mp3"}, {"voz": "ava", "texto": "Do you eat meat?", "es": "¿Comes carne?", "archivo": "039.mp3"}, {"voz": "profesor", "texto": "Y si no hay verbo de acción, solo ser o estar, es be.", "es": "", "archivo": "040.mp3"}, {"voz": "ava", "texto": "Is she happy?", "es": "¿Está ella contenta?", "archivo": "041.mp3"}, {"voz": "profesor", "texto": "I n g: be. Participio: have. Forma base: do. Con eso resuelves el noventa por ciento.", "es": "", "archivo": "042.mp3"}, {"voz": "profesor", "texto": "Regla de oro: un solo auxiliar por pregunta. De aquí salen casi todos los errores. Escucha el incorrecto y luego el correcto.", "es": "", "archivo": "043.mp3"}, {"voz": "ava", "texto": "Do you are tired?", "es": "✗ Incorrecto: are ya es auxiliar.", "archivo": "044.mp3"}, {"voz": "profesor", "texto": "Mal. Are ya es auxiliar; no hace falta do.", "es": "", "archivo": "045.mp3"}, {"voz": "ava", "texto": "Are you tired?", "es": "¿Estás cansado?", "archivo": "046.mp3"}, {"voz": "ava", "texto": "Does she likes it?", "es": "✗ Incorrecto: la -s ya está en does.", "archivo": "047.mp3"}, {"voz": "profesor", "texto": "Mal. La ese ya está en does.", "es": "", "archivo": "048.mp3"}, {"voz": "ava", "texto": "Does she like it?", "es": "¿Le gusta a ella?", "archivo": "049.mp3"}, {"voz": "ava", "texto": "Did you went?", "es": "✗ Incorrecto: el pasado ya está en did.", "archivo": "050.mp3"}, {"voz": "profesor", "texto": "Mal. El pasado ya está en did.", "es": "", "archivo": "051.mp3"}, {"voz": "ava", "texto": "Did you go?", "es": "¿Fuiste?", "archivo": "052.mp3"}, {"voz": "ava", "texto": "Are you like coffee?", "es": "✗ Incorrecto: like es un verbo normal.", "archivo": "053.mp3"}, {"voz": "profesor", "texto": "Mal. Like es un verbo normal, no lleva be.", "es": "", "archivo": "054.mp3"}, {"voz": "ava", "texto": "Do you like coffee?", "es": "¿Te gusta el café?", "archivo": "055.mp3"}, {"voz": "ava", "texto": "Have you a car?", "es": "✗ Anticuado: have de posesión es un verbo normal.", "archivo": "056.mp3"}, {"voz": "profesor", "texto": "Suena antiguo. Have de posesión es un verbo normal, así que lleva do.", "es": "", "archivo": "057.mp3"}, {"voz": "ava", "texto": "Do you have a car?", "es": "¿Tienes carro?", "archivo": "058.mp3"}, {"voz": "profesor", "texto": "Con palabra interrogativa es exactamente lo mismo: what, where, when, why, how, who, y después el mismo auxiliar.", "es": "", "archivo": "059.mp3"}, {"voz": "ava", "texto": "Where do you live?", "es": "¿Dónde vives?", "archivo": "060.mp3"}, {"voz": "profesor", "texto": "¿Dónde vives?", "es": "", "archivo": "061.mp3"}, {"voz": "ava", "texto": "What does she do?", "es": "¿A qué se dedica ella?", "archivo": "062.mp3"}, {"voz": "profesor", "texto": "¿A qué se dedica ella?", "es": "", "archivo": "063.mp3"}, {"voz": "ava", "texto": "When did they arrive?", "es": "¿Cuándo llegaron?", "archivo": "064.mp3"}, {"voz": "profesor", "texto": "¿Cuándo llegaron?", "es": "", "archivo": "065.mp3"}, {"voz": "ava", "texto": "What are you doing?", "es": "¿Qué estás haciendo?", "archivo": "066.mp3"}, {"voz": "profesor", "texto": "¿Qué estás haciendo?", "es": "", "archivo": "067.mp3"}, {"voz": "ava", "texto": "How long have you lived here?", "es": "¿Cuánto tiempo llevas viviendo aquí?", "archivo": "068.mp3"}, {"voz": "profesor", "texto": "¿Cuánto tiempo llevas viviendo aquí?", "es": "", "archivo": "069.mp3"}, {"voz": "profesor", "texto": "Una sola excepción: cuando la palabra interrogativa pregunta por el sujeto, no hay auxiliar ni inversión.", "es": "", "archivo": "070.mp3"}, {"voz": "ava", "texto": "Who called you?", "es": "¿Quién te llamó?", "archivo": "071.mp3"}, {"voz": "profesor", "texto": "¿Quién te llamó? Who es el sujeto, así que no hay did. Compara con:", "es": "", "archivo": "072.mp3"}, {"voz": "ava", "texto": "Who did you call?", "es": "¿A quién llamaste?", "archivo": "073.mp3"}, {"voz": "profesor", "texto": "¿A quién llamaste? Ahí el sujeto eres tú, y did vuelve.", "es": "", "archivo": "074.mp3"}, {"voz": "profesor", "texto": "Respuestas cortas: repites el auxiliar de la pregunta. Nunca el verbo.", "es": "", "archivo": "075.mp3"}, {"voz": "ava", "texto": "Do you like it? Yes, I do. No, I don't.", "es": "¿Te gusta? Sí. No.", "archivo": "076.mp3"}, {"voz": "ava", "texto": "Is it raining? Yes, it is. No, it isn't.", "es": "¿Está lloviendo? Sí. No.", "archivo": "077.mp3"}, {"voz": "ava", "texto": "Have you finished? Yes, I have. No, I haven't.", "es": "¿Has terminado? Sí. No.", "archivo": "078.mp3"}, {"voz": "ava", "texto": "Will he come? Yes, he will. No, he won't.", "es": "¿Vendrá? Sí. No.", "archivo": "079.mp3"}, {"voz": "profesor", "texto": "Nunca yes, I like. Y nunca yes, I am, si la pregunta empezó con do.", "es": "", "archivo": "080.mp3"}, {"voz": "profesor", "texto": "Ahora practica. Ava dice la frase afirmativa. Tú la conviertes en pregunta en voz alta. Después oyes la solución.", "es": "", "archivo": "081.mp3"}, {"voz": "ava", "texto": "She speaks three languages.", "es": "Ella habla tres idiomas. → conviértela en pregunta", "pausa": 3, "archivo": "082.mp3"}, {"voz": "ava", "texto": "Does she speak three languages?", "es": "¿Habla ella tres idiomas?", "archivo": "083.mp3"}, {"voz": "profesor", "texto": "Verbo normal, tercera persona: does, y speak sin ese.", "es": "", "archivo": "084.mp3"}, {"voz": "ava", "texto": "They are waiting for the bus.", "es": "Están esperando el bus. → conviértela en pregunta", "pausa": 3, "archivo": "085.mp3"}, {"voz": "ava", "texto": "Are they waiting for the bus?", "es": "¿Están esperando el bus?", "archivo": "086.mp3"}, {"voz": "profesor", "texto": "Ya había are: se invierte.", "es": "", "archivo": "087.mp3"}, {"voz": "ava", "texto": "You have seen this film.", "es": "Has visto esta película. → conviértela en pregunta", "pausa": 3, "archivo": "088.mp3"}, {"voz": "ava", "texto": "Have you seen this film?", "es": "¿Has visto esta película?", "archivo": "089.mp3"}, {"voz": "profesor", "texto": "Participio seen: have.", "es": "", "archivo": "090.mp3"}, {"voz": "ava", "texto": "He went to Cusco last year.", "es": "Fue a Cusco el año pasado. → conviértela en pregunta", "pausa": 3, "archivo": "091.mp3"}, {"voz": "ava", "texto": "Did he go to Cusco last year?", "es": "¿Fue a Cusco el año pasado?", "archivo": "092.mp3"}, {"voz": "profesor", "texto": "Pasado sin auxiliar: did, y went vuelve a go.", "es": "", "archivo": "093.mp3"}, {"voz": "ava", "texto": "Your brother is a lawyer.", "es": "Tu hermano es abogado. → conviértela en pregunta", "pausa": 3, "archivo": "094.mp3"}, {"voz": "ava", "texto": "Is your brother a lawyer?", "es": "¿Es tu hermano abogado?", "archivo": "095.mp3"}, {"voz": "profesor", "texto": "Verbo be: se invierte, sin do.", "es": "", "archivo": "096.mp3"}, {"voz": "ava", "texto": "It was raining at six.", "es": "Estaba lloviendo a las seis. → conviértela en pregunta", "pausa": 3, "archivo": "097.mp3"}, {"voz": "ava", "texto": "Was it raining at six?", "es": "¿Estaba lloviendo a las seis?", "archivo": "098.mp3"}, {"voz": "profesor", "texto": "I n g: be, en pasado was.", "es": "", "archivo": "099.mp3"}, {"voz": "ava", "texto": "We have a meeting today.", "es": "Tenemos una reunión hoy. → conviértela en pregunta", "pausa": 3, "archivo": "100.mp3"}, {"voz": "ava", "texto": "Do we have a meeting today?", "es": "¿Tenemos una reunión hoy?", "archivo": "101.mp3"}, {"voz": "profesor", "texto": "Cuidado: ese have es de posesión, un verbo normal. Va con do.", "es": "", "archivo": "102.mp3"}, {"voz": "ava", "texto": "She has lived here for ten years.", "es": "Ella vive aquí desde hace diez años. → conviértela en pregunta", "pausa": 3, "archivo": "103.mp3"}, {"voz": "ava", "texto": "Has she lived here for ten years?", "es": "¿Lleva ella diez años viviendo aquí?", "archivo": "104.mp3"}, {"voz": "profesor", "texto": "Participio lived: has.", "es": "", "archivo": "105.mp3"}, {"voz": "profesor", "texto": "Resumen en tres líneas. Si ya hay auxiliar o be, lo inviertes. Si no hay, añades do, does o did, y el verbo vuelve a su forma base. Y la respuesta corta repite el auxiliar.", "es": "", "archivo": "106.mp3"}, {"voz": "profesor", "texto": "En el próximo episodio: los modales. Can, could, must, should, y cómo deducir con must, might y can't. Nos vemos.", "es": "", "archivo": "107.mp3"}], "voces": {"profesor": {"nombre": "Profesor", "edge": "en-US-AndrewMultilingualNeural", "color": "azul", "edge_es": "en-US-AndrewMultilingualNeural"}, "ava": {"nombre": "Ava", "edge": "en-US-AvaNeural", "color": "verde", "edge_es": "es-PE-CamilaNeural"}}, "tiempos": [{"inicio": 0.0, "fin": 6.984}, {"inicio": 7.488, "fin": 15.552}, {"inicio": 16.056, "fin": 26.112}, {"inicio": 26.616, "fin": 36.672}, {"inicio": 37.176, "fin": 43.104}, {"inicio": 43.608, "fin": 45.48}, {"inicio": 45.984, "fin": 49.44}, {"inicio": 49.944, "fin": 51.816}, {"inicio": 52.32, "fin": 54.192}, {"inicio": 54.696, "fin": 57.24}, {"inicio": 57.744, "fin": 59.616}, {"inicio": 60.12, "fin": 61.992}, {"inicio": 62.496, "fin": 64.848}, {"inicio": 65.352, "fin": 67.224}, {"inicio": 67.728, "fin": 69.6}, {"inicio": 70.104, "fin": 72.408}, {"inicio": 72.912, "fin": 74.784}, {"inicio": 75.288, "fin": 77.16}, {"inicio": 77.664, "fin": 79.536}, {"inicio": 80.04, "fin": 90.936}, {"inicio": 91.44, "fin": 93.312}, {"inicio": 93.816, "fin": 99.48}, {"inicio": 99.984, "fin": 101.856}, {"inicio": 102.36, "fin": 104.232}, {"inicio": 104.736, "fin": 112.92}, {"inicio": 113.424, "fin": 115.296}, {"inicio": 115.8, "fin": 117.672}, {"inicio": 118.176, "fin": 123.408}, {"inicio": 123.912, "fin": 125.784}, {"inicio": 126.288, "fin": 132.912}, {"inicio": 133.416, "fin": 141.648}, {"inicio": 142.152, "fin": 146.616}, {"inicio": 147.12, "fin": 152.856}, {"inicio": 153.36, "fin": 157.104}, {"inicio": 157.608, "fin": 159.48}, {"inicio": 159.984, "fin": 167.16}, {"inicio": 167.664, "fin": 169.536}, {"inicio": 170.04, "fin": 174.576}, {"inicio": 175.08, "fin": 176.952}, {"inicio": 177.456, "fin": 181.536}, {"inicio": 182.04, "fin": 183.912}, {"inicio": 184.416, "fin": 191.568}, {"inicio": 192.072, "fin": 200.928}, {"inicio": 201.432, "fin": 203.304}, {"inicio": 203.808, "fin": 207.6}, {"inicio": 208.104, "fin": 209.976}, {"inicio": 210.48, "fin": 212.352}, {"inicio": 212.856, "fin": 215.664}, {"inicio": 216.168, "fin": 218.04}, {"inicio": 218.544, "fin": 219.624}, {"inicio": 220.128, "fin": 222.792}, {"inicio": 223.296, "fin": 225.168}, {"inicio": 225.672, "fin": 227.544}, {"inicio": 228.048, "fin": 231.432}, {"inicio": 231.936, "fin": 233.808}, {"inicio": 234.312, "fin": 236.184}, {"inicio": 236.688, "fin": 241.704}, {"inicio": 242.208, "fin": 244.08}, {"inicio": 244.584, "fin": 254.4}, {"inicio": 254.904, "fin": 256.776}, {"inicio": 257.28, "fin": 259.152}, {"inicio": 259.656, "fin": 261.528}, {"inicio": 262.032, "fin": 263.904}, {"inicio": 264.408, "fin": 266.28}, {"inicio": 266.784, "fin": 268.656}, {"inicio": 269.16, "fin": 271.032}, {"inicio": 271.536, "fin": 273.408}, {"inicio": 273.912, "fin": 275.784}, {"inicio": 276.288, "fin": 278.4}, {"inicio": 278.904, "fin": 285.456}, {"inicio": 285.96, "fin": 287.832}, {"inicio": 288.336, "fin": 293.16}, {"inicio": 293.664, "fin": 295.536}, {"inicio": 296.04, "fin": 300.096}, {"inicio": 300.6, "fin": 305.496}, {"inicio": 306.0, "fin": 309.912}, {"inicio": 310.416, "fin": 314.496}, {"inicio": 315.0, "fin": 319.2}, {"inicio": 319.704, "fin": 323.616}, {"inicio": 324.12, "fin": 329.184}, {"inicio": 329.688, "fin": 337.512}, {"inicio": 338.016, "fin": 340.2}, {"inicio": 343.728, "fin": 345.84}, {"inicio": 346.344, "fin": 351.0}, {"inicio": 351.504, "fin": 353.376}, {"inicio": 356.904, "fin": 358.776}, {"inicio": 359.28, "fin": 361.632}, {"inicio": 362.136, "fin": 364.008}, {"inicio": 367.536, "fin": 369.408}, {"inicio": 369.912, "fin": 372.12}, {"inicio": 372.624, "fin": 374.592}, {"inicio": 378.12, "fin": 380.04}, {"inicio": 380.544, "fin": 384.528}, {"inicio": 385.032, "fin": 386.904}, {"inicio": 390.432, "fin": 392.304}, {"inicio": 392.808, "fin": 396.144}, {"inicio": 396.648, "fin": 398.52}, {"inicio": 402.048, "fin": 403.92}, {"inicio": 404.424, "fin": 407.592}, {"inicio": 408.096, "fin": 409.968}, {"inicio": 413.496, "fin": 415.368}, {"inicio": 415.872, "fin": 420.936}, {"inicio": 421.44, "fin": 423.84}, {"inicio": 427.368, "fin": 429.504}, {"inicio": 430.008, "fin": 431.952}, {"inicio": 432.456, "fin": 445.776}, {"inicio": 446.28, "fin": 454.824}], "tablas": [{"titulo": "La regla de dos pasos", "cabecera": ["¿La afirmativa ya tiene auxiliar o be?", "Qué haces", "Ejemplo"], "filas": [["Sí (am/is/are/was/were, have/has/had, will, can, could, should…)", "Lo pasas delante del sujeto. No añades nada.", "She is a doctor → Is she a doctor?  ·  You have finished → Have you finished?  ·  It will rain → Will it rain?"], ["No (solo un verbo normal en presente o pasado simple)", "Añades do / does / did y el verbo vuelve a su forma base.", "You live here → Do you live here?  ·  She lives here → Does she live here?  ·  They went → Did they go?"]], "filas_es": [["", "", "Ella es médica → ¿Es médica? · Has terminado → ¿Has terminado? · Lloverá → ¿Lloverá?"], ["", "", "Vives aquí → ¿Vives aquí? · Ella vive aquí → ¿Vive ella aquí? · Fueron → ¿Fueron?"]]}, {"titulo": "Formas del auxiliar", "cabecera": ["", "Presente", "Pasado"], "filas": [["do", "Do (I, you, we, they) · Does (he, she, it)", "Did (todos)"], ["be", "Am (I) · Is (he, she, it) · Are (you, we, they)", "Was (I, he, she, it) · Were (you, we, they)"], ["have", "Have (I, you, we, they) · Has (he, she, it)", "Had (todos)"]]}, {"titulo": "El truco de oído: mira el verbo principal", "cabecera": ["Si el verbo va a ser…", "Auxiliar", "Ejemplo"], "filas": [["-ing", "be (am / is / are / was / were)", "Are you coming?  ·  Was it raining?"], ["participio (seen, done, been, gone, lived…)", "have (have / has / had)", "Have you eaten?  ·  Has she lived here long?"], ["forma base, pelado", "do (do / does / did)", "Do you eat meat?  ·  Did he go?"], ["solo ser / estar, sin verbo de acción", "be", "Is she happy?  ·  Are you tired?"]], "filas_es": [["", "", "¿Vienes? · ¿Estaba lloviendo?"], ["", "", "¿Has comido? · ¿Lleva mucho viviendo aquí?"], ["", "", "¿Comes carne? · ¿Fue él?"], ["", "", "¿Está contenta? · ¿Estás cansado?"]]}, {"titulo": "Un solo auxiliar por pregunta", "cabecera": ["✗ Error", "Por qué", "✓ Correcto"], "filas": [["Do you are tired?", "are ya es auxiliar", "Are you tired?"], ["Does she likes it?", "la -s ya está en does", "Does she like it?"], ["Did you went?", "el pasado ya está en did", "Did you go?"], ["Are you like coffee?", "like es verbo normal, no lleva be", "Do you like coffee?"], ["Have you a car?", "have de posesión es verbo normal", "Do you have a car?"], ["Are you have finished?", "el perfecto lleva have, no be", "Have you finished?"], ["You are tired?", "sin inversión es afirmación", "Are you tired?"]], "filas_es": [["", "", "¿Estás cansado?"], ["", "", "¿Le gusta?"], ["", "", "¿Fuiste?"], ["", "", "¿Te gusta el café?"], ["", "", "¿Tienes coche?"], ["", "", "¿Has terminado?"], ["", "", "¿Estás cansado?"]]}, {"titulo": "Con palabra interrogativa y respuestas cortas", "cabecera": ["Pregunta", "Sí", "No"], "filas": [["Do you like it?", "Yes, I do.", "No, I don't."], ["Does she work?", "Yes, she does.", "No, she doesn't."], ["Did they go?", "Yes, they did.", "No, they didn't."], ["Are you tired?", "Yes, I am.", "No, I'm not."], ["Is it raining?", "Yes, it is.", "No, it isn't."], ["Have you finished?", "Yes, I have.", "No, I haven't."], ["Will he come?", "Yes, he will.", "No, he won't."]], "nota": "Wh- + el mismo auxiliar: Where do you live? · What are you doing? · How long have you lived here? Excepción: si la wh- es el sujeto, no hay auxiliar: Who called you? (vs. Who did you call?).", "filas_es": [["¿Te gusta?", "", ""], ["¿Ella trabaja?", "", ""], ["¿Fueron?", "", ""], ["¿Estás cansado?", "", ""], ["¿Está lloviendo?", "", ""], ["¿Has terminado?", "", ""], ["¿Vendrá él?", "", ""]]}], "temas": ["present_simple", "past_simple", "present_continuous", "present_perfect", "modals_basic"], "focos": [null, null, null, null, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 0, "f": 0}, {"t": 3, "f": 5}, {"t": 3, "f": 5}, {"t": 3, "f": 5}, {"t": 3, "f": 5}, {"t": 3, "f": 5}, {"t": 3, "f": 5}, {"t": 3, "f": 5}, {"t": 3, "f": 5}, {"t": 3, "f": 5}, {"t": 3, "f": 5}, {"t": 3, "f": 5}, {"t": 3, "f": 5}, {"t": 3, "f": 5}, {"t": 3, "f": 5}, {"t": 3, "f": 5}, {"t": 4, "f": 2}, {"t": 4, "f": 2}, {"t": 4, "f": 2}, {"t": 4, "f": 2}, {"t": 4, "f": 2}, {"t": 4, "f": 2}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 1}, {"t": 2, "f": 1}, {"t": 2, "f": 2}, {"t": 2, "f": 2}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 2, "f": 3}, {"t": 3, "f": 0}, {"t": 3, "f": 0}, {"t": 2, "f": 3}, {"t": 3, "f": 1}, {"t": 3, "f": 1}, {"t": 3, "f": 1}, {"t": 3, "f": 2}, {"t": 3, "f": 2}, {"t": 3, "f": 2}, {"t": 3, "f": 3}, {"t": 3, "f": 3}, {"t": 3, "f": 3}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 3, "f": 4}, {"t": 4, "f": 0}, {"t": 4, "f": 4}, {"t": 3, "f": 5}, {"t": 4, "f": 6}, {"t": 4, "f": 3}, {"t": 4, "f": 3}, {"t": 4, "f": 3}, {"t": 4, "f": 3}, {"t": 4, "f": 3}, {"t": 4, "f": 3}, {"t": 4, "f": 3}, {"t": 4, "f": 3}, {"t": 4, "f": 3}, {"t": 4, "f": 3}, {"t": 4, "f": 3}, {"t": 4, "f": 3}, {"t": 2, "f": 2}, {"t": 2, "f": 2}, {"t": 2, "f": 2}, {"t": 2, "f": 2}, {"t": 2, "f": 2}, {"t": 2, "f": 2}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}, {"t": 2, "f": 0}]};
+const audio = new Audio("ep02.mp3");
+const cont = document.getElementById("texto");
+let indice = -1, sueltoActual = null;
+
+D.segmentos.forEach((s, i) => {
+  const d = document.createElement("div");
+  d.className = "seg"; d.dataset.i = i;
+  const q = document.createElement("div");
+  q.className = "quien";
+  q.textContent = D.voces[s.voz] ? D.voces[s.voz].nombre : s.voz;
+  q.style.color = "var(--" + (D.voces[s.voz] ? D.voces[s.voz].color : "suave") + ")";
+  const c = document.createElement("div"); c.className = "cuerpo";
+  const zh = document.createElement("div"); zh.className = "zh"; zh.textContent = s.texto;
+  c.append(zh);
+  if (s.py) { const py = document.createElement("div"); py.className = "py"; py.textContent = s.py; c.append(py); }
+  const es = document.createElement("div"); es.className = "es"; es.textContent = s.es;
+  c.append(es);
+  if (s.nuevo) { const e = document.createElement("div"); e.className = "extra nuevo"; e.textContent = "◆ " + s.nuevo; c.append(e); }
+  if (s.doc)   { const e = document.createElement("div"); e.className = "extra doc";   e.textContent = "▪ en tu documento: " + s.doc; c.append(e); }
+  d.append(q, c);
+  d.onclick = () => reproducirSuelto(i);
+  cont.append(d);
+});
+
+function fmt(t){ t=Math.max(0,t|0); return (t/60|0)+":"+String(t%60).padStart(2,"0"); }
+
+function marcar(i){
+  if (i === indice) return;
+  document.querySelectorAll(".seg.activo").forEach(n=>n.classList.remove("activo"));
+  indice = i;
+  const n = cont.children[i];
+  if (n){ n.classList.add("activo");
+    const r = n.getBoundingClientRect();
+    if (r.top < 90 || r.bottom > innerHeight-40) n.scrollIntoView({block:"center",behavior:"smooth"});
+  }
+  pintarVideo(i);
+}
+
+audio.addEventListener("timeupdate", () => {
+  const t = audio.currentTime;
+  const pct = (100*t/(audio.duration||1))+"%";
+  document.getElementById("progreso").style.width = pct;
+  document.getElementById("reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  if (document.body.classList.contains("video")){
+    document.getElementById("v-prog").style.width = pct;
+    document.getElementById("v-reloj").textContent = fmt(t)+" / "+fmt(audio.duration||0);
+  }
+  const i = D.tiempos.findIndex(s => t >= s.inicio && t < s.fin);
+  if (i >= 0) marcar(i);
+});
+
+/* ================= modo vídeo =================
+   La misma línea de tiempo, puesta en pantalla como un explicativo: la frase
+   grande, su traducción debajo y la tabla que se está explicando al lado, con
+   la fila encendida. El foco viene calculado desde historia.py (D.focos). */
+let vFoco = "";
+function pintarTablaFoco(foco){
+  const caja = document.getElementById("v-tabla");
+  const clave = foco ? foco.t + ":" + foco.f : "";
+  if (clave === vFoco) return;
+  vFoco = clave;
+  caja.innerHTML = "";
+  if (!foco) return;
+  const t = (D.tablas || [])[foco.t];
+  if (!t) return;
+  const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+  const tb = document.createElement("table");
+  if (t.cabecera && t.cabecera.length){
+    const tr = document.createElement("tr");
+    t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+    tb.append(tr);
+  }
+  (t.filas || []).forEach((f, iF) => {
+    const tr = document.createElement("tr");
+    if (iF === foco.f) tr.className = "foco";
+    const fes = (t.filas_es || [])[iF] || [];
+    f.forEach((c, iC) => {
+      const td = document.createElement("td");
+      td.append(document.createTextNode(c));
+      if (fes[iC]){
+        const s = document.createElement("span");
+        s.className = "es"; s.textContent = fes[iC];
+        td.append(s);
+      }
+      tr.append(td);
+    });
+    tb.append(tr);
+  });
+  caja.append(tb);
+}
+
+function pintarVideo(i){
+  if (!document.body.classList.contains("video")) return;
+  const s = D.segmentos[i];
+  if (!s) return;
+  const v = D.voces[s.voz];
+  const q = document.getElementById("v-quien");
+  q.textContent = v ? v.nombre : s.voz;
+  q.style.color = "var(--" + (v ? v.color : "suave") + ")";
+  document.getElementById("v-texto").textContent = s.texto;
+  document.getElementById("v-es").textContent = s.es || "";
+  pintarTablaFoco((D.focos || [])[i]);
+}
+
+function abrirVideo(){
+  document.body.classList.add("video");
+  vFoco = "__";                       // fuerza el repintado de la tabla
+  pintarVideo(Math.max(0, indice));
+  if (audio.paused) audio.play().catch(()=>{});
+  sincroBotones();
+}
+function cerrarVideo(){ document.body.classList.remove("video"); }
+function sincroBotones(){
+  const txt = audio.paused ? "▶" : "⏸";
+  document.getElementById("v-play").textContent = txt;
+}
+
+document.getElementById("btn-video").onclick = abrirVideo;
+document.getElementById("v-salir").onclick = cerrarVideo;
+document.getElementById("v-play").onclick = () => {
+  if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
+};
+document.getElementById("v-atras").onclick  = () => { audio.currentTime -= 5; };
+document.getElementById("v-alante").onclick = () => { audio.currentTime += 5; };
+document.getElementById("v-barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+audio.addEventListener("play", sincroBotones);
+audio.addEventListener("pause", sincroBotones);
+audio.addEventListener("ended", () => { play.textContent = "▶ Escuchar"; });
+
+const play = document.getElementById("play");
+play.onclick = () => {
+  if (audio.paused){ audio.play(); play.textContent = "⏸ Pausa"; }
+  else { audio.pause(); play.textContent = "▶ Escuchar"; }
+};
+document.getElementById("barra").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = (e.clientX - r.left)/r.width * (audio.duration||0);
+};
+
+function reproducirSuelto(i){
+  audio.pause(); play.textContent = "▶ Escuchar";
+  if (sueltoActual) sueltoActual.pause();
+  sueltoActual = new Audio("audio/" + D.segmentos[i].archivo);
+  sueltoActual.playbackRate = audio.playbackRate;
+  sueltoActual.play().catch(()=>{});
+  marcar(i);
+}
+
+function alterna(id, clase){
+  const b = document.getElementById(id);
+  b.classList.add("on");
+  b.onclick = () => { document.body.classList.toggle(clase); b.classList.toggle("on"); };
+}
+if (D.segmentos.some(s => s.py)) alterna("btn-py","sin-py");
+else document.getElementById("btn-py").style.display = "none";
+alterna("btn-es","sin-es"); alterna("btn-extra","sin-extra");
+
+/* chuletas: tablas del guion, encima de la transcripción */
+const tablas = D.tablas || [];
+if (tablas.length) {
+  const zona = document.getElementById("tablas");
+  tablas.forEach(t => {
+    const caja = document.createElement("div"); caja.className = "tabla";
+    const h = document.createElement("h3"); h.textContent = t.titulo; caja.append(h);
+    const tb = document.createElement("table");
+    if (t.cabecera && t.cabecera.length) {
+      const tr = document.createElement("tr");
+      t.cabecera.forEach(c => { const th = document.createElement("th"); th.textContent = c; tr.append(th); });
+      tb.append(tr);
+    }
+    /* filas_es: la traducción celda a celda, con la misma forma que filas.
+       Va con clase "es", así que el botón Español la enseña y la esconde
+       igual que las traducciones de la transcripción. */
+    (t.filas || []).forEach((f, iF) => {
+      const tr = document.createElement("tr");
+      const fes = (t.filas_es || [])[iF] || [];
+      f.forEach((c, iC) => {
+        const td = document.createElement("td");
+        td.append(document.createTextNode(c));
+        if (fes[iC]) {
+          td.append(document.createElement("br"));
+          const s = document.createElement("span");
+          s.className = "es"; s.textContent = fes[iC];
+          td.append(s);
+        }
+        tr.append(td);
+      });
+      tb.append(tr);
+    });
+    caja.append(tb);
+    if (t.nota) { const n = document.createElement("p"); n.className = "nota"; n.textContent = t.nota; caja.append(n); }
+    zona.append(caja);
+  });
+  alterna("btn-tablas","sin-tablas");
+} else document.getElementById("btn-tablas").style.display = "none";
+
+/* cierra el círculo: del episodio a las preguntas de sus propios temas */
+if (D.temas && D.temas.length){
+  const a = document.createElement("a");
+  a.href = "../../../examen/bachillerato.html?temas=" + D.temas.join(",");
+  const b = document.createElement("b"); b.textContent = "📝 Practicar este episodio";
+  const s2 = document.createElement("small");
+  s2.textContent = "Las preguntas de los " + D.temas.length + " temas que acabas de oír, con corrección al instante.";
+  a.append(b, s2);
+  document.getElementById("practicar").append(a);
+}
+
+/* velocidad: rota 1 → 1,25 → 1,5 → 2 → 0,8; se recuerda entre episodios */
+const VELOCIDADES = [1, 1.25, 1.5, 2, 0.8];
+const btnVel = document.getElementById("btn-vel");
+function ponerVelocidad(v){
+  audio.playbackRate = v;
+  if (sueltoActual) sueltoActual.playbackRate = v;
+  btnVel.textContent = String(v).replace(".", ",") + "×";
+  btnVel.classList.toggle("on", v !== 1);
+  document.getElementById("v-vel").textContent = btnVel.textContent;
+  try{ localStorage.setItem("vastoria_velocidad", String(v)); }catch(e){}
+}
+function rotarVelocidad(){
+  const i = VELOCIDADES.indexOf(audio.playbackRate);
+  ponerVelocidad(VELOCIDADES[(i + 1) % VELOCIDADES.length]);
+}
+btnVel.onclick = rotarVelocidad;
+document.getElementById("v-vel").onclick = rotarVelocidad;
+try{
+  const guardada = parseFloat(localStorage.getItem("vastoria_velocidad"));
+  if (VELOCIDADES.includes(guardada)) ponerVelocidad(guardada);
+}catch(e){}
+
+addEventListener("keydown", e => {
+  if (e.code === "Space"){ e.preventDefault(); play.click(); }
+  if (e.key === "ArrowRight") audio.currentTime += 5;
+  if (e.key === "ArrowLeft")  audio.currentTime -= 5;
+  if (e.key === "Escape") cerrarVideo();
+  if (e.key === "v" || e.key === "V"){
+    document.body.classList.contains("video") ? cerrarVideo() : abrirVideo();
+  }
+});
+</script>
+</body>
+</html>
