@@ -18,5 +18,10 @@ _tools/
 # Las pruebas de voz fueron para elegir el timbre del profesor; ya está elegido.
 voces/
 
+# Material de terceros con derechos de autor. El sitio es PUBLICO: subir aquí
+# un curso comercial sería redistribuirlo a nombre del usuario. Se estudia en
+# local, no se publica. Si añades otro curso, mete su carpeta en esta lista.
+manuales/EMPOWER/
+
 # Notas sueltas.
 notas.md
