@@ -87,6 +87,11 @@
  .tema-fila a{color:var(--suave);font-size:.8rem;text-decoration:none}
  .tema-fila a:hover{color:var(--marca)}
  .tema-fila button{padding:.25rem .6rem;font-size:.82rem}
+ .btn-qtema{border-color:var(--naranja);color:var(--naranja);font-weight:600;padding:.22rem .55rem;font-size:.8rem;white-space:nowrap}
+ .btn-qtema:hover{background:var(--resalte);border-color:var(--naranja);color:var(--naranja)}
+ .btn-qteoria{border-color:var(--naranja);color:var(--naranja);background:var(--resalte);font-weight:600}
+ .btn-qteoria:hover{background:var(--naranja);color:#fff;border-color:var(--naranja)}
+ .qchip-dom.ok{border-color:var(--verde);color:var(--verde);background:var(--ok);font-weight:700}
  .punto{width:12px;height:12px;border-radius:50%;flex:0 0 12px;background:var(--gris)}
  .punto.rojo{background:var(--rojo)} .punto.ambar{background:var(--ambar)} .punto.verde{background:var(--verde)}
  .hist{font-size:.9rem}
@@ -285,6 +290,7 @@
     <span class="chip qchip-racha" id="qh-racha">🔥 Racha: 0</span>
     <span class="chip" id="qh-marca">✔ 0 / 0</span>
     <span class="chip" id="qh-vel">⚡ — s</span>
+    <span class="chip qchip-dom oculto" id="qh-dom"></span>
     <div class="qhud-ctrl">
      <button type="button" class="qpill" data-qseg="15" title="15 segundos por pregunta">15s</button>
      <button type="button" class="qpill on" data-qseg="20" title="20 segundos por pregunta">20s</button>
@@ -319,6 +325,7 @@
   </div>
   <div class="acciones">
    <button class="primario" id="b-teoria-ir">Empezar los ejercicios →</button>
+   <button class="btn-qteoria" id="b-teoria-quest">⚡ Quest 20s de este tema</button>
    <button id="b-teoria-volver">Volver</button>
   </div>
  </section>
@@ -727,8 +734,29 @@ function callar(){ if (HAY_TTS) try{ speechSynthesis.cancel(); }catch(e){} }
 function $(s){ return document.querySelector(s); }
 function el(tag, cls, texto){ const e = document.createElement(tag);
   if (cls) e.className = cls; if (texto !== undefined) e.textContent = texto; return e; }
+let teoriaTemaActual = null;
+function actualizarBotonQuestTop(){
+  const b = $("#b-quest-top");
+  if (!b) return;
+  if (ses && ses.modo === "quest"){ b.classList.add("oculto"); return; }
+  b.classList.remove("oculto");
+  if (!$("#p-teoria").classList.contains("oculto") && teoriaTemaActual && hayQuestDeTema(teoriaTemaActual)){
+    b.textContent = "⚡ Quest 20s de este tema";
+    return;
+  }
+  if (ses && ses.modo === "tema"){
+    const tids = [...new Set(ses.cola.map(it => it.tema))].filter(hayQuestDeTema);
+    if (tids.length){
+      b.textContent = tids.length === 1 ? "⚡ Pasar este tema a 20s" : "⚡ Pasar estos temas a 20s";
+      return;
+    }
+  }
+  b.textContent = "⚡ Quest 20s";
+}
 function mostrar(id){
   ["p-inicio", "p-teoria", "p-sesion", "p-resultado"].forEach(p => $("#" + p).classList.toggle("oculto", p !== id));
+  if (id !== "p-teoria") teoriaTemaActual = null;
+  actualizarBotonQuestTop();
   window.scrollTo(0, 0);
 }
 function toast(msg){ const t = el("div", "toast", msg); document.body.appendChild(t);
@@ -852,6 +880,12 @@ function pintarCobertura(){
     cab.appendChild(el("span", "n", verdes + "/" + temas.length + " temas dominados"));
     const barra = el("div", "barra"); const rel = el("div"); rel.style.width = (100 * verdes / temas.length) + "%";
     barra.appendChild(rel); cab.appendChild(barra);
+    if (hayQuestDeBloque(b.id)){
+      const bq = el("button", "btn-qtema", "⚡ 20s");
+      bq.title = "Quest rápido 20 s con todos los temas de " + b.nombre;
+      bq.onclick = e => { e.stopPropagation(); iniciarQuestBloque(b.id); };
+      cab.appendChild(bq);
+    }
     const lista = el("div", "temas oculto");
     temas.forEach((t, i) => {
       const fila = el("div", "tema-fila");
@@ -864,6 +898,12 @@ function pintarCobertura(){
       if (ep2){ ep2.textContent = "🎧"; fila.appendChild(ep2); }
       const a = enlaceDoc(t.id); if (a){ a.textContent = "📄"; a.title = "repasar en " + t.doc; fila.appendChild(a); }
       const emp = enlaceEmpower(t.id); if (emp){ emp.textContent = "\u{1F4D6}"; fila.appendChild(emp); }
+      if (hayQuestDeTema(t.id)){
+        const bqt = el("button", "btn-qtema", "⚡ 20s");
+        bqt.title = "Quest rápido 20 s solo de «" + t.nombre + "»";
+        bqt.onclick = () => iniciarQuestTema(t.id);
+        fila.appendChild(bqt);
+      }
       const btn = el("button", "", "Practicar"); btn.disabled = n === 0;
       btn.onclick = () => iniciarTema(t.id);
       fila.appendChild(btn);
@@ -904,6 +944,8 @@ function iniciarSesion(modo, cola, opts){
          etiqueta: opts.etiqueta || "", avisado: false,
          qSeg: opts.qSeg || (S.questSeg || 20),
          qAuto: S.questAuto !== undefined ? !!S.questAuto : true,
+         qFiltro: opts.qFiltro || null,
+         qDomAvisado: false,
          qSeq: 0, qRecientes: [],
          qStats: {n: 0, ok: 0, racha: 0, mejorRacha: 0, timeouts: 0, sumaMs: 0}};
   cola.forEach(it => prepararOrdenItem(it));
@@ -947,9 +989,24 @@ function iniciarSimulacro(){
   if (!cola.length){ toast("No hay ítems todavía."); return; }
   iniciarSesion("simulacro", cola, {minutos: plan.minutos, etiqueta: "Simulacro"});
 }
-/* ---- Quest infinito con límite de segundos por pregunta ---- */
-function candidatosQuest(){
-  return ITEMS.filter(it => it.tipo === "mc" && Array.isArray(it.opciones) && it.opciones.length >= 2);
+/* ---- Quest infinito con límite de segundos por pregunta (global, por tema o por bloque) ---- */
+function esMcQuest(it){
+  return it.tipo === "mc" && Array.isArray(it.opciones) && it.opciones.length >= 2;
+}
+function hayQuestDeTema(id){
+  return (ITEMS_TEMA[id] || []).some(esMcQuest);
+}
+function hayQuestDeBloque(bid){
+  return ITEMS.some(it => esMcQuest(it) && (TEMAS[it.tema] || {}).bloque === bid);
+}
+function candidatosQuest(filtro){
+  const f = filtro !== undefined ? filtro : (ses && ses.qFiltro);
+  return ITEMS.filter(it => {
+    if (!esMcQuest(it)) return false;
+    if (f && Array.isArray(f.temas) && f.temas.length) return f.temas.indexOf(it.tema) >= 0;
+    if (f && f.bloque) return (TEMAS[it.tema] || {}).bloque === f.bloque;
+    return true;
+  });
 }
 function clonarParaQuest(base, seq){
   return Object.assign({}, base, {id: base.id + "#q" + seq, baseId: base.id});
@@ -957,9 +1014,9 @@ function clonarParaQuest(base, seq){
 function elegirSiguienteQuest(){
   const pool = candidatosQuest();
   if (!pool.length) return null;
-  const ventana = Math.min(35, Math.max(0, pool.length - 1));
+  const ventana = Math.min(35, Math.max(0, Math.floor(pool.length * 0.65)));
   const rec = new Set(ses ? ses.qRecientes.slice(-ventana) : []);
-  let disp = pool.filter(it => !rec.has(it.id));
+  let disp = ventana > 0 ? pool.filter(it => !rec.has(it.id)) : pool;
   if (!disp.length) disp = pool;
   // ~35 % de probabilidad de sacar un fallo pendiente o no visto para apretar donde duele
   const fallos = disp.filter(it => enColaFallos(it.id));
@@ -980,16 +1037,40 @@ function elegirSiguienteQuest(){
   prepararOrdenItem(clon);
   return clon;
 }
-function iniciarQuest(segForzado){
-  const pool = candidatosQuest();
-  if (!pool.length){ toast("No hay preguntas de opción múltiple disponibles."); return; }
-  const qSeg = segForzado || S.questSeg || 20;
+function etiquetaQuestDe(filtro){
+  if (filtro && Array.isArray(filtro.temas) && filtro.temas.length){
+    if (filtro.temas.length === 1){
+      const t = TEMAS[filtro.temas[0]];
+      return "⚡ Quest · " + (t ? t.nombre : filtro.temas[0]);
+    }
+    return "⚡ Quest · " + filtro.temas.length + " temas";
+  }
+  if (filtro && filtro.bloque){
+    const bl = (D.bloques || []).find(b => b.id === filtro.bloque);
+    return "⚡ Quest · " + (bl ? bl.nombre : filtro.bloque);
+  }
+  return "⚡ Quest infinito";
+}
+function iniciarQuest(opts){
+  if (typeof opts === "number") opts = {seg: opts};
+  opts = opts || {};
+  const qFiltro = (opts.temas && opts.temas.length) ? {temas: opts.temas.slice()}
+                : opts.bloque ? {bloque: opts.bloque} : null;
+  const pool = candidatosQuest(qFiltro);
+  if (!pool.length){ toast("Este tema no tiene preguntas rápidas de opción múltiple."); return; }
+  const qSeg = opts.seg || S.questSeg || 20;
   S.questSeg = qSeg;
   const primero = clonarParaQuest(N.completarPrimero(N.baraja(pool))[0], 1);
-  iniciarSesion("quest", [primero], {etiqueta: "⚡ Quest infinito", qSeg});
+  const domPrev = (qFiltro && qFiltro.temas && qFiltro.temas.length === 1)
+    ? N.dominio(UNIDADES_TEMA[qFiltro.temas[0]] || [], S).pct : null;
+  iniciarSesion("quest", [primero], {etiqueta: opts.etiqueta || etiquetaQuestDe(qFiltro), qSeg, qFiltro});
+  ses.qDomAvisado = domPrev !== null && domPrev >= 80;
   ses.qSeq = 1;
   ses.qRecientes = [primero.baseId];
+  pintarHudQuest();
 }
+function iniciarQuestTema(id, seg){ iniciarQuest({temas: [id], seg}); }
+function iniciarQuestBloque(bid, seg){ iniciarQuest({bloque: bid, seg}); }
 function sincronizarControlesQuest(){
   document.querySelectorAll("#quest-hud [data-qseg]").forEach(b => {
     b.classList.toggle("on", +b.dataset.qseg === ses.qSeg);
@@ -1011,6 +1092,32 @@ function pintarHudQuest(){
   $("#qh-marca").textContent = "✔ " + st.ok + " / " + st.n + (pct === null ? "" : " (" + pct + " %)");
   const med = st.n ? (st.sumaMs / st.n / 1000).toFixed(1) : "—";
   $("#qh-vel").textContent = "⚡ " + med + " s";
+  const elDom = $("#qh-dom");
+  if (!elDom) return;
+  const f = ses.qFiltro;
+  if (f && f.temas && f.temas.length === 1){
+    const tid = f.temas[0];
+    const d = N.dominio(UNIDADES_TEMA[tid] || [], S);
+    const p = d.pct === null ? 0 : d.pct;
+    elDom.classList.remove("oculto");
+    elDom.classList.toggle("ok", p >= 80);
+    elDom.textContent = p >= 80 ? "🎯 Dominio: " + p + " % ✔" : "🎯 Dominio: " + p + " % / 80 %";
+    if (p >= 80 && !ses.qDomAvisado && st.n > 0){
+      ses.qDomAvisado = true;
+      toast("🎉 ¡Tema dominado (" + p + " %)! Pulsa Terminar quest cuando quieras pasar al siguiente.");
+    }
+  } else if (f && f.bloque){
+    const temasB = D.temas.filter(t => t.bloque === f.bloque);
+    const verdes = temasB.filter(t => {
+      const dp = N.dominio(UNIDADES_TEMA[t.id] || [], S).pct;
+      return dp !== null && dp >= 80;
+    }).length;
+    elDom.classList.remove("oculto");
+    elDom.classList.toggle("ok", verdes === temasB.length && temasB.length > 0);
+    elDom.textContent = "🎯 Bloque: " + verdes + "/" + temasB.length + " en verde";
+  } else {
+    elDom.classList.add("oculto");
+  }
 }
 function arrancarRelojPregunta(){
   limpiarTimersQuest();
@@ -1064,6 +1171,7 @@ function expirarQuest(){
   ses.timeout[u.id] = true;
   registrarResultadoQuest(u, false, true);
   registrar(u.id, false); guardar();
+  pintarHudQuest();
   const ops = $("#tarjeta .ops"), fdbk = $("#tarjeta .fdbk"), porq = $("#tarjeta .porques");
   if (ops && fdbk) marcarMC(u, ops, fdbk, porq);
   actualizarBotones();
@@ -1082,6 +1190,7 @@ function iniciarTema(id, saltarTeoria){
   pintarTeoria(id, p);
 }
 function pintarTeoria(id, p){
+  teoriaTemaActual = id;
   const t = TEMAS[id] || {};
   const bl = (D.bloques || []).find(b => b.id === t.bloque) || {};
   const n = (ITEMS_TEMA[id] || []).length;
@@ -1094,6 +1203,11 @@ function pintarTeoria(id, p){
   const c = $("#t-cuerpo"); c.innerHTML = "";
   c.appendChild(panelPista(p, id, true));
   $("#b-teoria-ir").onclick = () => ejerciciosDelTema(id);
+  const bq = $("#b-teoria-quest");
+  if (bq){
+    bq.classList.toggle("oculto", !hayQuestDeTema(id));
+    bq.onclick = () => iniciarQuestTema(id);
+  }
   mostrar("p-teoria");
 }
 /* Varios temas a la vez: lo que usa el botón "practicar este episodio". */
@@ -1412,6 +1526,7 @@ function responderMC(u, k, ops, fdbk, porq){
     ses.corregido[u.cont.id] = true;
     if (ses.modo === "quest") registrarResultadoQuest(u, ok, false);
     registrar(u.id, ok); guardar();
+    if (ses.modo === "quest") pintarHudQuest();
   }
   marcarMC(u, ops, fdbk, porq);
   actualizarBotones();
@@ -1627,9 +1742,36 @@ function terminarSesion(){
   const bsig = $("#b-ruta-sig");
   const sig = siguienteRuta();
   const temaAct = (ses.cola[0] || {}).tema;
-  bsig.dataset.accion = esQuest ? "quest" : "ruta";
+  bsig.dataset.accion = "ruta";
+  bsig.dataset.qtema = "";
+  bsig.dataset.qbloque = "";
   if (esQuest){
-    bsig.textContent = "⚡ Otro Quest " + ses.qSeg + "s";
+    const qf = ses.qFiltro;
+    if (qf && qf.temas && qf.temas.length === 1){
+      const tidQ = qf.temas[0];
+      const dQ = N.dominio(UNIDADES_TEMA[tidQ] || [], S);
+      const sigMc = rutaPendientes().find(hayQuestDeTema);
+      if (dQ.pct === null || dQ.pct < 80){
+        bsig.dataset.accion = "quest-tema";
+        bsig.dataset.qtema = tidQ;
+        bsig.textContent = "⚡ Seguir en " + ses.qSeg + "s hasta 80 % · " + (TEMAS[tidQ] || {}).nombre;
+      } else if (sigMc){
+        bsig.dataset.accion = "quest-tema";
+        bsig.dataset.qtema = sigMc;
+        bsig.textContent = "⚡ Siguiente tema en " + ses.qSeg + "s · " + (TEMAS[sigMc] || {}).nombre;
+      } else {
+        bsig.dataset.accion = "quest";
+        bsig.textContent = "⚡ Otro Quest " + ses.qSeg + "s (temario completo)";
+      }
+    } else if (qf && qf.bloque){
+      const blQ = (D.bloques || []).find(b => b.id === qf.bloque);
+      bsig.dataset.accion = "quest-bloque";
+      bsig.dataset.qbloque = qf.bloque;
+      bsig.textContent = "⚡ Otro Quest " + ses.qSeg + "s · " + (blQ ? blQ.nombre : qf.bloque);
+    } else {
+      bsig.dataset.accion = "quest";
+      bsig.textContent = "⚡ Otro Quest " + ses.qSeg + "s";
+    }
     bsig.classList.remove("oculto");
   } else if (sig && !esSim){
     bsig.textContent = (sig === temaAct ? "🔁 Repetir hasta el 80 % · " : "➡ Siguiente · ") + TEMAS[sig].nombre;
@@ -1713,6 +1855,12 @@ function terminarSesion(){
     fila.appendChild(el("span", "nom", t.nombre));
     fila.appendChild(el("span", "pct", p.ok + "/" + p.n));
     const a = enlaceDoc(tid); if (a){ a.textContent = "📄"; fila.appendChild(a); }
+    if (hayQuestDeTema(tid)){
+      const bqt = el("button", "btn-qtema", "⚡ 20s");
+      bqt.title = "Quest 20 s solo de «" + t.nombre + "»";
+      bqt.onclick = () => iniciarQuestTema(tid);
+      fila.appendChild(bqt);
+    }
     const btn = el("button", "", "Practicar"); btn.onclick = () => iniciarTema(tid); fila.appendChild(btn);
     rt.appendChild(fila);
   });
@@ -1868,6 +2016,14 @@ $("#b-trad").onclick = () => {
 $("#b-simulacro").onclick = iniciarSimulacro;
 $("#b-quest").onclick = () => iniciarQuest();
 $("#b-quest-top").onclick = () => {
+  if (!$("#p-teoria").classList.contains("oculto") && teoriaTemaActual && hayQuestDeTema(teoriaTemaActual)){
+    iniciarQuestTema(teoriaTemaActual);
+    return;
+  }
+  if (ses && ses.modo === "tema"){
+    const tids = [...new Set(ses.cola.map(it => it.tema))].filter(hayQuestDeTema);
+    if (tids.length){ iniciarQuest({temas: tids}); return; }
+  }
   if (ses && ses.modo === "simulacro" && !confirm("¿Salir del simulacro actual e ir al Quest 20s?")) return;
   iniciarQuest();
 };
@@ -1894,7 +2050,10 @@ $("#b-ruta").onclick = () => {
   iniciarTema(id);
 };
 $("#b-ruta-sig").onclick = () => {
-  if ($("#b-ruta-sig").dataset.accion === "quest"){ iniciarQuest(); return; }
+  const b = $("#b-ruta-sig");
+  if (b.dataset.accion === "quest-tema" && b.dataset.qtema){ iniciarQuestTema(b.dataset.qtema); return; }
+  if (b.dataset.accion === "quest-bloque" && b.dataset.qbloque){ iniciarQuestBloque(b.dataset.qbloque); return; }
+  if (b.dataset.accion === "quest"){ iniciarQuest(); return; }
   const id = siguienteRuta();
   if (id) iniciarTema(id);
   else { pintarInicio(); mostrar("p-inicio"); }
@@ -1940,11 +2099,15 @@ pintarInicio();
 pintarBtnTrad();
 // atajos para comprobar la página: ?modo=simulacro | quest | fallos   ·   ?tema=<id>
 const params = new URLSearchParams(location.search);
-if (params.get("modo") === "simulacro") iniciarSimulacro();
-if (params.get("modo") === "quest") iniciarQuest(+(params.get("seg") || 0) || undefined);
-if (params.get("modo") === "fallos") iniciarFallos();
 const temasUrl = N.temasDeUrl(location.search, TEMAS);
-if (temasUrl.length === 1) iniciarTema(temasUrl[0]);
+if (params.get("modo") === "simulacro") iniciarSimulacro();
+else if (params.get("modo") === "quest"){
+  const segU = +(params.get("seg") || 0) || undefined;
+  const blU = params.get("bloque") || undefined;
+  iniciarQuest({seg: segU, temas: temasUrl.length ? temasUrl : undefined, bloque: blU});
+}
+else if (params.get("modo") === "fallos") iniciarFallos();
+else if (temasUrl.length === 1) iniciarTema(temasUrl[0]);
 else if (temasUrl.length > 1) iniciarTemas(temasUrl);
 </script>
 </body>
